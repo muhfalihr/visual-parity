@@ -12,10 +12,39 @@ Replika visual blok antarmuka dari katalog ReUI, ditulis ulang dari nol dengan k
 | #2 | App Shell — Community Feed App | `app-shell-13` | selesai, tema gelap terukur | [app-shell-13.md](docs/app-shell-13.md) |
 | #3 | Navbar — Editor Action Bar | `navbar-13` | selesai, tema gelap dan keadaan pointer/fokus terukur | [navbar-13.md](docs/navbar-13.md) |
 | #4 | Navbar — Marketing Mega Menu | `navbar-12` | selesai, tema gelap, keadaan pointer/fokus/keyboard dan animasi terukur | [navbar-12.md](docs/navbar-12.md) |
+| #5 | Auth — Invite-Only Sign-In | `auth-19` | selesai, tema gelap dan terang, keadaan pointer/keyboard dan waktu transisi terukur | [auth-19.md](docs/auth-19.md) |
 
 README ini memuat hal yang berlaku untuk seluruh proyek. Hasil pengukuran, tipografi, cara memakai, dan keterbatasan tiap replika ditulis di [`docs/`](docs/), satu berkas per replika.
 
 Master Inventory (711 baris: 687 blok Pro + 24 template Ultimate, tanpa 667 Motion Icons) ada di [`master-inventory.md`](master-inventory.md) dan [`master-inventory.csv`](master-inventory.csv).
+
+## Antrean
+
+Sejak #5 blok dipilih dari yang akan dipakai di proyek dashboard yang dibangun ulang dari nol, bukan menurut urutan rating inventaris. Semuanya blok Pro di katalog, jadi setiap replika dibangun dari pratinjau publiknya saja dan dikerjakan satu blok per *go-ahead*. `dashboard-4`, antrean lama #5, ditunda karena tidak ada dalam rencana proyek itu.
+
+| # | Blok | Id dan pratinjau | Dipakai untuk |
+| --- | --- | --- | --- |
+| #5 | Invite-Only Sign-In | [`auth-19`](https://reui.io/preview/base/auth-19) | halaman masuk (selesai) |
+| #6 | AI Agents Console | [`app-shell-10`](https://reui.io/preview/base/app-shell-10) | kerangka halaman; `app-shell-1` yang sudah selesai adalah alternatifnya |
+| #7 | Live Run Feed | [`agent-activity-2`](https://reui.io/preview/base/agent-activity-2) | Progress / Cancel |
+| #8 | Approval Run Console | [`agent-activity-1`](https://reui.io/preview/base/agent-activity-1) | Decisions |
+| #9 | Run Outcome Report | [`agent-activity-5`](https://reui.io/preview/base/agent-activity-5) | Results / Retry |
+| #10 | App Connections | [`settings-4`](https://reui.io/preview/base/settings-4) | |
+| #11 | Connected Apps | [`settings-16`](https://reui.io/preview/base/settings-16) | |
+| #12 | Connect App Picker | [`dialog-6`](https://reui.io/preview/base/dialog-6) | Source |
+| #13 | Developer API Keys | [`profile-10`](https://reui.io/preview/base/profile-10) | |
+| #14 | Billing Settings | [`profile-8`](https://reui.io/preview/base/profile-8) | |
+| #15 | API Quota Usage | [`stats-11`](https://reui.io/preview/base/stats-11) | |
+| #16 | General & Display | [`settings-9`](https://reui.io/preview/base/settings-9) | Tokens, Billing, settings |
+| #17 | Notifications Feed | [`sheet-7`](https://reui.io/preview/base/sheet-7) | |
+| #18 | Team Activity Feed | [`timeline-4`](https://reui.io/preview/base/timeline-4) | |
+| #19 | Drive Explorer | [`solution-files-1`](https://reui.io/preview/base/solution-files-1) | Inbox, Activity, pustaka |
+| #20 | Workflow Editor | [`navbar-5`](https://reui.io/preview/base/navbar-5) | |
+| #21 | Keyboard Shortcuts | [`sheet-3`](https://reui.io/preview/base/sheet-3) | |
+| #22 | Operations Workbench | [`app-shell-11`](https://reui.io/preview/base/app-shell-11) | |
+| #23 | Project Timeline | [`gantt-1`](https://reui.io/preview/base/gantt-1) | Studio |
+
+Kolom terakhir hanya diisi untuk halaman yang pemetaannya sudah putus. Cadangan bila suatu halaman butuh variasi: [`auth-16`](https://reui.io/preview/base/auth-16), [`app-shell-23`](https://reui.io/preview/base/app-shell-23), [`app-shell-36`](https://reui.io/preview/base/app-shell-36), [`solution-agents-3`](https://reui.io/preview/base/solution-agents-3), [`flow-3`](https://reui.io/preview/base/flow-3), [`chart-34`](https://reui.io/preview/base/chart-34), [`chart-46`](https://reui.io/preview/base/chart-46), [`dialog-14`](https://reui.io/preview/base/dialog-14), [`form-8`](https://reui.io/preview/base/form-8), [`settings-14`](https://reui.io/preview/base/settings-14), [`solution-billing-4`](https://reui.io/preview/base/solution-billing-4), [`solution-ai-ops-8`](https://reui.io/preview/base/solution-ai-ops-8), [`onboarding-6`](https://reui.io/preview/base/onboarding-6).
 
 ## Teknologi
 
@@ -23,7 +52,7 @@ Master Inventory (711 baris: 687 blok Pro + 24 template Ultimate, tanpa 667 Moti
 | --- | --- |
 | React 19, TypeScript 7, Vite 8 | aplikasi, pemeriksaan tipe (`tsc -b`), build |
 | Tailwind CSS 4 | seluruh styling; token blok sebagai CSS variable |
-| shadcn/ui (CLI, preset `base-nova`) di atas Base UI | primitif gratis: menu, navigation menu, tooltip, popover, sheet, breadcrumb, avatar, input |
+| shadcn/ui (CLI, preset `base-nova`) di atas Base UI | primitif gratis: button, kartu, input, grup input, label, separator, menu, navigation menu, tooltip, popover, sheet, breadcrumb, avatar |
 | lucide-react | ikon |
 | Geist (`@fontsource-variable/geist`) | huruf yang sama dengan referensi, disajikan dari paket npm |
 | oxlint | lint |
@@ -40,7 +69,7 @@ npm run preview    # menyajikan dist/ di http://localhost:4173
 npm run lint       # oxlint
 ```
 
-Rute ditulis di hash: `#/` adalah galeri, `#/<id>` menampilkan satu replika (`#/app-shell-1`, `#/app-shell-13`, `#/navbar-13`, `#/navbar-12`). `?theme=dark` atau `?theme=light` memaksakan tema; `?bare` menyembunyikan toolbar melayang agar tangkapan layar hanya berisi replika.
+Rute ditulis di hash: `#/` adalah galeri, `#/<id>` menampilkan satu replika (`#/app-shell-1`, `#/app-shell-13`, `#/navbar-13`, `#/navbar-12`, `#/auth-19`). `?theme=dark` atau `?theme=light` memaksakan tema; `?bare` menyembunyikan toolbar melayang agar tangkapan layar hanya berisi replika.
 
 Setiap replika adalah komponen React yang diekspor dari `src/blocks/<id>/` dan menerima data sendiri. Contoh pemakaiannya dan apa yang bisa dicoba ada di dokumen blok masing-masing.
 
@@ -52,6 +81,7 @@ src/
   blocks/app-shell-13/    replika Prioritas #2   (docs/app-shell-13.md)
   blocks/navbar-13/       replika Prioritas #3   (docs/navbar-13.md)
   blocks/navbar-12/       replika Prioritas #4   (docs/navbar-12.md)
+  blocks/auth-19/        replika Prioritas #5   (docs/auth-19.md)
     *.css                 token blok untuk kedua tema, terbatas pada html[data-block="<id>"]
     index.tsx             komponen replika
     *.ts, *.tsx           tipe data, contoh data, bagian-bagian shell
@@ -86,10 +116,10 @@ Materi riset (tangkapan layar referensi, gambar pemasaran, unduhan font) disimpa
 ## Keterbatasan
 
 - **Teks tidak pernah mencapai 0, dan penyebabnya bukan ukuran, bobot, atau posisi.** Referensi digambar dengan hinting: batang glyph lebih tebal dan garis datar lebih tipis daripada yang dihasilkan Edge di Windows tanpa hinting. Ukuran, bobot, posisi kata (hampir semuanya dalam 1px), dan jumlah tinta bisa dibuat sama, tetapi sebaran *anti-aliasing* di dalam kotak teks tetap berbeda beberapa tingkat luma. Sudah dicoba tanpa hasil: grid ukuran × bobot × tracking, menggeser glyph sub-piksel, build font yang lebih lama, emulasi FreeType, browser berjendela dengan GPU, dan Chromium Linux. Karena itu setiap replika dihentikan saat tata letak dan tipografinya cocok, bukan saat angkanya nol.
-- **Referensi hanya ada untuk tema gelap yang terbuka, ditambah keadaan yang bisa dicapai dengan pointer dan keyboard.** Pratinjau publik dibaca sebagai piksel saja: tangkapan layar pada beberapa ukuran, lalu dengan pointer di atas tiap kontrol, sesudah ditekan, dengan fokus keyboard, dan dengan tombol yang ditekan di dalamnya, dengan mengirim event mouse dan tombol dan tidak membaca apa pun dari halamannya. Tema terang tidak punya tangkapan berukuran penuh, hanya thumbnail publik 1080×720, yang ternyata tangkapan 1440×960 pada skala 2 yang diperkecil: garis dan bidangnya bisa dipasang sampai beberapa tingkat luma dengan thumbnail gelap sebagai pembanding, teks dan warna hovernya tidak. Thumbnail bisa menampilkan versi blok yang lebih lama (di `navbar-12` letak barnya berbeda), dan dari thumbnail begitu hanya warna bidangnya yang diambil. Keadaan yang tidak bisa dicapai dengan pointer dan keyboard (drawer, tampilan setelah sebuah tombol ditekan yang tidak mengubah apa pun) diperiksa benar secara fungsi dan tidak diberi angka.
+- **Referensi hanya ada untuk tema gelap yang terbuka, ditambah keadaan yang bisa dicapai dengan pointer dan keyboard.** Pratinjau publik dibaca sebagai piksel saja: tangkapan layar pada beberapa ukuran, lalu dengan pointer di atas tiap kontrol, sesudah ditekan, dengan fokus keyboard, dan dengan tombol yang ditekan di dalamnya, dengan mengirim event mouse dan tombol dan tidak membaca apa pun dari halamannya. Tema terang tidak punya tangkapan berukuran penuh, hanya thumbnail publik 1080×720, yang ternyata tangkapan 1440×960 pada skala 2 yang diperkecil: garis dan bidangnya bisa dipasang sampai beberapa tingkat luma dengan thumbnail gelap sebagai pembanding, teks dan warna hovernya tidak. Thumbnail bisa menampilkan versi blok yang lebih lama (di `navbar-12` letak barnya berbeda, di `auth-19` letak patah baris deskripsinya), dan dari thumbnail begitu hanya warna bidangnya yang diambil. Keadaan yang tidak bisa dicapai dengan pointer dan keyboard (drawer, tampilan setelah sebuah tombol ditekan yang tidak mengubah apa pun) diperiksa benar secara fungsi dan tidak diberi angka.
 - **Angka teks berlaku untuk mesin pengukurnya.** Rasteriser tiap sistem berbeda: halaman yang sama bernilai 0,650 di Windows dan 0,672 di Chromium Linux. Tata letak dan wilayah tanpa teks tidak terpengaruh.
 - **Referensi tidak disertakan.** Tangkapan layar referensi tidak di-commit, jadi angka di `docs/` baru bisa diulang setelah tangkapan layar itu diambil sendiri dari pratinjau publik; caranya ditulis di dokumen tiap blok.
-- **Sebagian isi sengaja diganti** (merek, logo, foto): daftarnya ada di keterbatasan tiap blok.
+- **Sebagian isi sengaja diganti** (merek, logo, logo penyedia login, foto): daftarnya ada di keterbatasan tiap blok.
 
 ## QA visual
 
@@ -124,7 +154,7 @@ Alur untuk satu replika:
 
 `sweep.mjs` mengubah satu berkas hanya selama build dan mengembalikannya, lalu membangun ulang dari sumber yang utuh, sehingga `dist/` tidak tertinggal dengan nilai percobaan. `textfit.mjs` hanya mengubah gaya elemen di halaman yang terbuka, bukan berkasnya. Skrip yang memakai `cdp.mjs` harus menutup halamannya; bila skrip berhenti tanpa menutup, browser-nya ikut diakhiri.
 
-Keadaan (pointer, ditekan, fokus keyboard, menu terbuka) dinilai dua kali: kotak kontrolnya tanpa teksnya, lalu sebagai *perubahan* terhadap tangkapan diamnya, sebab kotak tanpa teks bisa menyembunyikan isi yang baru muncul (panah tombol di `navbar-12` baru kelihatan begitu cara kedua dipakai). Waktu animasi dibaca dari *frame* yang dilukis peramban (`Page.screencastFrame`, 60 per detik): satu event dikirim, lalu piksel tiap *frame* dibaca. Perilaku keyboard dibaca dengan mengirim tombol dan mencatat piksel mana yang berubah setelahnya. Satu tangkapan kadang keluar sebelum peramban selesai melukis satu pita halaman, jadi bandingkan halamannya dengan tangkapan diam dan tangkap ulang bila berbeda.
+Keadaan (pointer, ditekan, fokus keyboard, menu terbuka) dinilai dua kali: kotak kontrolnya tanpa teksnya, lalu sebagai *perubahan* terhadap tangkapan diamnya, sebab kotak tanpa teks bisa menyembunyikan isi yang baru muncul (panah tombol di `navbar-12` baru kelihatan begitu cara kedua dipakai). Di cara kedua perubahan tiap piksel dipotong pada 24 tingkat luma, supaya derau rasteriser pada teks tidak ikut dihitung (dipakai pertama di `auth-19`). Waktu animasi dibaca dari *frame* yang dilukis peramban (`Page.screencastFrame`, 60 per detik): satu event dikirim, lalu piksel tiap *frame* dibaca. Perilaku keyboard dibaca dengan mengirim tombol dan mencatat piksel mana yang berubah setelahnya. Satu tangkapan kadang keluar sebelum peramban selesai melukis satu pita halaman, jadi bandingkan halamannya dengan tangkapan diam dan tangkap ulang bila berbeda.
 
 ## Inventaris
 
@@ -150,6 +180,14 @@ Data skill tidak disertakan di repositori ini.
 - `Button` dengan anak yang diposisikan mutlak (panah di `navbar-12`) butuh `relative`, dan `overflow-hidden` menyembunyikan anak itu sampai masuk. Tombol yang diposisikan juga berada di atas menu yang tumpang tindih dengannya di layar sempit.
 - `NavigationMenuLink` yang menjadi `<button>` (lewat `render`) hanya membungkus isinya: beri `w-full` dan `text-left` agar mengisi kolomnya seperti jangkar.
 - [`src/gallery/registry.ts`](src/gallery/registry.ts) adalah berkas `.ts`: pembungkus demo yang memberi prop ke sebuah replika ditulis dengan `createElement`, bukan JSX.
+- Kotak dan teks dibuat pembuat tata letak ke piksel bulat, tetapi ring `box-shadow` dilukis pada posisi pecahan: kartu `auth-19` (416×435) yang dipusatkan jatuh di x.5 dan y.5. Yang dibuat sama adalah ukuran kotaknya; ringnya tidak digeser ke baris bulat.
+- Tinggi baris menentukan di mana garis dasar label yang dipusatkan jatuh. Label `Button` dengan tinggi baris 1.5 yang diwarisi duduk 1px lebih tinggi daripada referensi; `leading-5` menyamakannya. tailwind-merge membuang `leading-*` saat `text-[ukuran]` ditambahkan, jadi tulis `leading-*` sesudahnya.
+- `data-icon="inline-start"` membuat padding `Button` asimetris (grup labelnya 1px ke kiri). Tanpa atribut itu ikon dan label di tengah, seperti tombol penyedia di `auth-19`.
+- `InputGroupInput` berukuran `text-base md:text-sm`: mengubah ukuran teksnya harus menimpa keduanya (`text-[16.75px] md:text-[14.66px]` di `auth-19`, yang di bawah 768px memang lebih besar).
+- Bentuk penulisan token warna berpengaruh di atas bidang tembus pandang. `--input: rgb(255 255 255 / 15%)` melukis garis kolom `InputGroup` satu tingkat lebih gelap daripada `oklch(1 0 0 / 15%)` (`#414141` terhadap `#424242`), karena lapisan latarnya dicampur dengan cara berbeda; di `auth-19` token tembus pandang ditulis dalam oklch.
+- *Outline* di Tailwind 4: `outline-none` juga mematikan `focus-visible:outline-2` yang ditulis belakangan (pakai `focus-visible:outline-solid`), dan `outline-2` membawa `outline-offset: 2px` (tambahkan `focus-visible:outline-offset-0`). Ring `box-shadow` dilukis di bawah garis bawah teks, jadi tautan yang fokus keyboardnya menggantikan garis bawah (catatan kaki `auth-19`) memakai *outline*.
+- Kotak jangkar `inline` mengikuti metrik font Windows (17px pada huruf 12.625px), bukan ukuran hurufnya. Kotak 15px seperti di referensi didapat dengan `inline-block leading-[15px]`.
+- Ukuran huruf referensi tetap dan pecahan pada semua lebar jendela (di `auth-19`: 24.6px, 14.66px, 14.25px, 12.625px), jadi ditulis sebagai nilai, bukan langkah.
 
 ## Lisensi
 

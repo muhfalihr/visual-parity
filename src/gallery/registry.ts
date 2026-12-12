@@ -2,6 +2,8 @@ import { createElement, type ComponentType } from "react"
 
 import { AppShell } from "@/blocks/app-shell-1"
 import { FeedShell } from "@/blocks/app-shell-13"
+import { WorkspaceSignIn } from "@/blocks/auth-19"
+import { VoiceCallsDashboard } from "@/blocks/dashboard-4"
 import { MarketingNavbar } from "@/blocks/navbar-12"
 import { EditorActionBar } from "@/blocks/navbar-13"
 
@@ -21,6 +23,16 @@ function EditorActionBarDemo() {
 /** The bar as the reference shows it: two menus, a link and a button, over placeholder cards. */
 function MarketingNavbarDemo() {
   return createElement(MarketingNavbar)
+}
+
+/** The page as the reference shows it: two providers and the work email form. */
+function WorkspaceSignInDemo() {
+  return createElement(WorkspaceSignIn)
+}
+
+/** The page as the reference shows it: a week of calls for all agents. */
+function VoiceCallsDashboardDemo() {
+  return createElement(VoiceCallsDashboard)
 }
 
 /** Every finished replica, in the order they were built. */
@@ -52,5 +64,19 @@ export const blocks: BlockEntry[] = [
     summary:
       "Bilah pemasaran: merek, dua menu yang membuka panel dua kolom berisi ikon, judul dan keterangan, tautan harga, dan tombol ajakan; di bawahnya kartu isian.",
     Component: MarketingNavbarDemo,
+  },
+  {
+    id: "auth-19",
+    title: "Auth — Invite-Only Sign-In",
+    summary:
+      "Halaman masuk: header dengan merek dan tautan minta undangan, kartu dengan tombol penyedia, pemisah, kolom email kerja, dan tombol kirim tautan; catatan persyaratan di bawahnya.",
+    Component: WorkspaceSignInDemo,
+  },
+  {
+    id: "dashboard-4",
+    title: "Dashboard — Voice Agent Calls",
+    summary:
+      "Dasbor panggilan agen suara: header dengan jumlah panggilan aktif, toolbar pilih rentang/interval/agen dan menu filter, panel enam angka dengan grafik garis bergaris kisi, lalu kartu agen paling sering dipanggil dan kartu integrasi.",
+    Component: VoiceCallsDashboardDemo,
   },
 ]

@@ -27,6 +27,35 @@ const CANDIDATES = [
 const findBrowser = () => CANDIDATES.find((file) => fs.existsSync(file));
 const sleep = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
 
+/** The keys `page.key` names instead of typing: the key the page sees, its Windows virtual key
+ * code, and the editing commands it carries. */
+const NAMED_KEYS = {
+  Enter: ["Enter", 13, []],
+  Tab: ["Tab", 9, []],
+  Space: [" ", 32, []],
+  Escape: ["Escape", 27, []],
+  Backspace: ["Backspace", 8, ["deleteBackward"]],
+  Delete: ["Delete", 46, ["deleteForward"]],
+  Home: ["Home", 36, []],
+  End: ["End", 35, []],
+  PageUp: ["PageUp", 33, []],
+  PageDown: ["PageDown", 34, []],
+  ArrowLeft: ["ArrowLeft", 37, []],
+  ArrowUp: ["ArrowUp", 38, []],
+  ArrowRight: ["ArrowRight", 39, []],
+  ArrowDown: ["ArrowDown", 40, []],
+};
+
+/** The debugging socket of a target as this script reaches it: a browser attached to may name
+ * another address in its answer than the one it was reached through. */
+const socketUrl = (target, endpoint) => {
+  const url = new URL(target.webSocketDebuggerUrl);
+  const origin = new URL(endpoint);
+  url.host = origin.host;
+  url.protocol = origin.protocol === "https:" ? "wss:" : "ws:";
+  return url.href;
+};
+
 /** A TCP port that was free a moment ago, for the browser's debugging endpoint. */
 const freePort = () =>
   new Promise((resolve, reject) => {
@@ -98,47 +127,56 @@ class Session {
  * Opens `url` in a new headless browser and returns the page. Options: width, height, scale,
  * mobile (touch emulation and the mobile viewport meta), wait (ms of settling time before the
  * first screenshot is allowed).
+ *
+ * With VP_HEADED=1 the browser shows its window, to watch a script drive it. With CDP_URL (the
+ * debugging address of a browser that is already running, as http://127.0.0.1:9222) no browser is
+ * started: the page is opened in that one, which keeps running afterwards. That browser may render
+ * text with another rasteriser (a Linux browser reached through a forwarded port, for instance).
  */
 export async function openPage(url, { width = 1440, height = 900, scale = 1, mobile = false, wait = 400 } = {}) {
+  const attach = process.env.CDP_URL?.replace(/\/$/, "");
   const browser = findBrowser();
-  if (!browser) throw new Error("No Edge or Chrome found. Set BROWSER_PATH to the browser executable.");
+  if (!browser && !attach) throw new Error("No Edge or Chrome found. Set BROWSER_PATH to the browser executable.");
 
-  const profile = fs.mkdtempSync(path.join(os.tmpdir(), "vp-cdp-"));
-  const port = await freePort();
+  const profile = attach ? null : fs.mkdtempSync(path.join(os.tmpdir(), "vp-cdp-"));
+  const port = attach ? null : await freePort();
   // Edge may hand the command over to a second process and exit at once, so the browser is not
   // waited on through this child but through its debugging endpoint; it is closed over the protocol.
-  const child = spawn(
-    browser,
-    [
-      "--headless=new",
-      "--disable-gpu",
-      "--hide-scrollbars",
-      "--no-first-run",
-      "--disable-extensions",
-      `--remote-debugging-port=${port}`,
-      `--user-data-dir=${profile}`,
-      "--window-size=1440,900",
-      "about:blank",
-    ],
-    { stdio: "ignore" }
-  );
+  const child = attach
+    ? { kill() {}, on() {} }
+    : spawn(
+        browser,
+        [
+          ...(process.env.VP_HEADED ? [] : ["--headless=new"]),
+          "--disable-gpu",
+          "--hide-scrollbars",
+          "--no-first-run",
+          "--disable-extensions",
+          `--remote-debugging-port=${port}`,
+          `--user-data-dir=${profile}`,
+          "--window-size=1440,900",
+          "about:blank",
+        ],
+        { stdio: "ignore" }
+      );
   child.on("error", () => {});
 
+  const endpoint = attach ?? `http://127.0.0.1:${port}`;
   let ready = false;
   for (let i = 0; i < 150 && !ready; i++) {
     await sleep(100);
-    ready = await fetch(`http://127.0.0.1:${port}/json/version`)
+    ready = await fetch(`${endpoint}/json/version`)
       .then((response) => response.ok)
       .catch(() => false);
   }
   if (!ready) {
     child.kill();
-    await remove(profile);
-    throw new Error("The browser did not open its debugging port.");
+    if (profile) await remove(profile);
+    throw new Error(attach ? `No browser answers on ${attach}.` : "The browser did not open its debugging port.");
   }
 
-  const target = await fetch(`http://127.0.0.1:${port}/json/new?about:blank`, { method: "PUT" }).then((r) => r.json());
-  const socket = new WebSocket(target.webSocketDebuggerUrl);
+  const target = await fetch(`${endpoint}/json/new?about:blank`, { method: "PUT" }).then((r) => r.json());
+  const socket = new WebSocket(socketUrl(target, endpoint));
   await new Promise((resolve, reject) => {
     socket.addEventListener("open", resolve, { once: true });
     socket.addEventListener("error", reject, { once: true });
@@ -148,13 +186,16 @@ export async function openPage(url, { width = 1440, height = 900, scale = 1, mob
 
   // A script that ends without closing the page (an error, Ctrl+C) must not leave its browser
   // running for the rest of the day: the browser's own process is noted and ended as this one exits.
-  const version = await fetch(`http://127.0.0.1:${port}/json/version`).then((r) => r.json());
-  const browserSocket = new WebSocket(version.webSocketDebuggerUrl);
+  const version = await fetch(`${endpoint}/json/version`).then((r) => r.json());
+  const browserSocket = new WebSocket(socketUrl(version, endpoint));
   await new Promise((resolve, reject) => {
     browserSocket.addEventListener("open", resolve, { once: true });
     browserSocket.addEventListener("error", reject, { once: true });
   });
-  const { processInfo } = await new Session(browserSocket).send("SystemInfo.getProcessInfo");
+  // (the process of a browser this script attached to is not this one's to end)
+  const { processInfo } = attach
+    ? { processInfo: [] }
+    : await new Session(browserSocket).send("SystemInfo.getProcessInfo");
   browserSocket.close();
   const browserPid = processInfo.find((process) => process.type === "browser")?.id;
   const endBrowser = () => {
@@ -261,13 +302,21 @@ export async function openPage(url, { width = 1440, height = 900, scale = 1, mob
       await send("Input.dispatchMouseEvent", { type: "mouseReleased", x: to.x, y: to.y, button: "left", clickCount: 1 });
     },
 
-    /** Presses a key with optional modifiers ("ctrl", "shift", "alt", "meta"). */
+    /** Presses a key with optional modifiers ("ctrl", "shift", "alt", "meta"). `key` is a single
+     * character or one of Enter, Tab, Space, Escape, Backspace, Delete, Home, End, PageUp, PageDown,
+     * ArrowLeft, ArrowUp, ArrowRight and ArrowDown. */
     async key(key, modifiers = []) {
       const codes = { ctrl: 2, shift: 8, alt: 1, meta: 4 };
       const modifierBit = modifiers.reduce((bits, m) => bits | (codes[m] ?? 0), 0);
-      const base = { key, modifiers: modifierBit, windowsVirtualKeyCode: key.toUpperCase().charCodeAt(0) };
+      const [name, virtual, commands] = NAMED_KEYS[key] ?? [key, key.toUpperCase().charCodeAt(0), []];
+      const base = { key: name, modifiers: modifierBit, windowsVirtualKeyCode: virtual, commands };
       await send("Input.dispatchKeyEvent", { type: "keyDown", ...base });
       await send("Input.dispatchKeyEvent", { type: "keyUp", ...base });
+    },
+
+    /** Scrolls the page under a point by `deltaY` pixels, as the mouse wheel would. */
+    async wheel(deltaY, x = 0, y = 0) {
+      await send("Input.dispatchMouseEvent", { type: "mouseWheel", x, y, deltaX: 0, deltaY });
     },
 
     /** Waits for `ms`. */
@@ -280,15 +329,23 @@ export async function openPage(url, { width = 1440, height = 900, scale = 1, mob
       fs.writeFileSync(file, Buffer.from(data, "base64"));
     },
 
-    /** Closes the browser and removes its profile. */
+    /** Closes the browser and removes its profile (only this page, in a browser attached to). */
     async close() {
+      if (attach) {
+        socket.close();
+        await fetch(`${endpoint}/json/close/${target.id}`).catch(() => {});
+        process.off("exit", endBrowser);
+        process.off("SIGINT", onInterrupt);
+        process.off("SIGTERM", onInterrupt);
+        return;
+      }
       try {
         await Promise.race([send("Browser.close"), sleep(2000)]);
       } catch {
         // The browser may close the socket before answering.
       }
       child.kill();
-      await remove(profile);
+      if (profile) await remove(profile);
       process.off("exit", endBrowser);
       process.off("SIGINT", onInterrupt);
       process.off("SIGTERM", onInterrupt);

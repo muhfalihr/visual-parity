@@ -128,3 +128,14 @@
     @apply font-sans;
     }
 }
+
+/* A scrollable area that must not show a bar: the page of a shell scrolls without one, so its
+ * layout does not move by the width of a scrollbar. The generated primitives use it too. */
+@utility no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+
+  &::-webkit-scrollbar {
+    display: none;
+  }
+}

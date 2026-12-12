@@ -9,7 +9,7 @@ import {
   UsersIcon,
 } from "lucide-react"
 
-import { BoltIcon } from "./shell-icons"
+import { BoltIcon } from "@/components/icons"
 
 /** Colour of the status dot shown in place of an icon. */
 export type ShellTone = "green" | "violet" | "blue" | "amber" | "rose"

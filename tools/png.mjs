@@ -9,6 +9,8 @@
 //   node png.mjs scany  <image.png> <x> [y0 y1]                      colour runs along a column
 //   node png.mjs hist   <image.png> <x,y,w,h> [n]                   most frequent colours in a region
 //   node png.mjs ink    <image.png> <x,y,w,h> [bg] [tolerance]      ink box of what is drawn on bg
+//   node png.mjs words  <image.png> <x,y,w,h> [bg] [tolerance] [gap]  where each word of a text line starts and ends
+//   node png.mjs bands  <image.png> <x,y,w,h> [bg] [tolerance]      runs of rows with ink, each with its x range
 //   node png.mjs dump   <image.png> <x,y,w,h>                       region drawn as text, one char per pixel
 //   node png.mjs bar    <image.png> <x,y,w,h> [bg] [tolerance]      ink count per column, as one line
 //   node png.mjs grid   <image.png> <x,y,w,h> [bg]                  luma above the background, one number per pixel
@@ -187,6 +189,71 @@ function profile(img, x, y, w, h, background, tolerance) {
   return { rows: span(rows), cols: span(cols) };
 }
 
+// Lists the horizontal bands of ink in a region: each run of rows that differ from the background
+// colour, with the x range of its ink. The lines of a text column, their height and their spacing
+// can be read off this way without a crop.
+function bands(img, x, y, w, h, background, tolerance) {
+  const bg = background.match(/[0-9a-f]{2}/gi).map((v) => parseInt(v, 16));
+  const extents = [];
+  for (let dy = 0; dy < h; dy++) {
+    let min = Infinity;
+    let max = -Infinity;
+    for (let dx = 0; dx < w; dx++) {
+      const [r, g, b] = pixel(img, x + dx, y + dy);
+      if (Math.max(Math.abs(r - bg[0]), Math.abs(g - bg[1]), Math.abs(b - bg[2])) <= tolerance) continue;
+      if (dx < min) min = dx;
+      if (dx > max) max = dx;
+    }
+    extents.push(min === Infinity ? null : [min, max]);
+  }
+  let start = -1;
+  for (let dy = 0; dy <= h; dy++) {
+    const hasInk = dy < h && extents[dy];
+    if (hasInk && start === -1) start = dy;
+    if (!hasInk && start !== -1) {
+      let min = Infinity;
+      let max = -Infinity;
+      for (let row = start; row < dy; row++) {
+        min = Math.min(min, extents[row][0]);
+        max = Math.max(max, extents[row][1]);
+      }
+      console.log(`y=${y + start}..${y + dy - 1} (${String(dy - start).padStart(3)} rows)  x=${x + min}..${x + max}`);
+      start = -1;
+    }
+  }
+}
+
+// Where each word of a line of text starts and ends: a run of columns with ink, cut at `gap` empty
+// columns in a row. A reference and a replica are compared word by word this way, which tells a
+// right size and letter-spacing from a right weight better than the mean difference of the pixels
+// does (that one also depends on how the glyphs are anti-aliased).
+function words(img, x, y, w, h, background, tolerance, gap) {
+  const bg = background.match(/[0-9a-f]{2}/gi).map((v) => parseInt(v, 16));
+  const inked = [];
+  for (let dx = 0; dx < w; dx++) {
+    let ink = false;
+    for (let dy = 0; dy < h && !ink; dy++) {
+      const [r, g, b] = pixel(img, x + dx, y + dy);
+      ink = Math.max(Math.abs(r - bg[0]), Math.abs(g - bg[1]), Math.abs(b - bg[2])) > tolerance;
+    }
+    inked.push(ink);
+  }
+  const spans = [];
+  let start = -1;
+  let empty = 0;
+  for (let dx = 0; dx <= w; dx++) {
+    if (dx < w && inked[dx]) {
+      if (start === -1) start = dx;
+      empty = 0;
+    } else if (start !== -1 && ++empty >= gap) {
+      spans.push([x + start, x + dx - empty + 1]);
+      start = -1;
+    }
+  }
+  if (start !== -1) spans.push([x + start, x + w]);
+  return spans;
+}
+
 // Draws a small region as text (one character per pixel, darker pixels first) to see the exact
 // shape of an icon, a corner or a glyph without opening an image viewer.
 const RAMP = " .:-=+*#%@";
@@ -240,7 +307,7 @@ function barcode(img, x, y, w, h, background, tolerance) {
 }
 
 const USAGE =
-  "usage: png.mjs size <png> | sample <png> x,y ... | crop <png> x,y,w,h <scale> <out.png> | scanx <png> <y> [x0 x1] | scany <png> <x> [y0 y1] | hist <png> x,y,w,h [n] | ink <png> x,y,w,h [bg] [tolerance] | bar <png> x,y,w,h [bg] [tolerance] | dump <png> x,y,w,h | grid <png> x,y,w,h [bg]";
+  "usage: png.mjs size <png> | sample <png> x,y ... | crop <png> x,y,w,h <scale> <out.png> | scanx <png> <y> [x0 x1] | scany <png> <x> [y0 y1] | hist <png> x,y,w,h [n] | ink <png> x,y,w,h [bg] [tolerance] | words <png> x,y,w,h [bg] [tolerance] [gap] | bands <png> x,y,w,h [bg] [tolerance] | bar <png> x,y,w,h [bg] [tolerance] | dump <png> x,y,w,h | grid <png> x,y,w,h [bg]";
 
 function main([mode, file, ...args]) {
   if (!file) {
@@ -255,6 +322,13 @@ function main([mode, file, ...args]) {
     const [x, y, w, h] = args[0].split(",").map(Number);
     const detail = barcode(img, x, y, w, h, args[1] ?? hex(pixel(img, x, y)), Number(args[2] ?? 24));
     if (args[3] === "detail") process.stdout.write(detail);
+  } else if (mode === "bands") {
+    const [x, y, w, h] = args[0].split(",").map(Number);
+    bands(img, x, y, w, h, args[1] ?? hex(pixel(img, x, y)), Number(args[2] ?? 16));
+  } else if (mode === "words") {
+    const [x, y, w, h] = args[0].split(",").map(Number);
+    const spans = words(img, x, y, w, h, args[1] ?? hex(pixel(img, x, y)), Number(args[2] ?? 24), Number(args[3] ?? 2));
+    console.log(spans.map(([start, end]) => `${start}-${end}(${end - start})`).join("  "));
   } else if (mode === "dump") {
     dump(img, ...args[0].split(",").map(Number));
   } else if (mode === "grid") {
@@ -311,4 +385,4 @@ if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) 
   }
 }
 
-export { readPng, writePng, pixel, hex, histogram, profile, scan };
+export { readPng, writePng, pixel, hex, histogram, profile, scan, words };

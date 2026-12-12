@@ -1,0 +1,149 @@
+/*
+ * Design tokens for the community feed shell replica.
+ *
+ * The dark values were measured on the public reference screenshot with tools/png.mjs and the
+ * fitting scripts. The light theme has no full-size reference (only a scaled public thumbnail),
+ * so its colours are estimates calibrated against that thumbnail. All of them are scoped to this
+ * block through html[data-block], so portal content (menus, the drawer) inherits them too and
+ * nothing leaks into other blocks.
+ *
+ * Font sizes and weights of the texts are written where they are used: each text was fitted
+ * against the reference on the extent of every word, the amount of ink it leaves and its score, so
+ * the values do not sit on the usual type scale. How the glyphs are rasterised is the one thing
+ * CSS does not reach: see the README.
+ */
+
+html[data-block="app-shell-13"] {
+  --background: #fcfcfc;
+  --foreground: #0a0a0a;
+  --card: #fcfcfc;
+  --card-foreground: #0a0a0a;
+  --popover: #ffffff;
+  --popover-foreground: #0a0a0a;
+  --primary: #171717;
+  --primary-foreground: #ffffff;
+  --secondary: #f0f0f0;
+  --secondary-foreground: #171717;
+  --muted: #f4f4f4;
+  --muted-foreground: #737373;
+  --accent: #f0f0f0;
+  --accent-foreground: #171717;
+  --border: #e8e8e8;
+  --input: #e3e3e3;
+  --ring: #a3a3a3;
+  --sidebar: #ffffff;
+  --sidebar-foreground: #0a0a0a;
+  --sidebar-accent: #f3f3f3;
+  --sidebar-accent-foreground: #171717;
+  --sidebar-border: #e8e8e8;
+  --sidebar-ring: #a3a3a3;
+
+  /* geometry */
+  --fd-sidebar: 240px;
+  --fd-header: 54px;
+  --fd-radius-tile: 8.8px;
+
+  /* surfaces and inks that are not part of the shared token set */
+  /* --fd-quiet is the muted text and icon colour; --fd-label the sidebar's group labels */
+  --fd-quiet: #737373;
+  --fd-label: #606060;
+  /* --fd-divider draws the header's bottom border and the sidebar's section rules */
+  --fd-divider: #ededed;
+  --fd-card-ring: #e9e9e9;
+  --fd-hover: #f0f0f0;
+  --fd-active: #f3f3f3;
+  --fd-active-ink: #171717;
+  --fd-tile: #171717;
+  --fd-tile-ink: #fafafa;
+  --fd-field: #ffffff;
+  --fd-field-border: #e3e3e3;
+  --fd-button: #ffffff;
+  --fd-button-border: #e5e5e5;
+  --fd-counter: #171717;
+  --fd-counter-ink: #ffffff;
+  --fd-avatar: #e5e5e5;
+  --fd-avatar-ink: #171717;
+  --fd-beta-bg: #fff1f2;
+  --fd-beta-border: #fecdd3;
+  --fd-beta-text: #be123c;
+  --fd-pro-bg: #e3f7f0;
+  --fd-pro-border: #bfe9db;
+  --fd-pro-text: #065f46;
+  /* --fd-live is the dot of a live feed in the sidebar; --fd-online the presence dot on the avatar */
+  --fd-live: #00c950;
+  --fd-online: #00bc7d;
+}
+
+html.dark[data-block="app-shell-13"] {
+  --background: #0a0a0a;
+  --foreground: #fafafa;
+  --card: #151515;
+  --card-foreground: #fafafa;
+  --popover: #171717;
+  --popover-foreground: #fafafa;
+  --primary: #fafafa;
+  --primary-foreground: #171717;
+  --secondary: #1f1f1f;
+  --secondary-foreground: #fafafa;
+  --muted: #1f1f1f;
+  --muted-foreground: #a1a1a1;
+  --accent: #27272a;
+  --accent-foreground: #fafafa;
+  --border: #292a2a;
+  --input: #383838;
+  --ring: #8f8f8f;
+  --sidebar: #0a0a0a;
+  --sidebar-foreground: #fafafa;
+  --sidebar-accent: #151515;
+  --sidebar-accent-foreground: #e5e5e5;
+  --sidebar-border: #292a2a;
+  --sidebar-ring: #8f8f8f;
+
+  --fd-quiet: #a1a1a1;
+  --fd-label: #afafaf;
+  --fd-divider: #222323;
+  --fd-card-ring: #212121;
+  --fd-hover: #1a1a1a;
+  --fd-active: #151515;
+  --fd-active-ink: #e5e5e5;
+  --fd-tile: #e5e5e5;
+  --fd-tile-ink: #171717;
+  --fd-field: #141414;
+  --fd-field-border: #383838;
+  --fd-button: #141414;
+  --fd-button-border: #2e2e2e;
+  --fd-counter: #e5e5e5;
+  --fd-counter-ink: #171717;
+  --fd-avatar: #2b2b2b;
+  --fd-avatar-ink: #fafafa;
+  --fd-beta-bg: #2e1717;
+  --fd-beta-border: #5b2728;
+  --fd-beta-text: #ff6467;
+  --fd-pro-bg: #08241b;
+  --fd-pro-border: #06442f;
+  --fd-pro-text: #00bc7d;
+  --fd-live: #00c950;
+  --fd-online: #00bc7d;
+}
+
+@layer components {
+  /* The top bar is drawn on a layer of its own, as a bar with a backdrop effect is. That is what
+   * the reference shows: its text and icons are anti-aliased in greys, without the colour fringes
+   * ClearType draws elsewhere on the page. Nothing ever scrolls under the bar, so the blur itself
+   * changes nothing. */
+  .vp-feed-header {
+    backdrop-filter: blur(1px);
+  }
+
+  /* Plan chip at the end of a sidebar row; the plan picks the colours. */
+  .vp-feed-chip[data-plan="beta"] {
+    background: var(--fd-beta-bg);
+    border-color: var(--fd-beta-border);
+    color: var(--fd-beta-text);
+  }
+  .vp-feed-chip[data-plan="pro"] {
+    background: var(--fd-pro-bg);
+    border-color: var(--fd-pro-border);
+    color: var(--fd-pro-text);
+  }
+}

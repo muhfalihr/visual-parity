@@ -1,6 +1,7 @@
 import type { ComponentType } from "react"
 
 import { AppShell } from "@/blocks/app-shell-1"
+import { FeedShell } from "@/blocks/app-shell-13"
 
 export interface BlockEntry {
   /** Id of the reference block in the master inventory; also the route (`#/<id>`). */
@@ -18,5 +19,12 @@ export const blocks: BlockEntry[] = [
     summary:
       "Sidebar yang bisa dilipat jadi icon rail dan digeser lebarnya, workspace switcher, navigasi bersarang, user menu, dan header breadcrumb.",
     Component: AppShell,
+  },
+  {
+    id: "app-shell-13",
+    title: "App Shell — Community Feed App",
+    summary:
+      "Sidebar navigasi dengan grup, chip plan, dan titik feed aktif; top bar dengan merek, pencarian, tombol buat, dan akun; halaman berisi kartu feed.",
+    Component: FeedShell,
   },
 ]

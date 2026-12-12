@@ -13,6 +13,7 @@ Replika visual blok antarmuka dari katalog ReUI, ditulis ulang dari nol dengan k
 | #3 | Navbar — Editor Action Bar | `navbar-13` | selesai, tema gelap dan keadaan pointer/fokus terukur | [navbar-13.md](docs/navbar-13.md) |
 | #4 | Navbar — Marketing Mega Menu | `navbar-12` | selesai, tema gelap, keadaan pointer/fokus/keyboard dan animasi terukur | [navbar-12.md](docs/navbar-12.md) |
 | #5 | Auth — Invite-Only Sign-In | `auth-19` | selesai, tema gelap dan terang, keadaan pointer/keyboard dan waktu transisi terukur | [auth-19.md](docs/auth-19.md) |
+| #5 (antrean lama) | Dashboard — Voice Agent Calls | `dashboard-4` | selesai, tema gelap dan terang, 144 keadaan pointer/keyboard dan waktu animasi terukur | [dashboard-4.md](docs/dashboard-4.md) |
 
 README ini memuat hal yang berlaku untuk seluruh proyek. Hasil pengukuran, tipografi, cara memakai, dan keterbatasan tiap replika ditulis di [`docs/`](docs/), satu berkas per replika.
 
@@ -20,7 +21,7 @@ Master Inventory (711 baris: 687 blok Pro + 24 template Ultimate, tanpa 667 Moti
 
 ## Antrean
 
-Sejak #5 blok dipilih dari yang akan dipakai di proyek dashboard yang dibangun ulang dari nol, bukan menurut urutan rating inventaris. Semuanya blok Pro di katalog, jadi setiap replika dibangun dari pratinjau publiknya saja dan dikerjakan satu blok per *go-ahead*. `dashboard-4`, antrean lama #5, ditunda karena tidak ada dalam rencana proyek itu.
+Sejak #5 blok dipilih dari yang akan dipakai di proyek dashboard yang dibangun ulang dari nol, bukan menurut urutan rating inventaris. Semuanya blok Pro di katalog, jadi setiap replika dibangun dari pratinjau publiknya saja dan dikerjakan satu blok per *go-ahead*. `dashboard-4` adalah #5 antrean yang lama; ia tidak ada dalam rencana proyek itu, tetapi sudah dikerjakan dan diselesaikan sebagai replika keenam (lihat tabel Status).
 
 | # | Blok | Id dan pratinjau | Dipakai untuk |
 | --- | --- | --- | --- |
@@ -52,9 +53,10 @@ Kolom terakhir hanya diisi untuk halaman yang pemetaannya sudah putus. Cadangan 
 | --- | --- |
 | React 19, TypeScript 7, Vite 8 | aplikasi, pemeriksaan tipe (`tsc -b`), build |
 | Tailwind CSS 4 | seluruh styling; token blok sebagai CSS variable |
-| shadcn/ui (CLI, preset `base-nova`) di atas Base UI | primitif gratis: button, kartu, input, grup input, label, separator, menu, navigation menu, tooltip, popover, sheet, breadcrumb, avatar |
+| shadcn/ui (CLI, preset `base-nova`) di atas Base UI | primitif gratis: button, kartu, input, grup input, label, separator, menu, navigation menu, tooltip, popover, sheet, breadcrumb, avatar, dialog, select, tab, pembungkus grafik |
 | lucide-react | ikon |
-| Geist (`@fontsource-variable/geist`) | huruf yang sama dengan referensi, disajikan dari paket npm |
+| Recharts | grafik garis dengan isi arsir di `dashboard-4` |
+| Geist dan Geist Mono (`@fontsource-variable/geist`, `@fontsource-variable/geist-mono`) | huruf yang sama dengan referensi, disajikan dari paket npm |
 | oxlint | lint |
 
 ## Menjalankan
@@ -69,7 +71,7 @@ npm run preview    # menyajikan dist/ di http://localhost:4173
 npm run lint       # oxlint
 ```
 
-Rute ditulis di hash: `#/` adalah galeri, `#/<id>` menampilkan satu replika (`#/app-shell-1`, `#/app-shell-13`, `#/navbar-13`, `#/navbar-12`, `#/auth-19`). `?theme=dark` atau `?theme=light` memaksakan tema; `?bare` menyembunyikan toolbar melayang agar tangkapan layar hanya berisi replika.
+Rute ditulis di hash: `#/` adalah galeri, `#/<id>` menampilkan satu replika (`#/app-shell-1`, `#/app-shell-13`, `#/navbar-13`, `#/navbar-12`, `#/auth-19`, `#/dashboard-4`). `?theme=dark` atau `?theme=light` memaksakan tema; `?bare` menyembunyikan toolbar melayang agar tangkapan layar hanya berisi replika.
 
 Setiap replika adalah komponen React yang diekspor dari `src/blocks/<id>/` dan menerima data sendiri. Contoh pemakaiannya dan apa yang bisa dicoba ada di dokumen blok masing-masing.
 
@@ -82,6 +84,7 @@ src/
   blocks/navbar-13/       replika Prioritas #3   (docs/navbar-13.md)
   blocks/navbar-12/       replika Prioritas #4   (docs/navbar-12.md)
   blocks/auth-19/        replika Prioritas #5   (docs/auth-19.md)
+  blocks/dashboard-4/    replika #5 antrean lama   (docs/dashboard-4.md)
     *.css                 token blok untuk kedua tema, terbatas pada html[data-block="<id>"]
     index.tsx             komponen replika
     *.ts, *.tsx           tipe data, contoh data, bagian-bagian shell
@@ -108,7 +111,7 @@ Setiap token blok didefinisikan di bawah `html[data-block="<id>"]`, sehingga isi
 - Hanya tangkapan layar dan pratinjau publik yang dibaca. HTML, JSX, dan daftar kelas versi berbayar tidak dibaca, tidak dibongkar dari bundle pratinjau, dan tidak direkonstruksi.
 - Logo, Motion Icons, ilustrasi, dan nama contoh milik ReUI tidak direplika: wordmark memakai nama fiktif, avatar memakai inisial, ikon memakai Lucide.
 - Nama kelas dibuat sendiri dan deskriptif; tidak ada nama kelas milik ReUI.
-- Hanya pustaka gratis: React, Tailwind, Base UI, shadcn/ui, Lucide, Geist (semuanya berlisensi terbuka).
+- Hanya pustaka gratis: React, Tailwind, Base UI, shadcn/ui, Lucide, Recharts, Geist (semuanya berlisensi terbuka).
 - Label navigasi mengikuti kata umum yang terlihat pada tangkapan layar publik; itu isi contoh, bukan kode.
 
 Materi riset (tangkapan layar referensi, gambar pemasaran, unduhan font) disimpan di `_research/`, yang diabaikan git dan tidak pernah di-commit; inventaris yang di-commit tidak memuat deskripsi asli katalog.
@@ -188,6 +191,16 @@ Data skill tidak disertakan di repositori ini.
 - *Outline* di Tailwind 4: `outline-none` juga mematikan `focus-visible:outline-2` yang ditulis belakangan (pakai `focus-visible:outline-solid`), dan `outline-2` membawa `outline-offset: 2px` (tambahkan `focus-visible:outline-offset-0`). Ring `box-shadow` dilukis di bawah garis bawah teks, jadi tautan yang fokus keyboardnya menggantikan garis bawah (catatan kaki `auth-19`) memakai *outline*.
 - Kotak jangkar `inline` mengikuti metrik font Windows (17px pada huruf 12.625px), bukan ukuran hurufnya. Kotak 15px seperti di referensi didapat dengan `inline-block leading-[15px]`.
 - Ukuran huruf referensi tetap dan pecahan pada semua lebar jendela (di `auth-19`: 24.6px, 14.66px, 14.25px, 12.625px), jadi ditulis sebagai nilai, bukan langkah.
+- Di Recharts, label sumbu yang diganti dengan komponen sendiri harus merender `className` yang diberikan padanya: sumbu membaca huruf label pertamanya untuk mengukur label yang lain, dan tanpa kelas itu label diukur pada 16px sehingga banyak yang dibuang. `tickFormatter` menerima nilai dan indeksnya di daftar label yang tersisa, bukan di data, jadi di `dashboard-4` label per jam diterjemahkan lewat peta dari nilai ke teksnya; `payload.coordinate` adalah posisi titiknya sebelum sumbu menggeser label agar tetap di dalam grafik.
+- `SelectContent` hasil generate tidak punya padding: `p-1` ada di `SelectGroup`. Tanpa grup, padding harus diberikan ke `SelectContent` sendiri, kalau tidak opsi pertama menempel di garisnya.
+- `DialogFooter` menarik dirinya dengan margin negatif sampai tepi `DialogContent`, dan jarak antara header dan footer adalah `gap` si konten: `gap-0` menempelkan footer ke header dan menghilangkan ruang di bawah deskripsi.
+- Keadaan `dashboard-4` dinilai per blok 24px terhadap selisih tangkapan diam, dengan perubahan tiap piksel dipotong pada 24 tingkat luma: tangkapan keadaan referensinya berasal dari *frame* rekaman, yang menggeser warna satu-dua tingkat dan membuat area berwarna (logo) berbeda antar *frame*, sehingga skor satu kotak besar menyembunyikan satu kontrol yang digambar berbeda.
+- `Tabs` (Base UI) menaruh hanya tab yang terpilih di urutan `Tab`; tab lain dicapai dengan tombol panah. Bila referensi membuat setiap tab perhentian `Tab` sendiri (di `dashboard-4`), beri `tabIndex={0}` pada tiap pemicunya; `Tab` lalu hanya memindahkan ringnya, tanpa mengaktifkan tab. Warna tab terpilih harus ditulis dengan varian temanya juga (`dark:data-active:bg-…`), sebab aturan primitif `dark:data-active:bg-input/30` mengalahkan aturan yang tanpa varian.
+- `animate-out` (tw-animate-css) tidak menahan *frame* terakhirnya (`animation-fill-mode: none`), dan Base UI melepas popup yang sedang menutup setelah animasi kotaknya selesai. Latar belakang yang animasinya lebih singkat daripada kotaknya karena itu kembali pekat di antara kedua waktu itu; di `dashboard-4` keduanya diberi durasi yang sama dan `animation-fill-mode: forwards`.
+- Tooltip Recharts berbalik ke kiri titiknya 2px lebih lambat daripada referensinya. Di `dashboard-4` belokannya dilakukan sendiri setelah kotak tooltip terukur (`useLayoutEffect`, `offsetWidth`), dengan `allowEscapeViewBox={{ x: true }}`. Lebar tooltipnya hanya diukur saat isinya berganti, jadi tidak bisa diuji dengan menyuntik gaya. Recharts juga menyalakan tooltip dari `mouseenter` saja: bila sesuatu muncul di bawah pointer yang diam (dialog yang menutup di atas grafik), peramban hanya mengirim peristiwa batas, dan peristiwa itu ditahan bila tidak datang bersama gerakan pointer.
+- Waktu animasi dibaca dari posisi per *frame*, bukan dari kesan lamanya. Lintasan tooltip yang dibaca "≈200ms" ternyata, setelah posisi tiap *frame* dicocokkan ke kurva CSS, adalah `transform 400ms ease` (bawaan Recharts), cocok sampai < 1px untuk gerakan pointer maupun fokus keyboard: kurva itu cepat di tengah, sehingga yang terlihat bergerak hanya separuh waktunya.
+- Animasi juga harus dibaca dari apa yang berubah di seluruh halaman dari satu *frame* ke berikutnya, bukan dari satu titik atau satu kolom. Grafik `dashboard-4` lama dinilai "tidak beranimasi" dari baris garisnya saja; garisnya memang berdiri diam, tetapi arsiran di bawahnya disapu dari kiri ke kanan selama 1500ms (kurva `ease`, dari titik pertama sampai titik terakhir) dan berubah bentuk dari bentuk lamanya bila bilah alat mengganti deretnya. Keduanya perilaku bawaan Recharts: `Area` dengan animasinya menggambar dirinya saat *mount* dan mengubah bentuk saat datanya berganti, `Line` dibuat tanpa animasi, dan `Area`-nya diberi `key` nama angkanya, sehingga memilih angka lain me-*mount*-nya ulang dan sapuan itu terulang. Tangkapan halaman yang sedang beranimasi butuh jeda: `tools/shot.mjs` menunggu 400ms secara bawaan, terlalu pendek untuk sapuan 1,5 detik (`--wait 3500`).
+- Saat grafik Recharts mendapat fokus dari keyboard, tooltip-nya ditaruh di tengah kotaknya sendiri, yang mencakup label sumbu. Referensi menaruhnya 201px di bawah tepi atas bidang grafik dan menjaga baris itu saat tombol panah memindahkan hari; di `dashboard-4` tooltip dinaikkan 18px selama fokus keyboard (`:focus-visible`) berada di dalam grafik dan pointer tidak di atasnya. Perhentian `Tab` grafik adalah `<svg>` permukaannya, bukan pembungkusnya.
 
 ## Lisensi
 

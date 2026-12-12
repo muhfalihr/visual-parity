@@ -1,0 +1,335 @@
+/*
+ * Design tokens for the voice-calls dashboard replica (a header, a toolbar of selects and
+ * buttons, a panel of six figures with a chart, and two cards).
+ *
+ * The dark values were measured on the public reference screenshots with tools/png.mjs: the
+ * resting page, the pointer over each control, the menus and selects open, the dialog, the toast
+ * and the chart's tooltip. The light theme has no full-size reference: its flat surfaces come
+ * from the public thumbnail of this block (tools/read-image.mjs), a page of 1200 by 800 reduced
+ * to nine tenths and compressed, which WebP shifts by about one level, so they are the nearest
+ * solid colours, its outlines and its fill are read from how far they dim a row, and what the
+ * thumbnail does not show (a rule under the pointer, a gridline, the badges that are cut off)
+ * mirrors the dark theme. Everything is scoped to this block through
+ * html[data-block], so the portal content (menus, the dialog, the toast) inherits it too and
+ * nothing leaks into the other blocks.
+ *
+ * The colours are the neutral scale the primitives expect (background, card, popover, muted,
+ * primary, destructive and their inks), so the shadcn primitives keep their own state styles:
+ * a menu item lights up with `accent`, the primary button dims with `primary/80`, a dialog's
+ * destructive action is painted with `destructive`.
+ *
+ * The outlines and rules are translucent (a share of white in the dark theme, of black in the
+ * light one), so that one token draws every outline of the reference: over the page it is the
+ * outline of a trigger, over a card the outline of a quiet button, over the selected figure the
+ * rule beside it.
+ *
+ * Font sizes and weights are written where they are used: each text was fitted against the
+ * reference on the extent of every word and its ink, so they do not sit on the usual type scale.
+ */
+
+@import "@fontsource-variable/geist-mono";
+
+html[data-block="dashboard-4"] {
+  --background: #ffffff;
+  --foreground: #0a0a0a;
+  --card: #fafafa;
+  --card-foreground: #0a0a0a;
+  --popover: #ffffff;
+  --popover-foreground: #0a0a0a;
+  --primary: #171717;
+  --primary-foreground: #fafafa;
+  --secondary: #f1f1f1;
+  --secondary-foreground: #171717;
+  --muted: #f1f1f1;
+  --muted-foreground: #737373;
+  --accent: #f1f1f1;
+  --accent-foreground: #0a0a0a;
+  --destructive: #e7000b;
+  --border: rgb(0 0 0 / 7%);
+  --input: rgb(0 0 0 / 16%);
+  --ring: #737373;
+
+  /* geometry */
+  --radius: 0.625rem;
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+
+  --d4-panel: #fafafa;
+  --d4-inset: #ffffff;
+  --d4-key: #f7f7f7;
+  --d4-tab-hover: #f5f5f5;
+  --d4-track: #f7f7f7;
+  --d4-axis: #666666;
+  --d4-axis-size: 12.8px;
+  --d4-grid: rgb(0 0 0 / 5%);
+  --d4-series: #155dfc;
+  --d4-cursor: rgb(0 0 0 / 6%);
+  --d4-area-tint: rgb(21 93 252 / 4%);
+  --d4-area-hatch: 0.1;
+  --d4-dialog-rule: #ececec;
+  --d4-logo: #525252;
+  --d4-framed: #ffffff;
+  --d4-framed-line: rgb(0 0 0 / 10%);
+
+  /* the ground of an outlined control of the toolbar and of a quiet button: white, a shade of
+   * grey under the pointer and while its menu is open, and a darker shade while it is held */
+  --d4-trigger: #ffffff;
+  --d4-trigger-hover: #f5f5f5;
+  --d4-trigger-press: #ebebeb;
+  /* the same control with a filter switched on: a shade of grey that it keeps while the filter
+   * stands, a step darker under the pointer */
+  --d4-filter-on: #f1f1f1;
+  --d4-filter-hover: #e6e6e6;
+
+  --d4-ok: #009466;
+  --d4-info: #8e51ff;
+
+  /* the badges of the connections: a tint, its outline and its text */
+  --d4-live: #e3f6ef;
+  --d4-live-line: #cfeee3;
+  --d4-live-ink: #13543c;
+  --d4-syncing: #f1ebff;
+  --d4-syncing-line: #8e51ff;
+  --d4-syncing-ink: #7433ea;
+  --d4-expired: #fdf3d9;
+  --d4-expired-line: #f0b113;
+  --d4-expired-ink: #92600a;
+  --d4-off: #ebebeb;
+  --d4-off-line: #a3a3a3;
+  --d4-off-ink: #525252;
+
+  /* the seven tones of the agents: the dot carries the tone, the tinted part of the bar a fifth
+   * of it, and the figure beside it a lighter step */
+  --d4-blue: #2b7fff;
+  --d4-blue-ink: #155dfc;
+  --d4-purple: #8e51ff;
+  --d4-purple-ink: #7433ea;
+  --d4-amber: #fe9a00;
+  --d4-amber-ink: #c27400;
+  --d4-green: #00bc7d;
+  --d4-green-ink: #008a5a;
+  --d4-red: #f42154;
+  --d4-red-ink: #d5164a;
+  --d4-cyan: #00b8db;
+  --d4-cyan-ink: #0087a4;
+  --d4-indigo: #615fff;
+  --d4-indigo-ink: #4a45d6;
+}
+
+html.dark[data-block="dashboard-4"] {
+  --background: #0a0a0a;
+  --foreground: #fafafa;
+  --card: #171717;
+  --card-foreground: #fafafa;
+  --popover: #171717;
+  --popover-foreground: #fafafa;
+  --primary: #e5e5e5;
+  --primary-foreground: #171717;
+  --secondary: #212121;
+  --secondary-foreground: #fafafa;
+  --muted: #262626;
+  --muted-foreground: #a1a1a1;
+  --accent: #262626;
+  --accent-foreground: #fafafa;
+  --destructive: #ff6469;
+  --border: rgb(255 255 255 / 10%);
+  --input: rgb(255 255 255 / 15%);
+  --ring: #737373;
+
+  --d4-panel: #181818;
+  --d4-inset: #171717;
+  --d4-key: #202020;
+  --d4-tab-hover: #1d1d1d;
+  --d4-track: #262626;
+  --d4-axis: #666666;
+  --d4-grid: rgb(255 255 255 / 5%);
+  --d4-cursor: rgb(255 255 255 / 8.6%);
+  --d4-area-hatch: 0.1;
+  --d4-dialog-rule: #242424;
+  --d4-logo: #fafafa;
+  --d4-framed: #171717;
+  --d4-framed-line: rgb(255 255 255 / 12%);
+
+  --d4-trigger: rgb(255 255 255 / 4.5%);
+  --d4-trigger-hover: rgb(255 255 255 / 4.5%);
+  --d4-trigger-press: rgb(255 255 255 / 7.5%);
+  --d4-filter-on: #262626;
+  --d4-filter-hover: #2f2f2f;
+
+  --d4-ok: #00bc7d;
+
+  --d4-live: #132f26;
+  --d4-live-line: #0e523b;
+  --d4-live-ink: #1abc7d;
+  --d4-syncing: #281f3a;
+  --d4-syncing-line: #412b6d;
+  --d4-syncing-ink: #8e51ff;
+  --d4-expired: #372e13;
+  --d4-expired-line: #654e0e;
+  --d4-expired-ink: #f0b113;
+  --d4-off: #212121;
+  --d4-off-line: #373737;
+  --d4-off-ink: #fafafa;
+
+  --d4-blue-ink: #50a2ff;
+  --d4-purple-ink: #a684ff;
+  --d4-amber-ink: #ffb917;
+  --d4-green-ink: #17d492;
+  --d4-red-ink: #ff637e;
+  --d4-cyan-ink: #17d3f2;
+  --d4-indigo-ink: #7c86ff;
+}
+
+/* The tinted part of an agent's bar: a fifth of the tone over the card. */
+html[data-block="dashboard-4"] {
+  --d4-blue-tint: rgb(43 127 255 / 21%);
+  --d4-purple-tint: rgb(142 81 255 / 21%);
+  --d4-amber-tint: rgb(254 154 0 / 21%);
+  --d4-green-tint: rgb(0 188 125 / 21%);
+  --d4-red-tint: rgb(244 33 84 / 21%);
+  --d4-cyan-tint: rgb(0 184 219 / 21%);
+  --d4-indigo-tint: rgb(97 95 255 / 21%);
+}
+
+/* Stacked in one column, below 640 pixels, the cells of the figures are parted by the outlines of
+ * the tabs themselves, and the rule of the selected figure stays inside its cell, above the
+ * outline; in a row it hangs a pixel below the cell, over the outline of the panel. */
+@media (max-width: 639.98px) {
+  html[data-block="dashboard-4"] [role="tab"]:not(:last-child) {
+    border-bottom-color: var(--border);
+  }
+
+  html[data-block="dashboard-4"] [role="tab"]::after {
+    bottom: 0;
+  }
+}
+
+/* The rule under a connection is a broken line, three pixels on and two off. It begins inside the
+ * row, twelve pixels in (seven from 640 to 1023 pixels), and runs over the outline of the panel
+ * on the right, as in the reference; a dashed border would start at the row's edge and put three
+ * pixels between its dashes. */
+html[data-block="dashboard-4"] .d4-connection {
+  position: relative;
+}
+
+html[data-block="dashboard-4"] .d4-connection::after {
+  content: "";
+  position: absolute;
+  inset: auto -1px 0 12px;
+  height: 1px;
+  background: repeating-linear-gradient(to right, var(--border) 0 3px, transparent 3px 5px);
+}
+
+@media (min-width: 640px) {
+  html[data-block="dashboard-4"] .d4-connection::after {
+    left: 7px;
+  }
+}
+
+@media (min-width: 1024px) {
+  html[data-block="dashboard-4"] .d4-connection::after {
+    left: 12px;
+  }
+}
+
+html[data-block="dashboard-4"] .d4-connection-last::after {
+  content: none;
+}
+
+/* The chart keeps its height whatever the width of the page: a day simply gets shorter. */
+html[data-block="dashboard-4"] .d4-chart {
+  width: 100%;
+  height: 444px;
+  aspect-ratio: auto;
+}
+
+/* The figures beside the agents' bars are set in the monospace member of the typeface, as in the
+ * reference: its digits are a little narrower than the sans ones and its 1 stands on a base line. */
+html[data-block="dashboard-4"] .d4-figure {
+  font-family: "Geist Mono Variable", ui-monospace, monospace;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+/* The chart's tooltip: the date of the day, a rule, and the measure with its figure. It is as
+ * wide as the longest of its lines asks, but never narrower than the tooltip of the Calls tab,
+ * which the shortest label leaves at that minimum; its text is set half a pixel smaller than
+ * the usual size, as the reference's is. */
+html[data-block="dashboard-4"] .d4-chart-tooltip {
+  min-width: 158px;
+  width: max-content;
+  padding: 4px 10px;
+  border: 1px solid color-mix(in srgb, var(--border) 50%, transparent);
+  border-radius: 10px;
+  background: var(--background);
+  color: var(--foreground);
+  font-size: 12.5px;
+  line-height: 20px;
+  box-shadow: 0 8px 16px rgb(0 0 0 / 12%);
+}
+
+html[data-block="dashboard-4"] .d4-chart-tooltip-rule {
+  height: 1px;
+  margin: 6px 0 10px;
+  background: color-mix(in srgb, var(--foreground) 5%, transparent);
+}
+
+/* The dialog leaves over 200 ms, the backdrop as long as its box. The primitive keeps both
+ * mounted until the box's animation has finished and then drops them; an animation does not hold
+ * its last frame by default, so a backdrop shorter than the box would come back at full strength
+ * between its own end and that drop. */
+html[data-block="dashboard-4"] [data-slot="dialog-overlay"][data-closed],
+html[data-block="dashboard-4"] [data-slot="dialog-content"][data-closed] {
+  animation-duration: 200ms;
+  animation-fill-mode: forwards;
+}
+
+/* The message at the top of the page. It drops in over 400 ms and leaves over 200 ms, as the
+ * reference's message does; both durations were read from a recording of the reference. Its icon
+ * stands a pixel higher and a pixel further from the text than the box's padding would put it. */
+html[data-block="dashboard-4"] .d4-toast {
+  position: fixed;
+  top: 24px;
+  left: 50%;
+  z-index: 60;
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  width: 356px;
+  margin-left: -178px;
+  padding: 7px 11px;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  background: var(--popover);
+  color: var(--foreground);
+  box-shadow: 0 8px 24px rgb(0 0 0 / 21%);
+  animation: d4-toast-in 400ms cubic-bezier(0.21, 1.02, 0.73, 1) both;
+}
+
+html[data-block="dashboard-4"] .d4-toast-leaving {
+  animation: d4-toast-out 200ms ease-in both;
+}
+
+@keyframes d4-toast-in {
+  from {
+    transform: translateY(-100%);
+    opacity: 0;
+  }
+  to {
+    transform: none;
+    opacity: 1;
+  }
+}
+
+@keyframes d4-toast-out {
+  from {
+    transform: none;
+    opacity: 1;
+  }
+  to {
+    transform: translateY(-12px);
+    opacity: 0;
+  }
+}

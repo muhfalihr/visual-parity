@@ -292,6 +292,7 @@ export async function openPage(url, { width = 1440, height = 900, scale = 1, mob
       process.off("exit", endBrowser);
       process.off("SIGINT", onInterrupt);
       process.off("SIGTERM", onInterrupt);
-    },  };
+    },
+  };
   return page;
 }

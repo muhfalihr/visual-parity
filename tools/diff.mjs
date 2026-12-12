@@ -1,13 +1,16 @@
 #!/usr/bin/env node
 // Compares a replica screenshot with the reference it was built from.
 //
-//   node tools/diff.mjs <reference.png> <replica.png> [label=x,y,w,h ...]
+//   node tools/diff.mjs <reference.png> <replica.png> [label=x,y,w,h ...] [label=x,y,w,h@dx,dy ...]
 //   node tools/diff.mjs <reference.png> <replica.png> --blocks [size=16] [min=8] [count=30]
 //
 // The score of a region is its mean absolute luma difference, in levels of 0-255: 0 means every
 // pixel is identical, a flat surface one level off scores 1. Text hardly ever reaches 0 because
 // the anti-aliased edges of its glyphs differ by sub-pixels, so compare the score of a region
 // before and after a change rather than against 0.
+//
+// A region followed by @dx,dy is compared with the same region moved by dx,dy in the replica,
+// for a control that sits elsewhere because something before it was deliberately replaced.
 //
 // `--blocks` lists the squares that differ most, with the coordinates of their top-left corner,
 // which is how the places still worth a look are found.
@@ -27,9 +30,9 @@ const luma = (img, x, y) => {
   const p = pixel(img, x, y);
   return 0.2126 * p[0] + 0.7152 * p[1] + 0.0722 * p[2];
 };
-const difference = (x0, y0, w, h) => {
+const difference = (x0, y0, w, h, dx = 0, dy = 0) => {
   let sum = 0;
-  for (let y = y0; y < y0 + h; y++) for (let x = x0; x < x0 + w; x++) sum += Math.abs(luma(a, x, y) - luma(b, x, y));
+  for (let y = y0; y < y0 + h; y++) for (let x = x0; x < x0 + w; x++) sum += Math.abs(luma(a, x, y) - luma(b, x + dx, y + dy));
   return sum / (w * h);
 };
 
@@ -56,17 +59,17 @@ if (rest[0] === "--blocks") {
 } else {
   console.log(`${"whole image".padEnd(24)} ${difference(0, 0, a.width, a.height).toFixed(3)}`);
   for (const spec of rest) {
-    const match = /^([^=]+)=(\d+),(\d+),(\d+),(\d+)$/.exec(spec);
+    const match = /^([^=]+)=(\d+),(\d+),(\d+),(\d+)(?:@(-?\d+),(-?\d+))?$/.exec(spec);
     if (!match) {
-      console.error(`regions are written label=x,y,w,h, not "${spec}" (the label may not contain "=")`);
+      console.error(`regions are written label=x,y,w,h or label=x,y,w,h@dx,dy, not "${spec}" (the label may not contain "=")`);
       process.exit(1);
     }
     const [, label, ...numbers] = match;
-    const [x, y, w, h] = numbers.map(Number);
-    if (x + w > a.width || y + h > a.height) {
+    const [x, y, w, h, dx, dy] = numbers.map((n) => Number(n ?? 0));
+    if (x + w > a.width || y + h > a.height || x + dx < 0 || y + dy < 0 || x + dx + w > b.width || y + dy + h > b.height) {
       console.error(`the region ${label} reaches outside the ${a.width}x${a.height} image`);
       process.exit(1);
     }
-    console.log(`${label.padEnd(24)} ${difference(x, y, w, h).toFixed(3)}`);
+    console.log(`${label.padEnd(24)} ${difference(x, y, w, h, dx, dy).toFixed(3)}`);
   }
 }

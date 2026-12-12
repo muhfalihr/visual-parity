@@ -1,0 +1,22 @@
+import type { ComponentType } from "react"
+
+import { AppShell } from "@/blocks/app-shell-1"
+
+export interface BlockEntry {
+  /** Id of the reference block in the master inventory; also the route (`#/<id>`). */
+  id: string
+  title: string
+  summary: string
+  Component: ComponentType
+}
+
+/** Every finished replica, in the order they were built. */
+export const blocks: BlockEntry[] = [
+  {
+    id: "app-shell-1",
+    title: "App Shell — Icon Rail Dashboard",
+    summary:
+      "Sidebar yang bisa dilipat jadi icon rail dan digeser lebarnya, workspace switcher, navigasi bersarang, user menu, dan header breadcrumb.",
+    Component: AppShell,
+  },
+]

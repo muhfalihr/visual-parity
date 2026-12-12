@@ -1,0 +1,129 @@
+/*
+ * Design tokens for the app shell replica.
+ *
+ * Every value was estimated by sampling the public reference screenshots (light and dark) with
+ * tools/png.mjs. They are scoped to this block through html[data-block], so portal content
+ * (menus, tooltips) inherits them too and nothing leaks into other blocks.
+ */
+
+html[data-block="app-shell-1"] {
+  --background: #ffffff;
+  --foreground: #171717;
+  --card: #ffffff;
+  --card-foreground: #171717;
+  --popover: #ffffff;
+  --popover-foreground: #171717;
+  --primary: #171717;
+  --primary-foreground: #fafafa;
+  --secondary: #f0f0f0;
+  --secondary-foreground: #171717;
+  --muted: #f5f5f5;
+  --muted-foreground: #737373;
+  --accent: #f0f0f0;
+  --accent-foreground: #171717;
+  --border: #e6e6e6;
+  --input: #e6e6e6;
+  --ring: #a3a3a3;
+  --sidebar: #ffffff;
+  --sidebar-foreground: #171717;
+  --sidebar-accent: #f0f0f0;
+  --sidebar-accent-foreground: #171717;
+  --sidebar-border: #e6e6e6;
+  --sidebar-ring: #a3a3a3;
+
+  /* geometry */
+  --sh-rail: 48px;
+  --sh-radius-tile: 8px;
+  --sh-radius-item: 8px;
+  --sh-radius-chip: 6px;
+  --sh-radius-card: 8px;
+  --sh-radius-panel: 10px;
+
+  /* surfaces that are not part of the shared token set */
+  --sh-panel: #ffffff;
+  --sh-panel-border: #e0e0e0;
+  --sh-hover: #f5f5f5;
+  --sh-active: #f0f0f0;
+  --sh-active-ink: #262626;
+  /* --sh-quiet is the muted text colour; --sh-label the sidebar's group labels */
+  --sh-quiet: #737373;
+  --sh-label: #5d5d5d;
+  --sh-handle: #a3a3a3;
+  --sh-tile: #171717;
+  --sh-tile-ink: #fafafa;
+  --sh-user-card: #ffffff;
+  --sh-user-card-border: #e6e6e6;
+  --sh-tag-bg: #f5f5f5;
+  --sh-tag-border: #e2e2e2;
+  --sh-tag-text: #171717;
+  --sh-ok-bg: #e3f7f0;
+  --sh-ok-border: #bfe9db;
+  --sh-ok-text: #059669;
+
+  /* service status colours */
+  --sh-green: #00bc7d;
+  --sh-violet: #8e51ff;
+  --sh-blue: #2b7fff;
+  --sh-amber: #fe9a00;
+  --sh-rose: #ff2056;
+}
+
+html.dark[data-block="app-shell-1"] {
+  --background: #0a0a0a;
+  --foreground: #fafafa;
+  --card: #101010;
+  --card-foreground: #fafafa;
+  --popover: #171717;
+  --popover-foreground: #fafafa;
+  --primary: #fafafa;
+  --primary-foreground: #171717;
+  --secondary: #1f1f1f;
+  --secondary-foreground: #fafafa;
+  --muted: #1f1f1f;
+  --muted-foreground: #a3a3a3;
+  --accent: #27272a;
+  --accent-foreground: #fafafa;
+  --border: #292a2a;
+  --input: #333333;
+  --ring: #8f8f8f;
+  --sidebar: #151515;
+  --sidebar-foreground: #fafafa;
+  --sidebar-accent: #1f1f1f;
+  --sidebar-accent-foreground: #fafafa;
+  --sidebar-border: #292a2a;
+  --sidebar-ring: #8f8f8f;
+
+  --sh-panel: #101010;
+  --sh-panel-border: #202020;
+  --sh-hover: #1b1b1b;
+  --sh-active: #1f1f1f;
+  --sh-active-ink: #e5e5e5;
+  --sh-quiet: #a3a3a3;
+  --sh-label: #b5b5b5;
+  --sh-handle: #6a6a6a;
+  --sh-tile: #e5e5e5;
+  --sh-tile-ink: #171717;
+  --sh-user-card: #0a0a0a;
+  --sh-user-card-border: #222323;
+  --sh-tag-bg: #1f1f1f;
+  --sh-tag-border: #363636;
+  --sh-tag-text: #fafafa;
+  --sh-ok-bg: #112d24;
+  --sh-ok-border: #0c5039;
+  --sh-ok-text: #00bc7d;
+}
+
+/* Status dot drawn in the icon slot of a row; the tone picks the colour. */
+@layer components {
+  .vp-sh-dot {
+    width: 6px;
+    height: 6px;
+    border-radius: 9999px;
+    background: var(--sh-dot, transparent);
+  }
+  .vp-sh-dot[data-tone="green"] { --sh-dot: var(--sh-green); }
+  .vp-sh-dot[data-tone="violet"] { --sh-dot: var(--sh-violet); }
+  .vp-sh-dot[data-tone="blue"] { --sh-dot: var(--sh-blue); }
+  .vp-sh-dot[data-tone="amber"] { --sh-dot: var(--sh-amber); }
+  .vp-sh-dot[data-tone="rose"] { --sh-dot: var(--sh-rose); }
+}

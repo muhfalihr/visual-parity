@@ -1,0 +1,65 @@
+/*
+ * Design tokens for the editor action bar replica.
+ *
+ * The dark values were measured on the public reference screenshots with tools/png.mjs. The light
+ * theme has no full-size reference, only the public thumbnail (a 1440x960 capture shrunk to
+ * 0.75x): its lines and surfaces were fitted against that thumbnail, with the dark thumbnail as
+ * the control, so they are close to within a few levels but not exact. Hover colours of the light
+ * theme are not shown by the thumbnail at all and follow the shared theme. Everything is scoped
+ * to this block through html[data-block], so portal content inherits it too and nothing leaks
+ * into other blocks.
+ *
+ * Two colours are translucent on purpose: the outline of the third action is the page's light
+ * (`--input`) at 15% and its background the same at 30%, and the hover of the quiet actions is
+ * `--muted` at half. Their corners are anti-aliased differently from opaque paints, and only the
+ * translucent paints reproduce the reference's.
+ *
+ * Font sizes and weights are written where they are used: each text was fitted against the
+ * reference on the extent of every word and its ink, so they do not sit on the usual type scale.
+ */
+
+html[data-block="navbar-13"] {
+  --background: #ffffff;
+  --foreground: #0a0a0a;
+  --card: #ffffff;
+  --card-foreground: #0a0a0a;
+  --primary: #171717;
+  --primary-foreground: #ffffff;
+  --muted: #f5f5f5;
+  --muted-foreground: #737373;
+  --border: #e7e7e7;
+  --input: #e7e7e7;
+  --ring: #a3a3a3;
+
+  /* geometry: the wide actions take their corner from --radius through the primitive */
+  --radius: 10px;
+  --ab-card-radius: 14px;
+
+  /* inks and lines that are not part of the shared token set */
+  /* --ab-label is the ink of the close icon and of the two quiet actions, a shade darker than
+   * the title; --ab-quiet the placeholder of the content area */
+  --ab-label: #000000;
+  --ab-quiet: #737373;
+  /* --ab-divider draws the bar's bottom border and the vertical rule after the close control */
+  --ab-divider: #e7e7e7;
+  --ab-card-ring: #e8e8e8;
+}
+
+html.dark[data-block="navbar-13"] {
+  --background: #0a0a0a;
+  --foreground: #fafafa;
+  --card: #171717;
+  --card-foreground: #fafafa;
+  --primary: #e5e5e5;
+  --primary-foreground: #171717;
+  --muted: #262626;
+  --muted-foreground: #a1a1a1;
+  --border: #222323;
+  --input: rgb(255 255 255 / 15%);
+  --ring: #737373;
+
+  --ab-label: #ffffff;
+  --ab-quiet: #a1a1a1;
+  --ab-divider: #222323;
+  --ab-card-ring: #212121;
+}

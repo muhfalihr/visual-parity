@@ -1,7 +1,8 @@
-import type { ComponentType } from "react"
+import { createElement, type ComponentType } from "react"
 
 import { AppShell } from "@/blocks/app-shell-1"
 import { FeedShell } from "@/blocks/app-shell-13"
+import { EditorActionBar } from "@/blocks/navbar-13"
 
 export interface BlockEntry {
   /** Id of the reference block in the master inventory; also the route (`#/<id>`). */
@@ -9,6 +10,11 @@ export interface BlockEntry {
   title: string
   summary: string
   Component: ComponentType
+}
+
+/** The bar as the reference shows it: the draft of an invoice. */
+function EditorActionBarDemo() {
+  return createElement(EditorActionBar, { title: "Invoice draft" })
 }
 
 /** Every finished replica, in the order they were built. */
@@ -26,5 +32,12 @@ export const blocks: BlockEntry[] = [
     summary:
       "Sidebar navigasi dengan grup, chip plan, dan titik feed aktif; top bar dengan merek, pencarian, tombol buat, dan akun; halaman berisi kartu feed.",
     Component: FeedShell,
+  },
+  {
+    id: "navbar-13",
+    title: "Navbar — Editor Action Bar",
+    summary:
+      "Bilah aksi editor: tombol tutup, pemisah, judul dokumen, umpan balik, lipat pratinjau, dan kirim; di atasnya area isi dengan bingkai.",
+    Component: EditorActionBarDemo,
   },
 ]

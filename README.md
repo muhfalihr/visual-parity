@@ -10,6 +10,7 @@ Replika visual blok antarmuka dari katalog ReUI, ditulis ulang dari nol dengan k
 | --- | --- | --- | --- | --- |
 | #1 | App Shell — Icon Rail Dashboard | `app-shell-1` | selesai, tema gelap terukur | [app-shell-1.md](docs/app-shell-1.md) |
 | #2 | App Shell — Community Feed App | `app-shell-13` | selesai, tema gelap terukur | [app-shell-13.md](docs/app-shell-13.md) |
+| #3 | Navbar — Editor Action Bar | `navbar-13` | selesai, tema gelap dan keadaan pointer/fokus terukur | [navbar-13.md](docs/navbar-13.md) |
 
 README ini memuat hal yang berlaku untuk seluruh proyek. Hasil pengukuran, tipografi, cara memakai, dan keterbatasan tiap replika ditulis di [`docs/`](docs/), satu berkas per replika.
 
@@ -38,7 +39,7 @@ npm run preview    # menyajikan dist/ di http://localhost:4173
 npm run lint       # oxlint
 ```
 
-Rute ditulis di hash: `#/` adalah galeri, `#/<id>` menampilkan satu replika (`#/app-shell-1`, `#/app-shell-13`). `?theme=dark` atau `?theme=light` memaksakan tema; `?bare` menyembunyikan toolbar melayang agar tangkapan layar hanya berisi replika.
+Rute ditulis di hash: `#/` adalah galeri, `#/<id>` menampilkan satu replika (`#/app-shell-1`, `#/app-shell-13`, `#/navbar-13`). `?theme=dark` atau `?theme=light` memaksakan tema; `?bare` menyembunyikan toolbar melayang agar tangkapan layar hanya berisi replika.
 
 Setiap replika adalah komponen React yang diekspor dari `src/blocks/<id>/` dan menerima data sendiri. Contoh pemakaiannya dan apa yang bisa dicoba ada di dokumen blok masing-masing.
 
@@ -48,8 +49,9 @@ Setiap replika adalah komponen React yang diekspor dari `src/blocks/<id>/` dan m
 src/
   blocks/app-shell-1/     replika Prioritas #1   (docs/app-shell-1.md)
   blocks/app-shell-13/    replika Prioritas #2   (docs/app-shell-13.md)
-    *-shell.css           token blok untuk kedua tema, terbatas pada html[data-block="<id>"]
-    index.tsx             komponen shell
+  blocks/navbar-13/       replika Prioritas #3   (docs/navbar-13.md)
+    *.css                 token blok untuk kedua tema, terbatas pada html[data-block="<id>"]
+    index.tsx             komponen replika
     *.ts, *.tsx           tipe data, contoh data, bagian-bagian shell
   components/icons.tsx    ikon petir dengan garis luar Feather; bentuk `Zap` di Lucide berbeda
   components/ui/          primitif hasil `shadcn add`; sebagian belum dipakai, disimpan untuk blok berikutnya
@@ -82,7 +84,7 @@ Materi riset (tangkapan layar referensi, gambar pemasaran, unduhan font) disimpa
 ## Keterbatasan
 
 - **Teks tidak pernah mencapai 0, dan penyebabnya bukan ukuran, bobot, atau posisi.** Referensi digambar dengan hinting: batang glyph lebih tebal dan garis datar lebih tipis daripada yang dihasilkan Edge di Windows tanpa hinting. Ukuran, bobot, posisi kata (hampir semuanya dalam 1px), dan jumlah tinta bisa dibuat sama, tetapi sebaran *anti-aliasing* di dalam kotak teks tetap berbeda beberapa tingkat luma. Sudah dicoba tanpa hasil: grid ukuran × bobot × tracking, menggeser glyph sub-piksel, build font yang lebih lama, emulasi FreeType, browser berjendela dengan GPU, dan Chromium Linux. Karena itu setiap replika dihentikan saat tata letak dan tipografinya cocok, bukan saat angkanya nol.
-- **Hanya tema gelap dalam keadaan terbuka yang punya referensi.** Tangkapan layar publik memperlihatkan itu saja. Tema terang hanya bisa dibaca sebagian dari thumbnail yang diperkecil dan diburamkan; keadaan terlipat, menu, hover, fokus, dan drawer tidak punya acuan sama sekali. Keduanya diperiksa benar secara fungsi dan tidak diberi angka.
+- **Referensi hanya ada untuk tema gelap yang terbuka, ditambah keadaan yang bisa dicapai dengan mouse dan tombol `Tab`.** Pratinjau publik dibaca sebagai piksel saja: tangkapan layar pada beberapa ukuran, lalu dengan pointer di atas tiap kontrol, sesudah ditekan, dan dengan fokus keyboard, dengan mengirim event mouse dan `Tab` dan tidak membaca apa pun dari halamannya. Tema terang tidak punya tangkapan berukuran penuh, hanya thumbnail publik 1080×720, yang ternyata tangkapan 1440×960 pada skala 2 yang diperkecil: garis dan bidangnya bisa dipasang sampai beberapa tingkat luma dengan thumbnail gelap sebagai pembanding, teks dan warna hovernya tidak. Menu, drawer, dan keadaan lain yang tidak kelihatan di pratinjau diperiksa benar secara fungsi dan tidak diberi angka.
 - **Angka teks berlaku untuk mesin pengukurnya.** Rasteriser tiap sistem berbeda: halaman yang sama bernilai 0,650 di Windows dan 0,672 di Chromium Linux. Tata letak dan wilayah tanpa teks tidak terpengaruh.
 - **Referensi tidak disertakan.** Tangkapan layar referensi tidak di-commit, jadi angka di `docs/` baru bisa diulang setelah tangkapan layar itu diambil sendiri dari pratinjau publik; caranya ditulis di dokumen tiap blok.
 - **Sebagian isi sengaja diganti** (merek, logo, foto): daftarnya ada di keterbatasan tiap blok.
@@ -98,7 +100,9 @@ Alat di `tools/` tidak butuh dependensi npm (kecuali `icon-match.mjs`, yang mema
 | `node tools/diff.mjs <referensi.png> <replika.png> --blocks [sisi] [batas] [jumlah]` | daftar kotak yang paling berbeda, untuk mencari apa yang belum cocok |
 | `node tools/sweep.mjs <referensi.png> <url> <berkas> <regexp> "<pengganti dengan $1>" <nilai,...> <x,y,w,h[;...]>` | membangun replika dengan satu nilai yang diubah-ubah, lalu menilai tiap build |
 | `node tools/textfit.mjs <referensi.png> <url> <selector> "<x,y,w,h;...>" "<ukuran>" "<bobot>" ["<tracking>"] ["<deklarasi tambahan>"] [--size WxH] [--top 25]` | mencoba semua ukuran × bobot × tracking satu teks di halaman, dan menilai tiap kombinasi |
-| `node tools/icon-match.mjs <referensi.png> <x,y,w,h> [x,y,w,h ...] [--size 16] [--stroke 2] [--top 8]` | ikon Lucide mana yang paling cocok dengan ikon di suatu wilayah referensi |
+| `node tools/icon-match.mjs <referensi.png> <x,y,w,h> [x,y,w,h ...] [--size 16] [--stroke 2] [--top 8]` | ikon Lucide mana yang paling cocok dengan ikon di referensi; wilayahnya adalah kotak ikon itu sendiri (16×16) |
+| `node tools/read-image.mjs <sumber> <out.png>` | menyimpan ulang gambar webp atau avif (thumbnail publik) sebagai PNG ukuran aslinya, agar bisa dibaca alat piksel |
+| `node tools/shrink.mjs <in.png> <out.png> <lebar>x<tinggi>` | memperkecil tangkapan layar dengan filter bikubik, seperti thumbnail publik dibuat dari tangkapan skala 2; untuk menilai replika terhadap thumbnail tema terang |
 | `node tools/png.mjs <mode> ...` | melihat piksel: `scanx`/`scany` (batas dan ukuran), `sample`, `hist`, `ink` (kotak tinta), `words` (awal–akhir tiap kata), `bands` (baris-baris berisi tinta), `crop` (perbesaran), `grid` (kepadatan piksel sebagai angka) |
 | `node tools/pxdiff.mjs <a.png> <b.png> <x,y,w,h>` | dua wilayah berdampingan sebagai peta tinta, dengan tanda bedanya |
 | `tools/cdp.mjs` | driver DevTools Protocol tanpa dependensi: klik, seret, ketik (`page.key`, juga `Tab`, `Escape`, `End`, panah), gulir roda (`page.wheel`), ubah viewport, tangkapan layar |
@@ -107,13 +111,14 @@ Alat di `tools/` tidak butuh dependensi npm (kecuali `icon-match.mjs`, yang mema
 
 Alur untuk satu replika:
 
-1. `npm run preview`, lalu `shot.mjs` pada setiap ukuran yang referensinya tersedia.
+1. `npm run preview`, lalu `shot.mjs` pada setiap ukuran yang referensinya tersedia. Keadaan dengan pointer, sesudah ditekan, dan dengan fokus keyboard ditangkap dengan `cdp.mjs` dari pratinjau publik dan dari replika, dengan event yang sama.
 2. `diff.mjs` memberi skor seluruh gambar dan per wilayah; `diff.mjs --blocks` mencari kotak yang paling berbeda.
 3. `png.mjs scanx`/`scany` untuk batas, ukuran, dan warna; `ink`, `words`, dan `bands` untuk kotak glyph, ujung kata, dan jarak baris.
 4. `icon-match.mjs` mengenali ikon di referensi dari pikselnya, sehingga tidak ada ikon yang ditebak dari bentuknya saja.
-5. Nilai yang tidak pasti (radius, ketebalan, jarak) disetel dengan `sweep.mjs`. Tipografi disetel dengan `textfit.mjs`: pilih dari `words` (setiap kata dalam 1px), lalu `ink` (≈ 1, berarti bobot yang sama); `score` dipakai terakhir, karena ia juga dipengaruhi cara glyph di-*anti-alias*.
+5. Nilai yang tidak pasti (radius, ketebalan, jarak) disetel dengan `sweep.mjs`, atau dengan mengubahnya pada elemen di halaman yang terbuka lalu menilai sudutnya terhadap referensi. Tipografi disetel dengan `textfit.mjs`: pilih dari `words` (setiap kata dalam 1px), lalu `ink` (≈ 1, berarti bobot yang sama); `score` dipakai terakhir, karena ia juga dipengaruhi cara glyph di-*anti-alias*.
 6. `png.mjs grid` membandingkan sudut dan glyph di kedua gambar, angka demi angka.
-7. Hasilnya ditulis ke `docs/<id>.md` bersama wilayah yang dipakai, supaya angkanya bisa diulang.
+7. Tema terang: `read-image.mjs` pada thumbnail publik kedua tema, `shot.mjs --scale 2` pada 1440×960, `shrink.mjs` ke 1080×720, lalu `diff.mjs`. Thumbnail gelap menunjukkan berapa selisih yang berasal dari pengecilan itu sendiri.
+8. Hasilnya ditulis ke `docs/<id>.md` bersama wilayah yang dipakai, supaya angkanya bisa diulang.
 
 `sweep.mjs` mengubah satu berkas hanya selama build dan mengembalikannya, lalu membangun ulang dari sumber yang utuh, sehingga `dist/` tidak tertinggal dengan nilai percobaan. `textfit.mjs` hanya mengubah gaya elemen di halaman yang terbuka, bukan berkasnya. Skrip yang memakai `cdp.mjs` harus menutup halamannya; bila skrip berhenti tanpa menutup, browser-nya ikut diakhiri.
 
@@ -135,6 +140,9 @@ Data skill tidak disertakan di repositori ini.
 - Base UI melepas seluruh root React bila `DropdownMenuLabel` berada di luar `DropdownMenuGroup`, jadi label selalu dibungkus grup.
 - Di tema proyek ini `rounded-md` adalah 8px dan `rounded-lg` 10px (bukan bawaan Tailwind); radius diukur ditulis sebagai nilai atau token, bukan nama langkah.
 - `Button` punya border transparan 1px di setiap sisi, yang ikut menentukan lebarnya; varian `ghost` menata ulang tombol saat `aria-expanded` (latar `muted`, teks `foreground`), yang harus ditimpa bila tombolnya pengalih yang tampilannya tidak boleh berubah.
+- `Button` memotong latarnya ke *padding box* (`bg-clip-padding`), jadi latar tombol yang terlihat berada 1px di dalam tepinya, dan radius sudutnya 1px lebih kecil daripada radius tombolnya. Varian `outline` menambahkan lapisan tembus pandang (`--input` 15% untuk garisnya, 30% dari itu untuk latarnya); dengan cat tembus pandang sudutnya di-*anti-alias* berbeda dari cat pekat warna yang sama. Di `navbar-13` sudut tombol `outline` bernilai 0.40–0.51 dengan cat pekat dan 0.02–0.06 dengan lapisan tembus pandang.
+- Radius diukur pada tiap kontrol, bukan sekali per blok: di `navbar-13` tombol ikon beradius 8px, tombol bertuliskan 10px, dan kartu 14px. Radius yang salah tidak terlihat pada tombol yang latarnya transparan, dan baru muncul saat disentuh atau terfokus.
+- [`src/gallery/registry.ts`](src/gallery/registry.ts) adalah berkas `.ts`: pembungkus demo yang memberi prop ke sebuah replika ditulis dengan `createElement`, bukan JSX.
 
 ## Lisensi
 

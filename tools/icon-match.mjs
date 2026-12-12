@@ -5,9 +5,9 @@
 //
 // Every Lucide icon is rendered once, at the given size and stroke width, on a black page. Each
 // region of the reference is then compared with all of them, moved up to one pixel in every
-// direction. A region is the box the icon sits in, with two empty pixels around it; the most
-// frequent colour in and around it counts as its background and the brightest pixel as its
-// foreground, so the light and the dark theme both work.
+// direction. A region is the box the icon itself sits in; the two empty pixels around it are read
+// as well. The most frequent colour in and around it counts as its background and the brightest
+// pixel as its foreground, so the light and the dark theme both work.
 //
 // The score is the mean difference of ink coverage (0: identical). It stays low only for an icon
 // with the same outlines: a wrong icon usually scores well above 0.05.
@@ -123,6 +123,12 @@ function referenceInk(img, x, y, w, h) {
   return ink;
 }
 
+/** The pixel of the lab page at a point; outside the page there is only its black background. */
+function labPixel(x, y) {
+  if (x < 0 || y < 0 || x >= lab.width || y >= lab.height) return [0, 0, 0];
+  return pixel(lab, x, y);
+}
+
 /** Ink coverage of icon `index`, moved by (`dx`, `dy`), around the box it sits in. */
 function candidateInk(index, w, h, dx, dy) {
   const left = PAD + (index % COLUMNS) * cell;
@@ -130,7 +136,7 @@ function candidateInk(index, w, h, dx, dy) {
   const ink = new Float64Array((w + PAD * 2) * (h + PAD * 2));
   for (let row = 0; row < h + PAD * 2; row++) {
     for (let col = 0; col < w + PAD * 2; col++) {
-      ink[row * (w + PAD * 2) + col] = luma(pixel(lab, left + col - dx, top + row - dy)) / 255;
+      ink[row * (w + PAD * 2) + col] = luma(labPixel(left + col - dx, top + row - dy)) / 255;
     }
   }
   return ink;

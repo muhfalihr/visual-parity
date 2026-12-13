@@ -1,5 +1,6 @@
 import { createElement, type ComponentType } from "react"
 
+import { ApprovalRunConsole } from "@/blocks/agent-activity-1"
 import { LiveRunFeed } from "@/blocks/agent-activity-2"
 import { AppShell } from "@/blocks/app-shell-1"
 import { FeedShell } from "@/blocks/app-shell-13"
@@ -85,5 +86,11 @@ export const blocks: BlockEntry[] = [
     title: "Live Run Feed",
     summary: "Log eksekusi agen dengan durasi tiap langkah, ringkasan dan simulasi pembatalan atau pengulangan.",
     Component: LiveRunFeed,
+  },
+  {
+    id: "agent-activity-1",
+    title: "Approval Run Console",
+    summary: "Simulasi agen yang menunggu jawaban dan keputusan pengguna, dengan catatan langkah dan percobaan ulang.",
+    Component: ApprovalRunConsole,
   },
 ]

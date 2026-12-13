@@ -1,0 +1,92 @@
+@import "@fontsource-variable/geist-mono";
+
+html[data-block="agent-activity-1"] {
+  --background: #fff;
+  --card: #fff;
+  --foreground: #0a0a0a;
+  --muted-foreground: #737373;
+  --border: #e5e5e5;
+  --console-footer: #fafafa;
+  --console-edge: #ededed;
+  --console-badge: #f5f5f5;
+  --console-tag: #ebebeb;
+  --console-tag-edge: #ccc;
+  --radius: 10px;
+}
+
+html:not(.dark)[data-block="agent-activity-1"] .text-amber-500 {
+  color: #824800;
+  background-color: #fcf6e6;
+  --tw-ring-color: #f8eaca;
+}
+
+html:not(.dark)[data-block="agent-activity-1"] .text-red-400 {
+  color: #bc1c36;
+}
+
+html.dark[data-block="agent-activity-1"] {
+  --background: #121212;
+  --card: #171717;
+  --popover: #171717;
+  --popover-foreground: #fafafa;
+  --foreground: #fafafa;
+  --muted: #262626;
+  --accent: #262626;
+  --muted-foreground: #a1a1a1;
+  --ring: #737373;
+  --border: oklch(1 0 0 / 10%);
+  --input: oklch(1 0 0 / 15%);
+  --console-edge: #292a2a;
+  --console-footer: #1c1c1c;
+  --console-badge: #262626;
+  --console-tag: #353535;
+  --console-tag-edge: #606060;
+}
+
+html[data-block="agent-activity-1"] .approval-detail {
+  font: 400 11px/16px "Geist Mono Variable", monospace;
+}
+
+html[data-block="agent-activity-1"] .approval-notice {
+  animation: approval-slide 400ms ease both, approval-slide 350ms ease 4s reverse forwards;
+}
+
+@keyframes approval-slide {
+  from { opacity: 0; transform: translateY(calc(-100% - 24px)); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+html.dark[data-block="agent-activity-1"] [role="status"] .text-amber-500 {
+  background-color: #3b3217;
+  --tw-ring-color: #685111;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  html[data-block="agent-activity-1"] .approval-reveal {
+    animation: approval-enter 300ms ease-out;
+  }
+
+  html[data-block="agent-activity-1"] .approval-icon:not([class*="animate-spin"]) {
+    animation: approval-appear 150ms ease-out;
+  }
+
+  @keyframes approval-appear {
+    from { opacity: 0; }
+  }
+
+  @keyframes approval-enter {
+    from { opacity: .45; transform: translateY(4px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  html[data-block="agent-activity-1"] .approval-active {
+    background: linear-gradient(110deg, currentColor 40%, var(--muted-foreground), currentColor 60%) 100% / 250% 100%;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+    animation: approval-glint 1.5s linear infinite;
+  }
+
+  @keyframes approval-glint {
+    to { background-position: 0; }
+  }
+}

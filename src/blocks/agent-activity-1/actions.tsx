@@ -95,7 +95,9 @@ export function Actions({ step, notify }: { step: Step, notify: (text: string) =
           <TooltipTrigger render={<Button variant="ghost" size="icon-xs" aria-label={label} onClick={click} />}>
             <Icon className="size-4" />
           </TooltipTrigger>
-          <TooltipContent className="text-[12.375px] leading-4">{label}</TooltipContent>
+          <TooltipContent className={step.open ? "text-[12.5px] leading-4" : "min-w-22 text-[12.625px] leading-4"}>
+            {label}
+          </TooltipContent>
         </Tooltip>
       ))}
     </span>

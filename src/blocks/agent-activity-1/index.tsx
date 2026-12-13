@@ -30,7 +30,7 @@ function Reply({ submit, cancel }: { submit: (text: string) => void, cancel?: ()
   const [text, setText] = useState("")
   const prompt = cancel ? "What should change before it runs?" : "Type your answer"
   return (
-    <form className="mt-3 flex h-8 items-center gap-1 rounded-[10px] border border-input pr-1 transition-all has-[input:focus]:border-ring has-[input:focus]:ring-3 has-[input:focus]:ring-ring/50 dark:bg-input/30"
+    <form className="mt-3 flex h-8 items-center gap-1 rounded-[10px] border border-input pr-1 has-[input:focus]:border-ring has-[input:focus]:ring-3 has-[input:focus]:ring-ring/50 dark:bg-input/30"
       onSubmit={event => {
         event.preventDefault()
         if (text.trim()) submit(text.trim())
@@ -73,12 +73,19 @@ function Row({ step, current, done, paused, progress, options, notify, children 
   const badge = done && step.badge
   const skipped = badge === "Skipped"
   const failed = badge === "Failed"
+  const resultSpacing = !step.open ? "tracking-[0.075px]"
+    : badge === "Changed" ? "tracking-[0.05px]"
+    : step.open === "file" && step.seconds ? "tracking-[-0.09px]" : ""
+  const labelStyle = skipped ? "line-through"
+    : current ? "text-foreground font-[475]"
+    : done ? "text-foreground font-[380] group-first/row:font-[365] " + resultSpacing
+    : "font-[370]"
   const red = failed || badge === "Declined"
   const Icon = gate ? step.tag ? Shield : CircleQuestionMark : running ? paused ? Pause : LoaderCircle
     : failed ? CircleAlert : skipped || badge === "Declined" ? CircleX : CircleCheck
   const note = step.note || (options.notes && step.extra)
   return (
-    <li className={"group/row flex gap-2 px-4 " + (current ? surface + " py-2.5" : options.compact ? "py-1" : "py-2")}>
+    <li className={"group/row flex gap-2 px-4 " + (current ? surface + " py-2.5 max-sm:has-[form]:-mb-px" : options.compact ? "py-1" : "py-2")}>
       {done || current || gate
         ? <Icon key={done ? "done" : "ongoing"} className={"approval-icon mt-0.5 size-4 shrink-0 " + (gate ? step.tag ? "text-red-400" : "text-emerald-500" :
           running ? paused ? "text-foreground" : "text-foreground motion-safe:animate-spin" : failed ? "text-red-400" : "")} />
@@ -86,11 +93,11 @@ function Row({ step, current, done, paused, progress, options, notify, children 
       <div className="min-w-0 flex-1">
         <div className="group flex items-center gap-x-2 max-sm:flex-wrap">
           {step.tag && <span className="approval-detail rounded-[6px] border border-(--console-tag-edge) bg-(--console-tag) px-[5px] py-px text-foreground">{step.tag}</span>}
-          <span key={done ? "result" : current ? "active" : "next"} className={"approval-reveal min-w-0 truncate text-[13.5px] " + (skipped ? "line-through" : current ? "text-foreground font-[475]" : done ? "text-foreground font-[410] tracking-[-0.04px] group-first/row:tracking-normal" : "font-[370]") + (running && !paused ? " approval-active" : "")}>
+          <span key={done ? "result" : current ? "active" : "next"} className={"approval-reveal min-w-0 truncate text-[13.5px] " + labelStyle + (running && !paused ? " approval-active" : "")}>
             {done ? step.result : step.task}
           </span>
           {badge && <Badge tone={red ? "red" : badge === "Check" ? "amber" : badge === "Changed" ? "violet" : "plain"}>{badge}</Badge>}
-          {options.paths && <div className={"flex min-w-0 items-center gap-1 max-sm:order-last max-sm:basis-full sm:h-5 " + (!done && !current ? "max-sm:mt-1" : "")}>
+          {options.paths && <div className={"flex min-w-0 items-center gap-1 sm:group-first/row:-ml-[0.75px] max-sm:order-last max-sm:basis-full sm:h-5 " + (!done && !current ? "max-sm:mt-1" : "max-sm:relative max-sm:top-0.5")}>
             <code className="approval-detail truncate">{step.detail}</code>
             {(current || done) && <Actions step={step} notify={notify} />}
           </div>}
@@ -175,7 +182,7 @@ export function ApprovalRunConsole({ title = "Reproduce webhook failure", data, 
     <main className="min-h-svh bg-background px-6 py-16 text-foreground">
       <article className="mx-auto max-w-xl rounded-[14px] border border-(--console-edge) bg-(--console-footer) text-[12.5px] leading-5 font-[365] text-muted-foreground">
         <header className="flex h-11 items-center gap-2 px-4">
-          <h1 className="truncate text-[14.25px] font-[575] text-foreground">{title}</h1>
+          <h1 className="truncate text-[14.4375px] font-[535] tracking-[-0.05px] text-foreground">{title}</h1>
           <span role="status"><Badge tone={ended ? "green" : waiting ? "amber" : paused ? "plain" : "violet"}>{status}</Badge></span>
           <div className="ml-auto"><OptionsMenu options={options} change={change} log={log} restart={restart} /></div>
         </header>

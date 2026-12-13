@@ -36,7 +36,7 @@ html.dark[data-block="agent-activity-1"] {
   --ring: #737373;
   --border: oklch(1 0 0 / 10%);
   --input: oklch(1 0 0 / 15%);
-  --console-edge: #292a2a;
+  --console-edge: #efffff10;
   --console-footer: #1c1c1c;
   --console-badge: #262626;
   --console-tag: #353535;

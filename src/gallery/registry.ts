@@ -13,6 +13,7 @@ import { MarketingNavbar } from "@/blocks/navbar-12"
 import { EditorActionBar } from "@/blocks/navbar-13"
 import { ConnectedApps } from "@/blocks/settings-16"
 import { AppPicker } from "@/blocks/dialog-6"
+import { ApiKeys } from "@/blocks/profile-10"
 
 export interface BlockEntry {
   /** Id of the reference block in the master inventory; also the route (`#/<id>`). */
@@ -134,5 +135,11 @@ export const blocks: BlockEntry[] = [
     title: "Connect App Picker",
     summary: "Dialog untuk memilih satu aplikasi: pencarian, kisi kartu dengan satu pilihan, keadaan kosong, dan tombol tambah.",
     Component: AppPicker,
+  },
+  {
+    id: "profile-10",
+    title: "Developer API Keys",
+    summary: "Daftar kunci API: salin, ganti, cabut, atau hapus kunci, dialog kunci baru, dan contoh kode per topik dalam lima bahasa.",
+    Component: ApiKeys,
   },
 ]

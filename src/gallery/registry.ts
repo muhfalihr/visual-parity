@@ -9,6 +9,7 @@ import { WorkspaceSignIn } from "@/blocks/auth-19"
 import { VoiceCallsDashboard } from "@/blocks/dashboard-4"
 import { MarketingNavbar } from "@/blocks/navbar-12"
 import { EditorActionBar } from "@/blocks/navbar-13"
+import { ConnectedApps } from "@/blocks/settings-16"
 
 export interface BlockEntry {
   /** Id of the reference block in the master inventory; also the route (`#/<id>`). */
@@ -99,5 +100,11 @@ export const blocks: BlockEntry[] = [
     title: "Run Outcome Report",
     summary: "Laporan akhir satu run agen: hasil tiap langkah, coba ulang yang gagal, buka penghalang, simpan yang berhasil atau buang run-nya.",
     Component: RunOutcomeReport,
+  },
+  {
+    id: "settings-16",
+    title: "Connected Apps",
+    summary: "Daftar aplikasi yang tersambung ke workspace: status tiap aplikasi, tombol atur atau pasang, dan tombol membuat konektor.",
+    Component: ConnectedApps,
   },
 ]

@@ -138,7 +138,9 @@ Pada dua jalur berikut, M berarti ring menu 965,82,34,34 dan P adalah isi menu 7
 | 220 ms | Tab, Enter, ↓, ↓, ↑, Escape, Space, ↓, Enter, Tab, Shift+Tab | M M P P P M P P P T M | 0.02 · 0.02 · 3.43 · 3.43 · 3.43 · 0.02 · 3.43 · 3.43 · 3.43 · 1.0 · 0.0 |
 | 1000 ms | Tab, Enter, ↓, ↓, Escape, Tab, Tab | M M P P M T J | 0.02 · 0.02 · 3.43 · 3.43 · 0.02 · 1.0 · 3.5 |
 
-Dengan event `page.key`, Enter pertama meninggalkan ring di pemicu. Panah bawah memperlihatkan Summary yang disorot, lalu Detailed. Panah atas kembali ke Summary. Escape mengembalikan fokus ke tombol. Space membuka menu, panah berikutnya menuju Detailed. Enter mempertahankan centangnya dan menu masih terlihat. Tab beralih ke Copy topic dan Shift+Tab kembali ke pemicu.
+Di dua jalur itu Enter dikirim tanpa karakternya (`page.key`), jadi Enter pertama hanya meninggalkan ring di pemicu. Panah bawah memperlihatkan Summary yang disorot, lalu Detailed. Panah atas kembali ke Summary. Escape mengembalikan fokus ke tombol. Space membuka menu, panah berikutnya menuju Detailed. Enter mempertahankan centangnya dan menu masih terlihat. Tab beralih ke Copy topic dan Shift+Tab kembali ke pemicu.
+
+Enter dan Space lalu diuji ulang dengan karakternya (`text` pada event `keyDown`). Keduanya membuka menu, Enter memilih Detailed dan menyalin transkrip dengan menu tetap terbuka, dan tombol Copy serta Open file bekerja sama di kedua halaman. Uji itu menemukan satu cacat: setelah Rerun atau Stop ditekan lewat keyboard, replika kehilangan fokus. Sekarang fokus berpindah seperti di referensi: Rerun ke Pause, Pause ke Resume dan sebaliknya, Stop ke Rerun. Kesembilan langkah jalur Rerun, Pause, Resume, dan Stop menampilkan ring di tombol yang sama.
 
 ### Tipografi
 

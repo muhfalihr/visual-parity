@@ -153,25 +153,24 @@ export function LiveRunFeed({
           <span className="mr-auto flex min-w-0 flex-wrap items-center gap-x-1.5 leading-4">
             {summary ?? <>{files} file{files === 1 ? "" : "s"} touched<Dot />{tools} tool{tools === 1 ? "" : "s"} called</>}
           </span>
-          {ended ? (
-            <Button variant="outline" size="sm" className={`${button} w-[78px]`} onClick={() => {
-              setCursor(start)
-              setMode("Working")
-              notify("Run restarted")
-            }}>
-              <RotateCw />Rerun
-            </Button>
-          ) : <>
-            <Button variant="outline" size="sm" className={`${button} ${paused ? "w-[91px]" : "w-20"}`} onClick={() => setMode(paused ? "Working" : "Paused")}>
-              {paused ? <><Play />Resume</> : <><Pause />Pause</>}
-            </Button>
-            <Button variant="outline" size="sm" className={`${button} w-[70px]`} onClick={() => {
+          {/* one element for Rerun, Pause and Resume, so the focus stays on it when the run changes */}
+          <Button variant="outline" size="sm" className={`${button} transition-[color,background-color,border-color,box-shadow,translate] ${ended ? "w-[78px]" : paused ? "w-[91px]" : "w-20"}`} onClick={() => {
+            if (!ended) return setMode(paused ? "Working" : "Paused")
+            setCursor(start)
+            setMode("Working")
+            notify("Run restarted")
+          }}>
+            {ended ? <><RotateCw />Rerun</> : paused ? <><Play />Resume</> : <><Pause />Pause</>}
+          </Button>
+          {!ended && (
+            <Button variant="outline" size="sm" className={`${button} w-[70px]`} onClick={(event) => {
+              (event.currentTarget.previousElementSibling as HTMLElement).focus()
               setMode("Stopped")
               notify("Run stopped")
             }}>
               <X />Stop
             </Button>
-          </>}
+          )}
         </footer>
       </article>
       {notice && <div key={notice.message} role="status" data-stack={notice.stack} className="run-notice fixed inset-x-4 top-6 mx-auto max-w-[356px] rounded-lg border bg-card px-3 pt-[9px] pb-[7px] text-[13.875px] leading-[19px] font-medium shadow-lg">{notice.message}</div>}

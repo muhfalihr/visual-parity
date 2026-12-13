@@ -2,6 +2,7 @@ import { createElement, type ComponentType } from "react"
 
 import { ApprovalRunConsole } from "@/blocks/agent-activity-1"
 import { LiveRunFeed } from "@/blocks/agent-activity-2"
+import { RunOutcomeReport } from "@/blocks/agent-activity-5"
 import { AppShell } from "@/blocks/app-shell-1"
 import { FeedShell } from "@/blocks/app-shell-13"
 import { WorkspaceSignIn } from "@/blocks/auth-19"
@@ -92,5 +93,11 @@ export const blocks: BlockEntry[] = [
     title: "Approval Run Console",
     summary: "Simulasi agen yang menunggu jawaban dan keputusan pengguna, dengan catatan langkah dan percobaan ulang.",
     Component: ApprovalRunConsole,
+  },
+  {
+    id: "agent-activity-5",
+    title: "Run Outcome Report",
+    summary: "Laporan akhir satu run agen: hasil tiap langkah, coba ulang yang gagal, buka penghalang, simpan yang berhasil atau buang run-nya.",
+    Component: RunOutcomeReport,
   },
 ]

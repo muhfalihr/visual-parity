@@ -17,6 +17,7 @@ Replika visual blok antarmuka dari katalog ReUI, ditulis ulang dari nol dengan k
 | #7 | Live Run Feed | `agent-activity-2` | tema gelap dan terang, progres, jeda, pembatalan, menu, keyboard dan animasi terukur | [agent-activity-2.md](docs/agent-activity-2.md) |
 | #8 | Approval Run Console | `agent-activity-1` | tema gelap dan terang, jawaban, tiga keputusan, percobaan ulang, keyboard dan animasi terukur | [agent-activity-1.md](docs/agent-activity-1.md) |
 | #9 | Run Outcome Report | `agent-activity-5` | selesai, tema gelap dan terang, 54 keadaan pointer, 35 langkah keyboard dan waktu animasi terukur | [agent-activity-5.md](docs/agent-activity-5.md) |
+| #10 | App Connections | `settings-4` | tema gelap dan terang, menu menurut status, keyboard dan waktu transisi terukur | [settings-4.md](docs/settings-4.md) |
 | #11 | Connected Apps | `settings-16` | selesai, tema gelap dan terang, 20 keadaan pointer, 17 langkah keyboard dan waktu transisi terukur | [settings-16.md](docs/settings-16.md) |
 | #12 | Connect App Picker | `dialog-6` | selesai, tema gelap dan terang, 40 keadaan pointer dan pencarian, 33 langkah keyboard dan waktu transisi terukur | [dialog-6.md](docs/dialog-6.md) |
 
@@ -62,7 +63,7 @@ Kolom terakhir hanya diisi untuk halaman yang pemetaannya sudah putus. Cadangan 
 | lucide-react | ikon |
 | Recharts | grafik garis dengan isi arsir di `dashboard-4` |
 | Geist dan Geist Mono (`@fontsource-variable/geist`, `@fontsource-variable/geist-mono`) | huruf blok-blok lama dan teks monospace, disajikan dari paket npm |
-| Inter (`@fontsource-variable/inter`) | huruf referensi `navbar-12`, `agent-activity-5`, `settings-16`, dan `dialog-6` |
+| Inter (`@fontsource-variable/inter`) | huruf referensi `navbar-12`, `agent-activity-5`, `settings-4`, `settings-16`, dan `dialog-6` |
 | oxlint | lint |
 
 ## Menjalankan
@@ -77,7 +78,7 @@ npm run preview    # menyajikan dist/ di http://localhost:4173
 npm run lint       # oxlint
 ```
 
-Rute ditulis di hash: `#/` adalah galeri, `#/<id>` menampilkan satu replika (`#/app-shell-1`, `#/app-shell-13`, `#/navbar-13`, `#/navbar-12`, `#/auth-19`, `#/dashboard-4`, `#/agent-activity-2`, `#/agent-activity-1`, `#/agent-activity-5`, `#/settings-16`, `#/dialog-6`). `?theme=dark` atau `?theme=light` memaksakan tema; `?bare` menyembunyikan toolbar melayang agar tangkapan layar hanya berisi replika.
+Rute ditulis di hash: `#/` adalah galeri, `#/<id>` menampilkan satu replika (`#/app-shell-1`, `#/app-shell-13`, `#/navbar-13`, `#/navbar-12`, `#/auth-19`, `#/dashboard-4`, `#/agent-activity-2`, `#/agent-activity-1`, `#/agent-activity-5`, `#/settings-4`, `#/settings-16`, `#/dialog-6`). `?theme=dark` atau `?theme=light` memaksakan tema; `?bare` menyembunyikan toolbar melayang agar tangkapan layar hanya berisi replika.
 
 Setiap replika adalah komponen React yang diekspor dari `src/blocks/<id>/` dan menerima data sendiri. Contoh pemakaiannya dan apa yang bisa dicoba ada di dokumen blok masing-masing.
 
@@ -94,6 +95,7 @@ src/
   blocks/agent-activity-2/   replika Prioritas #7   (docs/agent-activity-2.md)
   blocks/agent-activity-1/   replika Prioritas #8   (docs/agent-activity-1.md)
   blocks/agent-activity-5/   replika Prioritas #9   (docs/agent-activity-5.md)
+  blocks/settings-4/     replika Prioritas #10   (docs/settings-4.md)
   blocks/settings-16/    replika Prioritas #11   (docs/settings-16.md)
   blocks/dialog-6/       replika Prioritas #12   (docs/dialog-6.md)
     *.css                 token blok untuk kedua tema, terbatas pada html[data-block="<id>"]

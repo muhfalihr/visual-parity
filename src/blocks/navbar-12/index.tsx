@@ -68,7 +68,9 @@ export interface MarketingNavbarProps {
   onNavigate?: (target: { label: string; href?: string }) => void
 }
 
-const BRAND = "Acme"
+/** A made-up name as wide as the reference's wordmark (31.42px), so everything after it lands on
+ * the same pixels. */
+const BRAND = "Kura"
 
 const MENUS: MarketingMenu[] = [
   {
@@ -108,40 +110,37 @@ const MENUS: MarketingMenu[] = [
 const LINKS: MarketingLink[] = [{ label: "Pricing" }]
 const ACTION = "Get Started"
 
-/* The labels of the bar share one size and weight, measured on the reference; it falls a little
- * above the usual step. A trigger keeps the padding, the corner and the chevron of the primitive.
- * The primitive's keyboard focus also draws an outline, which the reference does not have: its
- * focus is the ring alone over the muted background. */
-const LABEL = "text-[14.4px] leading-5 font-medium text-(--mm-ink)"
-const DIMS = "hover:text-foreground focus:text-foreground"
-const TRIGGER = `${LABEL} ${DIMS} data-popup-open:text-(--mm-ink) focus-visible:outline-none`
+/* Below 768px a control fades to six tenths while it is held down. */
+const PRESSED = "max-md:active:opacity-60"
+
+/* The labels of the bar are 14px at weight 500. A trigger keeps the padding, the corner, the type
+ * and the chevron of the primitive. The primitive's keyboard focus also draws an outline, which the
+ * reference does not have: its focus is the ring alone over the muted background. */
+const LABEL = `text-(--mm-ink) ${PRESSED} focus-visible:outline-none`
 
 /* A plain link follows the menus without a gap: as tall as a trigger, with 8px of padding on each
  * side of its text. Below 640px the reference does not hide such a link: it stays where the layout
  * puts it, under the button at the right end, out of sight but still reached by the Tab key (its
- * focus ring then shows around the button), and a hair narrower: 7.5px of padding on each side of
- * its text instead of 8px. */
-const LINK = `${LABEL} ${DIMS} h-9 rounded-[10px] px-2 max-sm:px-[7.5px] focus-visible:outline-none`
+ * focus ring then shows around the button). */
+const LINK = `${LABEL} h-9 rounded-[10px] px-2 font-medium`
 
 /* An entry of a panel: its icon and its text start 12px from its top, the title's baseline 24px
  * from it and the description's 40px. The entry is a hair taller than its padding would make it
  * (the reference's rows come out 56.44px), so its height is stated; it grows when a description
- * wraps. The title sits in a line as tall as itself. An entry fills its column even when it is a
- * button (a button with `display: flex` only wraps its content), and its text is flush left. */
-const ENTRY =
-  "min-h-[56.4375px] w-full items-start gap-2 rounded-[8px] pt-3 pr-3 pl-3 text-left text-popover-foreground focus-visible:outline-none"
-const ENTRY_TITLE = "block text-[14.25px] leading-none font-medium"
-const ENTRY_DESCRIPTION = "block text-[12.4px] leading-[21.5px] text-muted-foreground"
+ * wraps. The title (14px) sits in a line as tall as itself, the description is 12px. An entry fills
+ * its column even when it is a button (a button with `display: flex` only wraps its content), and
+ * its text is flush left. */
+const ENTRY = `min-h-[56.4375px] w-full items-start gap-2 rounded-[8px] pt-3 pr-3 pl-3 text-left text-popover-foreground ${PRESSED} focus-visible:outline-none`
+const ENTRY_TITLE = "block text-sm leading-none font-medium"
+const ENTRY_DESCRIPTION = "block text-xs leading-5 text-muted-foreground"
 
-/* Over the button the label steps 8px to the left, making room for the arrow. */
-const ACTION_LABEL = "transition-transform duration-[250ms] group-hover/button:-translate-x-2"
-
-/* The arrow of the button: 16px, at rest 32px to the right of where it comes to rest (10px from
- * the inside of the button's right edge, centred on the button's middle line), which the button's
- * overflow keeps out of sight. It starts a moment after the pointer arrives and settles quickly;
- * on the way out it takes a fifth of a second. */
+/* Over the button the label steps 8px to the left and the arrow slides in from 32px to the right
+ * of where it comes to rest (10px from the inside of the button's right edge, centred on its middle
+ * line), fading. The button's overflow keeps it out of sight until then. Both take 300ms with the
+ * default curve, in and out. */
+const ACTION_LABEL = "transition-transform duration-300 group-hover/button:-translate-x-2"
 const ARROW =
-  "absolute top-[calc(50%-8px)] right-[10px] size-4 translate-x-8 opacity-0 transition-[opacity,translate] duration-200 group-hover/button:translate-x-0 group-hover/button:opacity-100 group-hover/button:delay-[65ms] group-hover/button:duration-[350ms] group-hover/button:ease-[cubic-bezier(0.16,1,0.3,1)]"
+  "absolute top-[calc(50%-8px)] right-[10px] size-4 translate-x-8 opacity-0 transition-[opacity,translate] duration-300 group-hover/button:translate-x-0 group-hover/button:opacity-100"
 
 /** The element an entry or a link is made of: an anchor when there is a destination, a button otherwise. */
 function linkElement(href: string | undefined, onActivate: () => void) {
@@ -231,7 +230,7 @@ export function MarketingNavbar({
           <span className="flex size-7 shrink-0 items-center justify-center rounded-lg bg-primary text-primary-foreground">
             <BoltIcon className="size-4" />
           </span>
-          <span className="ml-2 text-[14.4px] leading-none font-bold max-sm:hidden">{brand}</span>
+          <span className="ml-2 text-sm leading-none font-semibold max-sm:hidden">{brand}</span>
           <Separator orientation="vertical" className="mx-3 data-vertical:h-4 data-vertical:self-center bg-(--mm-rule) max-md:hidden" />
           {/* from 768px the rule's own margin spaces the menus; below that the rule is gone and the
            * menus follow the brand name directly. The pointer rests a moment longer on a trigger
@@ -245,7 +244,7 @@ export function MarketingNavbar({
                    * or `ArrowDown`, and the focus then goes to the first entry, as in the
                    * reference; a pointer leaves it on the trigger */}
                   <NavigationMenuTrigger
-                    className={TRIGGER}
+                    className={LABEL}
                     onClick={(event) => {
                       enterPanelRef.current = event.detail === 0
                     }}
@@ -274,15 +273,10 @@ export function MarketingNavbar({
             </NavigationMenuList>
           </NavigationMenu>
         </div>
-        {/* While the pointer is over the button an arrow slides in from its right edge, fading:
-         * the label steps 8px aside over a quarter of a second, the arrow starts a moment later
-         * and settles quickly; when the pointer leaves, the arrow goes back at once (a fifth of a
-         * second) while the label returns. The fill changes in a tenth of a second, faster than
-         * the primitive's default. These timings were read from the reference's frames. The
-         * keyboard focus shows no arrow. The button is positioned, which the arrow needs and
+        {/* The keyboard focus shows no arrow. The button is positioned, which the arrow needs and
          * which also keeps the button above the menus, under which the last link lies on a narrow
-         * screen; its overflow hides the arrow until it has slid in. */}
-        <Button className="relative overflow-hidden px-6 duration-100" onClick={report(action)}>
+         * screen. */}
+        <Button className={`relative overflow-hidden px-6 ${PRESSED}`} onClick={report(action)}>
           <span className={ACTION_LABEL}>{action}</span>
           <ArrowRightIcon aria-hidden="true" className={ARROW} />
         </Button>

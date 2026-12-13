@@ -1,3 +1,5 @@
+@import "@fontsource-variable/inter";
+
 /*
  * Design tokens for the marketing navbar replica (a bar with two mega menus).
  *
@@ -12,12 +14,10 @@
  * The colours are the neutral scale the primitives expect (background, card, muted, primary and
  * their inks), so the shadcn primitives keep their own state styles: a menu trigger lights up with
  * `muted`, the open menu is `popover`, its line is the foreground at one tenth.
- *
- * Font sizes and weights are written where they are used: each text was fitted against the
- * reference on the extent of every word and its ink, so they do not sit on the usual type scale.
  */
 
 html[data-block="navbar-12"] {
+  --font-sans: "Inter Variable", sans-serif;
   --background: #ffffff;
   --foreground: #0a0a0a;
   --card: #fdfdfd;
@@ -38,15 +38,18 @@ html[data-block="navbar-12"] {
   --radius: 10px;
 
   /* surfaces and inks that are not part of the shared token set */
-  /* --mm-page is the page under the bar; --mm-ink the labels of the bar, a shade darker than the
-   * foreground they dim to when touched; --mm-line draws the bar's bottom border, --mm-rule the
-   * vertical rule after the brand (fainter than the border in the light theme), --mm-dash the
-   * dashed outline of the placeholder cards */
+  /* --mm-page is the page under the bar; --mm-ink the labels of the bar; --mm-line draws the bar's
+   * bottom border, --mm-rule the vertical rule after the brand (fainter than the border in the
+   * light theme), --mm-dash the dashed outline of the placeholder cards */
   --mm-page: #ffffff;
   --mm-ink: #000000;
   --mm-line: #e7e7e7;
   --mm-rule: #f0f0f0;
   --mm-dash: #ebebeb;
+}
+
+html[data-block="navbar-12"] body {
+  font-family: var(--font-sans);
 }
 
 html.dark[data-block="navbar-12"] {

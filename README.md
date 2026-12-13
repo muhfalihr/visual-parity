@@ -62,7 +62,7 @@ Kolom terakhir hanya diisi untuk halaman yang pemetaannya sudah putus. Cadangan 
 | lucide-react | ikon |
 | Recharts | grafik garis dengan isi arsir di `dashboard-4` |
 | Geist dan Geist Mono (`@fontsource-variable/geist`, `@fontsource-variable/geist-mono`) | huruf yang sama dengan referensi, disajikan dari paket npm |
-| Inter (`@fontsource-variable/inter`) | huruf referensi `agent-activity-5`, `settings-16`, dan `dialog-6` |
+| Inter (`@fontsource-variable/inter`) | huruf referensi `navbar-12`, `agent-activity-5`, `settings-16`, dan `dialog-6` |
 | oxlint | lint |
 
 ## Menjalankan

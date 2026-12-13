@@ -169,7 +169,7 @@ The final report to the user, in the shape of §8.3.
 
 ## 5. How results are judged
 
-**A region's score.** `diff.mjs` reports the mean luma difference (0 = identical). What is expected: lines and flat surfaces at 0.000–0.002; regions without letters below 0.1; boxes with text at 0.00–0.01 once the font family is right (Step 3). A text box that stays at 2–4 means that the family, the size, the weight or the position is wrong: check them in that order before you accept it. The number depends on the box, so name the box. The first point of the README's Keterbatasan ("Teks tidak pernah mencapai 0") was written while the blocks used Geist, and `navbar-12` disproves it as a general rule. Do not investigate the rasteriser itself.
+**A region's score.** `diff.mjs` reports the mean luma difference (0 = identical). What is expected: lines and flat surfaces at 0.000–0.002; regions without letters below 0.1; boxes with text at 0.00–0.01 once the font family is right (Step 3). A text box that stays at 2–4 means that the family, the size, the weight or the position is wrong: check them in that order before you accept it. The number depends on the box, so name the box. The older blocks that still use Geist have higher text scores in their documents; the README's Keterbatasan lists them. Do not investigate the rasteriser itself.
 
 **States.** They are judged twice:
 

@@ -38,7 +38,7 @@ Instructions for any agent that works in this repository (Codex, ZCode, or anoth
 - Never read the preview's DOM, HTML, JSX, class lists, stylesheets, or network requests. Never unpack its bundles. Never reconstruct or copy the paid code. Never use a ReUI class or ID name.
 - You may read: the DOM and computed styles of the replica itself, the source of the open-source libraries it uses (Recharts, Base UI), public documentation.
 - Do not copy the ReUI logo or wordmark, Motion Icons, paid illustrations, sample names, or photos. Use a fictional name, initials for avatars, and Lucide icons. Third-party logos (OpenAI, Slack, sign-in providers) are replaced by Lucide icons of the same size. Generic labels that are visible may be kept as sample content.
-- Free libraries and free assets only. The stack is fixed: React 19 + TypeScript + Vite + Tailwind 4 + shadcn/ui (preset `base-nova`) on Base UI + Lucide, plus Recharts and the Geist fonts when they are needed. Do not replace it. No plain HTML/CSS.
+- Free libraries and free assets only. The stack is fixed: React 19 + TypeScript + Vite + Tailwind 4 + shadcn/ui (preset `base-nova`) on Base UI + Lucide, plus Recharts and the Inter and Geist fonts when they are needed. Do not replace it. No plain HTML/CSS.
 
 ### 3.2 Secrets, and what is never committed
 
@@ -121,14 +121,16 @@ A list of actions is written on one line: `m:x,y` move, `d:x,y` press, `u:x,y` r
 | --- | --- |
 | Boxes, edges, and sizes of elements | `png.mjs scanx <png> <y> [x0 x1]`, `scany <png> <x> [y0 y1]`, `ink <png> <x,y,w,h>` |
 | Flat colours, and the colours of small elements | `png.mjs sample`, `hist`. Sample every small element on its own: two dots that look alike can differ |
-| Typography | `textfit.mjs`: choose by `words` (every word within 1 px), then by `ink` (≈ 1), and take `score` last. Also `png.mjs words`, `bands`, `grid` |
+| Typography | The font family first (see below the table). Then `textfit.mjs`: choose by `words` (every word within 1 px), then by `ink` (≈ 1), and take `score` last. Also `png.mjs words`, `bands`, `grid` |
 | Icons | `icon-match.mjs <reference> <x,y,w,h>` with the icon's own box (16×16) |
 | Radius | Each control on its own: change the value on the element in the open replica page (`page.evaluate`), then score its corner against the reference. One block can have several radii |
 | A thickness or a distance that you are not sure of | `sweep.mjs`, or change it on the open page and then score it |
 | Where the layout breaks | Capture 639, 640, 700, 768 |
 | A corner that will not match although its edges are 0.000 | Try a translucent paint (a line at 15%, a surface at 30%) |
 
-The reference's type sizes are fixed fractional values that do not change with the window width (for example 14.25px, 12.625px). Write them as values, not as scale steps. Write every number to `_research/qa/<id>/`, not to memory.
+**Try Inter first, at the usual sizes (14px, 13px, 12px, and 12.8px, which is the `0.8rem` of the small button).** Set `--font-sans: "Inter Variable", sans-serif` in the block's CSS, as `navbar-12`, `dialog-6`, `settings-16` and `agent-activity-5` do, and score one short text. With the right family, size, weight and position the box reads 0.000–0.01. `navbar-12` was first built with Geist at fitted sizes (14.4px, 14.25px, 12.4px), and its open panel stayed at 4.163; with Inter at 14px and 12px the same panel reads 0.000. So when an odd size such as 14.25px fits best, suspect the family before you write the size down. The position counts too: a text that starts a fraction of a pixel off does not reach 0, so give a replaced name the same width as the original when text follows it. The older blocks that still use Geist at fractional sizes have not been tested again: do not copy their sizes. Monospaced text is a separate question; measure it on its own.
+
+Sizes do not change with the window width. Write every number to `_research/qa/<id>/`, not to memory.
 
 ### Step 4 — build
 
@@ -167,7 +169,7 @@ The final report to the user, in the shape of §8.3.
 
 ## 5. How results are judged
 
-**A region's score.** `diff.mjs` reports the mean luma difference (0 = identical). What is expected: lines and flat surfaces at 0.000–0.002; regions without letters below 0.1; boxes with text at 2–4 in a block that is full of small text. The number depends on the box, so name the box. The limit of the text rasteriser is settled (README, Keterbatasan): do not investigate it again.
+**A region's score.** `diff.mjs` reports the mean luma difference (0 = identical). What is expected: lines and flat surfaces at 0.000–0.002; regions without letters below 0.1; boxes with text at 0.00–0.01 once the font family is right (Step 3). A text box that stays at 2–4 means that the family, the size, the weight or the position is wrong: check them in that order before you accept it. The number depends on the box, so name the box. The first point of the README's Keterbatasan ("Teks tidak pernah mencapai 0") was written while the blocks used Geist, and `navbar-12` disproves it as a general rule. Do not investigate the rasteriser itself.
 
 **States.** They are judged twice:
 
@@ -197,7 +199,7 @@ The dark thumbnail against the dark replica, captured the same way, is the contr
 
 **Build against dev server.** `mm-countdiff.mjs <a> <b> 0` and `3`: count the pixels that differ, and do not average. A few hundred pixels may differ by one luma level. None may differ by more than three.
 
-**When to stop.** Regions without letters below about 0.1, lines and flat surfaces equal, words within 1 px, states within 8 luma levels per block, animation durations equal within one to two frames. What remains is reported as it is, under Keterbatasan.
+**When to stop.** Regions without letters below about 0.1, lines and flat surfaces equal, text as in "A region's score", states within 8 luma levels per block, animation durations equal within one to two frames. What remains is reported as it is, under Keterbatasan.
 
 ## 6. Measurement discipline
 

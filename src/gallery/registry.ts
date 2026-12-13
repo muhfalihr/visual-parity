@@ -5,6 +5,7 @@ import { LiveRunFeed } from "@/blocks/agent-activity-2"
 import { RunOutcomeReport } from "@/blocks/agent-activity-5"
 import { AppConnections } from "@/blocks/settings-4"
 import { AppShell } from "@/blocks/app-shell-1"
+import { AgentsConsole } from "@/blocks/app-shell-10"
 import { FeedShell } from "@/blocks/app-shell-13"
 import { WorkspaceSignIn } from "@/blocks/auth-19"
 import { VoiceCallsDashboard } from "@/blocks/dashboard-4"
@@ -41,8 +42,21 @@ function VoiceCallsDashboardDemo() {
   return createElement(VoiceCallsDashboard)
 }
 
+/** The page as the reference shows it: the navigation, projects and spending of one workspace over
+ * empty page cards. */
+function AgentsConsoleDemo() {
+  return createElement(AgentsConsole)
+}
+
 /** Every finished replica, in the order they were built. */
 export const blocks: BlockEntry[] = [
+  {
+    id: "app-shell-10",
+    title: "App Shell — AI Agents Console",
+    summary:
+      "Konsol agen AI: sidebar dengan pencarian, navigasi bersub-daftar, proyek dengan cincin progres, kartu batas belanja dan menu akun; bilah atas dengan breadcrumb dan aksi halaman; halaman berisi kartu kosong bergaris putus. Sidebar bisa dilipat jadi rel ikon dan menjadi laci di layar sempit.",
+    Component: AgentsConsoleDemo,
+  },
   {
     id: "app-shell-1",
     title: "App Shell — Icon Rail Dashboard",

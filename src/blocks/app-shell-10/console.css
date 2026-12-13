@@ -1,0 +1,495 @@
+@import "@fontsource-variable/inter";
+
+/*
+ * Design tokens for the agents console replica.
+ *
+ * The values were measured with tools/png.mjs and the fitting scripts: the dark ones on
+ * screenshots of the public reference in the dark scheme, the light ones on screenshots of the
+ * same reference in the light scheme, both at 1440x900. All of them are scoped to this block
+ * through html[data-block], so portal content (menus, the popover, the dialog, the drawer)
+ * inherits them too and nothing leaks into other blocks.
+ */
+
+html[data-block="app-shell-10"] {
+  --font-sans: "Inter Variable", sans-serif;
+  font-family: var(--font-sans);
+  --background: #ffffff;
+  --foreground: #0a0a0a;
+  --card: #fbfbfb;
+  --card-foreground: #0a0a0a;
+  --popover: #ffffff;
+  --popover-foreground: #0a0a0a;
+  --primary: #171717;
+  --primary-foreground: #fafafa;
+  --secondary: #f4f4f4;
+  --secondary-foreground: #171717;
+  --muted: #f4f4f4;
+  --muted-foreground: #737373;
+  --accent: #f0f0f0;
+  --accent-foreground: #171717;
+  --border: #ededed;
+  --input: #e3e3e3;
+  --ring: #a3a3a3;
+  --sidebar: #ffffff;
+  --sidebar-foreground: #0a0a0a;
+  --sidebar-accent: #f0f0f0;
+  --sidebar-accent-foreground: #0a0a0a;
+  --sidebar-border: #ededed;
+  --sidebar-ring: #a3a3a3;
+
+  /* surfaces and inks that are not part of the shared token set */
+  --cs-page: #ffffff;
+  --cs-bar: #ffffff;
+  --cs-panel-border: #e5e5e5;
+  --cs-panel-shadow: 0 1px 3px rgb(0 0 0 / 0.07);
+  --cs-bar-border: #efefef;
+  --cs-card-dash: #f2f2f2;
+  --cs-field: #ffffff;
+  /* the search field pointed at: the rows fill when pointed, this one keeps its face */
+  --cs-field-hover: #ffffff;
+  --cs-field-border: #efefef;
+  --cs-kbd: #f5f5f5;
+  --cs-kbd-ink: #737373;
+  --cs-row-hover: #ffffff;
+  --cs-row-border: #efefef;
+  --cs-rail-button: #f7f7f7;
+  --cs-rail-button-border: #e6e6e6;
+  --cs-rail-hover: #f0f0f0;
+  --cs-label: rgb(10 10 10 / 70%);
+  --cs-nav-text: #0a0a0acc;
+  --cs-sub-text: #303030;
+  --cs-project-text: #0a0a0acc;
+  --cs-quiet: #737373;
+  --cs-workspace: #9a9a9a;
+  --cs-crumb: #737373;
+  --cs-crumb-chevron: #737373;
+  --cs-icon: #8f8f8f;
+  --cs-icon-faint: #8f8f8f;
+  --cs-bell: #6b6b6b;
+  --cs-bar-icon: #737373;
+  --cs-bar-button: #f0f0f0;
+  --cs-bar-label: #000000;
+  --cs-page-title: #0a0a0a;
+  --cs-account: #838383;
+  --cs-search-icon: #858585;
+  --cs-chevron-dim: #999999;
+  --cs-plus: #8f8f8f;
+  --cs-search-text: #262626;
+  --cs-tile: #171717;
+  --cs-tile-ink: #fafafa;
+  --cs-handle: #9d9d9d;
+  --cs-handle-hover: #525252;
+  --cs-spend-head: #fafafa;
+  --cs-spend-head-border: #e5e5e5;
+  --cs-spend-body: #ffffff;
+  --cs-spend-border: #e5e5e5;
+  --cs-amber: #e5a00b;
+  --cs-green: #00bc7d;
+  --cs-meter-track-1: #e3e3e3;
+  --cs-meter-track-2: #f4f4f4;
+  --cs-ring-track: #e6e6e6;
+  --cs-gradient-from: #e63ffe;
+  --cs-gradient-via: #588bff;
+  --cs-gradient-to: #b15bff;
+  --cs-avatar: #e5e5e5;
+  --cs-avatar-crumb: #d4d4d4;
+  --cs-avatar-ink: #171717;
+  --cs-menu-focus: #f0f0f0;
+  --cs-menu-separator: #e5e5e5;
+  --cs-segment: #f9f9f9;
+  --cs-segment-border: #e3e3e3;
+  --cs-segment-active: #ffffff;
+  --cs-seat-shadow: 0 1px 2px rgb(0 0 0 / 0.2);
+  --cs-note-separator: #ededed;
+  --cs-note-head: #ededed;
+  --cs-note-hover: #f0f0f0;
+  --cs-note-time: #a3a3a3;
+  --cs-note-badge: #171717;
+  --cs-note-badge-ink: #ffffff;
+  --cs-note-chip: #f4f4f4;
+  --cs-note-chip-border: #e3e3e3;
+  --cs-note-pill: #e8e8e8;
+  --cs-note-pill-divide: #e3e3e3;
+  --cs-scroll-thumb: #d4d4d4;
+  --cs-link: #2563eb;
+  --cs-dialog-field: #ffffff;
+  --cs-drawer: #ffffff;
+  --cs-drawer-border: #e8e8e8;
+  --cs-overlay: rgb(0 0 0 / 0.1);
+  --cs-violet: #7c3aed;
+  --cs-red: #ef4444;
+  --cs-amber-text: #ca8a04;
+  --cs-star: #facc15;
+  --cs-star-off: #a3a3a3;
+}
+
+html.dark[data-block="app-shell-10"] {
+  --background: #0a0a0a;
+  --foreground: #fafafa;
+  --card: #151515;
+  --card-foreground: #fafafa;
+  --popover: #171717;
+  --popover-foreground: #fafafa;
+  --primary: #e5e5e5;
+  --primary-foreground: #171717;
+  --secondary: #1c1c1c;
+  --secondary-foreground: #fafafa;
+  --muted: #262626;
+  --muted-foreground: #a1a1a1;
+  --accent: #262626;
+  --accent-foreground: #fafafa;
+  --border: #222323;
+  --input: #272727;
+  --ring: #8f8f8f;
+  --sidebar: #121212;
+  --sidebar-foreground: #fafafa;
+  --sidebar-accent: #262626;
+  --sidebar-accent-foreground: #fafafa;
+  --sidebar-border: #191919;
+  /* the ring of a row that has the focus from the keyboard */
+  --sidebar-ring: #737373;
+
+  --cs-page: #121212;
+  --cs-bar: #090909;
+  --cs-panel-border: #222323;
+  --cs-panel-shadow: 0 1px 3px rgb(0 0 0 / 0.4);
+  --cs-bar-border: #181818;
+  --cs-card-dash: #1d1d1d;
+  --cs-field: #1c1c1c;
+  --cs-field-hover: #0a0a0a;
+  --cs-field-border: #1f1f1f;
+  --cs-kbd: #262626;
+  --cs-kbd-ink: #9b9b9b;
+  --cs-row-hover: #0a0a0a;
+  --cs-row-border: #191919;
+  --cs-rail-button: #1c1c1c;
+  --cs-rail-button-border: #1f1f1f;
+  --cs-rail-hover: #262626;
+  --cs-label: rgb(250 250 250 / 70%);
+  --cs-nav-text: #fafafacc;
+  --cs-sub-text: #fafafacc;
+  --cs-project-text: #fafafacc;
+  --cs-quiet: #a1a1a1;
+  --cs-workspace: #999999;
+  --cs-crumb: #a1a1a1;
+  --cs-crumb-chevron: #a0a0a0;
+  --cs-icon: #818181;
+  --cs-icon-faint: #5f5f5f;
+  --cs-bell: #9d9d9d;
+  --cs-bar-icon: #a1a1a1;
+  --cs-bar-button: #171717;
+  --cs-bar-label: #fff;
+  --cs-page-title: #fafafa;
+  --cs-account: #868686;
+  --cs-search-icon: #8a8a8a;
+  --cs-chevron-dim: #767676;
+  --cs-plus: #818181;
+  --cs-search-text: #fafafa;
+  --cs-tile: #e5e5e5;
+  --cs-tile-ink: #171717;
+  --cs-handle: #6a6a6a;
+  --cs-handle-hover: #a0a0a0;
+  --cs-spend-head: #1c1c1c;
+  --cs-spend-head-border: #292a2a;
+  --cs-spend-body: #171717;
+  --cs-spend-border: #2e2e2e;
+  --cs-amber: #f0b100;
+  --cs-green: #00bc7d;
+  --cs-meter-track-1: #393939;
+  --cs-meter-track-2: #1f1f1f;
+  --cs-ring-track: #2e2e2e;
+  /* The user's avatar stands in for a photo on a light studio background, so it stays light in
+   * the dark theme too (mean 0.601 against 0.737 for a dark disc, boxes 16,850,36,36 and
+   * 356,14,30,30). */
+  --cs-avatar: #d4d4d4;
+  --cs-avatar-crumb: #d4d4d4;
+  --cs-avatar-ink: #171717;
+  --cs-menu-focus: #262626;
+  --cs-menu-separator: #2e2e2e;
+  --cs-segment: #202020;
+  --cs-segment-border: transparent;
+  --cs-segment-active: #0a0a0a;
+  --cs-seat-shadow: 0 1px 3px rgb(0 0 0 / 0.45);
+  --cs-note-separator: #252525;
+  --cs-note-head: #202020;
+  --cs-note-hover: #1e1e1e;
+  --cs-note-time: #8f8f8f;
+  --cs-note-badge: #fafafa;
+  --cs-note-badge-ink: #0a0a0a;
+  --cs-note-chip: #212121;
+  --cs-note-chip-border: #393939;
+  --cs-note-pill: #252525;
+  --cs-note-pill-divide: #2b2b2b;
+  --cs-scroll-thumb: #2d2e2e;
+  --cs-link: #8ab4f8;
+  --cs-dialog-field: #212121;
+  --cs-drawer: #171717;
+  --cs-drawer-border: #282929;
+  --cs-overlay: rgb(0 0 0 / 0.1);
+  --cs-violet: #8e51ff;
+  --cs-red: #ff6467;
+  --cs-amber-text: #eab308;
+  --cs-star: #fdc700;
+  --cs-star-off: #525252;
+}
+
+@layer components {
+  /* The empty cards of the page: a dashed hairline around an empty surface. Chromium spaces the
+   * dashes of a border so that whole periods fit each side, which is what the reference shows. */
+  .vp-console-card {
+    border: 1px dashed var(--cs-card-dash);
+    border-radius: 10px;
+    background: var(--card);
+  }
+
+  /* The progress ring of a project: the track is drawn first, the used share starts at twelve
+   * o'clock and runs clockwise. */
+  .vp-console-ring {
+    display: block;
+    size: 1rem;
+  }
+  .vp-console-ring > circle {
+    fill: none;
+    stroke-width: 2.35;
+  }
+  .vp-console-ring > .vp-console-ring-track {
+    stroke: var(--cs-ring-track);
+  }
+  .vp-console-ring > .vp-console-ring-arc {
+    stroke: var(--ring-tone);
+    stroke-linecap: round;
+    transform: rotate(-90deg);
+    transform-origin: center;
+  }
+
+  /* The part of the spending meter that is left: fine slanted stripes, one pixel every four along
+   * the diagonal. Such a pattern is anchored at the top-left corner of its background box, and the
+   * pattern of the reference sits 0.7px to the left of that corner, so the background box is made
+   * longer at the top by the same amount. */
+  .vp-console-meter {
+    background: repeating-linear-gradient(
+      135deg,
+      var(--cs-meter-track-1) 0 1px,
+      var(--cs-meter-track-2) 1px 4px
+    );
+    background-size: 100% calc(100% + 0.7px);
+    background-position: 0 -0.7px;
+  }
+
+  /* The share of the meter that is used: round where it begins, straight where it ends (read row by
+   * row from the reference: every row of the green stops in the same column). */
+  .vp-console-meter-used {
+    display: block;
+    height: 100%;
+    border-radius: 9999px 0 0 9999px;
+    background: var(--cs-green);
+  }
+
+  .vp-console-gradient-text {
+    background-image: linear-gradient(90deg, var(--cs-gradient-from), var(--cs-gradient-via), var(--cs-gradient-to));
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+  }
+
+  /* The mark of the workspace in the breadcrumb and the dot under the user's name: one gradient,
+   * indigo through violet to pink along the diagonal, the same in both themes. */
+  .vp-console-workspace-mark,
+  .vp-console-user-dot {
+    background-image: linear-gradient(135deg, #6366f1, #8b5cf6, #ec4899);
+  }
+  /* The mark of an organization: a gradient through its own three tones. */
+  .vp-console-org-dot {
+    background-image: linear-gradient(135deg, var(--dot-from), var(--dot-via), var(--dot-to));
+  }
+
+  /* The unread dot on the bell. */
+  .vp-console-bell-dot {
+    position: absolute;
+    top: -3px;
+    right: 0;
+    width: 6px;
+    height: 6px;
+    border-radius: 9999px;
+    background: var(--primary);
+  }
+
+  /* The theme switch inside the account menu: three cells in a pill, the one in use sits on a
+   * round seat (the cell less 1.75px at the sides and 2.75px above and below) that casts a soft
+   * shadow on the pill. The console follows the system, so the last cell is the one in use until
+   * the visitor chooses a theme. */
+  .vp-console-theme-option {
+    margin: 2.75px 1.75px;
+    border-radius: 9999px;
+    color: var(--foreground);
+  }
+  .vp-console-theme-option[aria-checked="true"] {
+    background: var(--cs-segment-active);
+    box-shadow: var(--cs-seat-shadow);
+  }
+
+  /* The approval buttons of a notification, and the outlined chips: a file, an event, an amount. */
+  .vp-console-note-button {
+    display: inline-flex;
+    height: 24px;
+    align-items: center;
+    padding: 0 9px;
+    border-radius: 8px;
+    border: 1px solid var(--cs-note-chip-border);
+    background: var(--cs-note-chip);
+    color: var(--foreground);
+    font-size: 12px;
+    font-weight: 500;
+    line-height: 1;
+  }
+  /* The filled button: its light face stops at the padding, so that a hairline of the popover
+   * shows around it, like the outlined one. */
+  .vp-console-note-button-primary {
+    border-color: transparent;
+    background: var(--primary);
+    background-clip: padding-box;
+    color: var(--primary-foreground);
+  }
+  .vp-console-note-chip {
+    border: 1px solid var(--cs-note-chip-border);
+    border-radius: 6px;
+    background: var(--cs-note-chip);
+    color: var(--foreground);
+    font-size: 12.5px;
+    line-height: 1;
+  }
+  .vp-console-note-chip-part {
+    border-left: 1px solid var(--cs-note-chip-border);
+  }
+
+  /* A labelled value: a pill of two cells, the first one on the muted surface. */
+  .vp-console-note-meta {
+    overflow: hidden;
+    border: 1px solid var(--cs-note-pill);
+    border-radius: 6px;
+  }
+  .vp-console-note-meta-label {
+    display: flex;
+    align-items: center;
+    padding: 0 6px;
+    border-right: 1px solid var(--cs-note-pill-divide);
+    background: var(--cs-segment);
+    color: var(--cs-quiet);
+    font-size: 11px;
+    letter-spacing: -0.1px;
+  }
+
+  /* How far each line of a notification sits under the one before it. The time comes closer
+   * after a text than after a row of buttons, a chip or a meter. */
+  .vp-console-note-row {
+    margin-top: 7px;
+  }
+  .vp-console-note-stack {
+    margin-top: 7px;
+  }
+
+  .vp-console-note-time,
+  .vp-console-note-meter {
+    margin-top: 5px;
+  }
+  .vp-console-note-stars {
+    margin-top: 5px;
+  }
+  .vp-console-note-row + .vp-console-note-time {
+    margin-top: 8px;
+  }
+  .vp-console-note-quote + .vp-console-note-time {
+    margin-top: 4px;
+  }
+  .vp-console-note-stars + .vp-console-note-time {
+    margin-top: 4px;
+  }
+
+  /* The faces of a row of members overlap; each keeps a ring of the page around it. */
+  .vp-console-note-face {
+    box-shadow: inset 0 0 0 2px var(--background);
+  }
+  .vp-console-note-more {
+    padding: 0 7px;
+    background: var(--muted);
+    color: var(--muted-foreground);
+    font-size: 11px;
+    font-weight: 500;
+  }
+  .vp-console-note-star-on {
+    fill: var(--cs-star);
+    color: var(--cs-star);
+  }
+
+  /* The count of unread notifications beside the title. */
+  .vp-console-note-badge {
+    background: var(--cs-note-badge);
+    color: var(--cs-note-badge-ink);
+  }
+
+  /* The list scrolls without its native scrollbar: the thumb drawn beside it stands in. */
+  .vp-console-note-list {
+    scrollbar-width: none;
+  }
+  .vp-console-note-list::-webkit-scrollbar {
+    display: none;
+  }
+
+  .vp-console-search-field {
+    background: var(--cs-dialog-field);
+  }
+}
+
+/* The page panel: a bordered card with a soft shadow, flush with the sidebar whether the sidebar
+ * is open or folded. These rules sit outside the layers so that they win from the primitive's
+ * own utilities. */
+html[data-block="app-shell-10"] [data-slot="sidebar-wrapper"] {
+  background: var(--cs-page);
+}
+
+/* The sidebar of the desktop paints no colour of its own: the wrapper under it paints the same
+ * one. With a colour of its own, the browser drew the letters of the sidebar with coloured fringes
+ * as soon as a menu opened over the page, where it draws them plain at rest. The drawer of the
+ * narrow screens lies outside the container and keeps its colour. */
+html[data-block="app-shell-10"] [data-slot="sidebar-container"] [data-sidebar="sidebar"] {
+  background-color: transparent;
+}
+
+html[data-block="app-shell-10"] [data-slot="sidebar-inset"] {
+  border: 1px solid var(--cs-panel-border);
+  border-radius: 14px;
+  box-shadow: var(--cs-panel-shadow);
+}
+
+@media (width >= 48rem) {
+  html[data-block="app-shell-10"] [data-slot="sidebar-inset"] {
+    margin-left: 0;
+  }
+}
+
+/* The sidebar sits above the page panel, so that its shadow does not fall on it. */
+html[data-block="app-shell-10"] [data-slot="sidebar-container"] {
+  z-index: 20;
+}
+
+/* The drawer below 768px: its own box with a hairline on its trailing edge, as wide as the sidebar
+ * (18rem) at every viewport width, not three quarters of the screen. */
+html[data-block="app-shell-10"] [data-slot="sidebar"][data-mobile="true"] {
+  width: var(--sidebar-width);
+  --cs-nav-text: var(--foreground);
+  --cs-project-text: var(--foreground);
+  --cs-plus: var(--foreground);
+  --cs-icon: var(--foreground);
+  background: var(--cs-drawer);
+  border-color: var(--cs-drawer-border);
+}
+
+html[data-block="app-shell-10"] [data-mobile="true"] [data-sidebar="menu-button"] {
+  padding-inline: 7px;
+}
+
+/* The overlays of the drawer and the search dialog dim and soften the page behind. */
+html[data-block="app-shell-10"] [data-slot="sheet-overlay"],
+html[data-block="app-shell-10"] [data-slot="dialog-overlay"] {
+  background: var(--cs-overlay);
+}

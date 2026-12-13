@@ -10,6 +10,7 @@ import { VoiceCallsDashboard } from "@/blocks/dashboard-4"
 import { MarketingNavbar } from "@/blocks/navbar-12"
 import { EditorActionBar } from "@/blocks/navbar-13"
 import { ConnectedApps } from "@/blocks/settings-16"
+import { AppPicker } from "@/blocks/dialog-6"
 
 export interface BlockEntry {
   /** Id of the reference block in the master inventory; also the route (`#/<id>`). */
@@ -106,5 +107,11 @@ export const blocks: BlockEntry[] = [
     title: "Connected Apps",
     summary: "Daftar aplikasi yang tersambung ke workspace: status tiap aplikasi, tombol atur atau pasang, dan tombol membuat konektor.",
     Component: ConnectedApps,
+  },
+  {
+    id: "dialog-6",
+    title: "Connect App Picker",
+    summary: "Dialog untuk memilih satu aplikasi: pencarian, kisi kartu dengan satu pilihan, keadaan kosong, dan tombol tambah.",
+    Component: AppPicker,
   },
 ]

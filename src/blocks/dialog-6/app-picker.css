@@ -1,0 +1,43 @@
+@import "@fontsource-variable/inter";
+
+/*
+ * Design tokens for the app picker: a dialog with a search field and a grid of cards. The dark
+ * values were measured on the public reference screenshots with tools/png.mjs, the light ones on
+ * the public thumbnail.
+ */
+html[data-block="dialog-6"] {
+  --font-sans: "Inter Variable", sans-serif;
+
+  --background: #ffffff;
+  --foreground: #000000;
+  --popover: #ffffff;
+  --popover-foreground: #000000;
+  --muted: #f5f5f5;
+  --muted-foreground: #737373;
+  --primary: #171717;
+  --primary-foreground: #fafafa;
+  --secondary: #f5f5f5;
+  --secondary-foreground: #000000;
+  --border: #e5e5e5;
+  --input: #e5e5e5;
+  --ring: #a1a1a1;
+  --radius: 10px;
+
+  font-family: var(--font-sans);
+}
+
+html.dark[data-block="dialog-6"] {
+  --background: #121212;
+  --foreground: #fafafa;
+  --popover: #171717;
+  --popover-foreground: #fafafa;
+  --muted: #262626;
+  --muted-foreground: #a1a1a1;
+  --primary: #e5e5e5;
+  --primary-foreground: #171717;
+  --secondary: #262626;
+  --secondary-foreground: #fafafa;
+  --border: oklch(1 0 0 / 10%);
+  --input: oklch(1 0 0 / 15%);
+  --ring: #737373;
+}

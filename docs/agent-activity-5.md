@@ -118,7 +118,9 @@ Semua 35 langkah berada dalam 6 pada penilaian per petak; yang terburuk 2.4. Kot
 
 Mulai Tab ke-7 referensi meninggalkan dua piksel di (642,223), sehingga kotak hitungannya di sana ikut memanjang. Kotak di tabel untuk langkah 7 sampai 10 dibaca dari build.
 
-Dua jalur lain: Tab, Enter, ↓, ↓, ↑, Escape, Space, ↑, Escape, Tab, Tab, Shift+Tab dengan jeda 220 ms, dan Tab, Enter, ↓, Escape, Tab, Tab, Tab dengan jeda 1000 ms. Setelah Enter hanya cincin pemicu yang tergambar; ↓ memperlihatkan menu 836,100,210,155. Escape mengembalikan fokus ke pemicu.
+Dua jalur lain: Tab, Enter, ↓, ↓, ↑, Escape, Space, ↑, Escape, Tab, Tab, Shift+Tab dengan jeda 220 ms, dan Tab, Enter, ↓, Escape, Tab, Tab, Tab dengan jeda 1000 ms. ↓ memperlihatkan menu 836,100,210,155. Escape mengembalikan fokus ke pemicu. Di dua jalur itu Enter dikirim tanpa karakternya, jadi tombolnya tidak terpicu.
+
+**Enter dan Space diuji ulang** dengan karakternya (`text: "\r"` dan `" "` pada event `keyDown`), di setiap kontrol: menu dan isinya, Copy, Retry di baris 3, Grant, Retry dan Keep di kaki, Discard, dan Restore run. Dari 23 tangkapan, 21 bernilai 0.001–0.013 untuk seluruh gambar. Enter dan Space sama-sama membuka menu, dan Enter di isinya menjalankannya. Dua sisanya adalah Tab dan Enter setelah Keep. Di referensi Tab pertama berhenti di kotak pesannya, dan Tab kedua di Undo tanpa cincin fokus. Di replika Tab pertama langsung ke Undo dengan cincin. Undo lewat keyboard mengembalikan halaman seperti semula di keduanya.
 
 ### Tipografi
 
@@ -204,6 +206,7 @@ Thumbnail terang diambil pada 1440×960 skala 2, lalu dikecilkan dengan `tools/s
 
 - **Badge dan ringkasan.** Badge kepala bernilai 0.745 dan ringkasan 0.523. Di ringkasan, huruf di x=853 sampai 877 jatuh di posisi subpiksel lain; penyebabnya tidak dicari.
 - **Cincin fokus setelah Escape.** Bila menu dibuka dengan mouse lalu ditutup dengan Escape, referensi tidak menampilkan cincin fokus. Replika menampilkannya, supaya pengguna keyboard tahu letak fokusnya.
+- **Fokus ke pesan.** Referensi punya satu perhentian Tab tambahan di kotak pesan dan tidak menggambar cincin di Undo. Replika melewati kotak itu dan menampilkan cincinnya.
 - **Pesan yang pergi setelah coba ulang, kartu yang baru dibuang, dan menu yang tertutup setelah Discard** tidak tergambar di rekaman referensi. Waktunya tidak bisa dibandingkan. Waktu pergi pesan dibaca dari rekaman Grant dan Undo.
 - **Diganti dengan sengaja:** nomor tiket menjadi fiktif, `LAB-482`. Teksnya sedikit berbeda lebar dan hanya tampak setelah baris 5 selesai.
 - **Ditambahkan:** pesan bila peramban menolak papan klip. Referensi tidak diuji untuk itu.

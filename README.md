@@ -14,6 +14,7 @@ Replika visual blok antarmuka dari katalog ReUI, ditulis ulang dari nol dengan k
 | #4 | Navbar — Marketing Mega Menu | `navbar-12` | selesai, tema gelap, keadaan pointer/fokus/keyboard dan animasi terukur | [navbar-12.md](docs/navbar-12.md) |
 | #5 | Auth — Invite-Only Sign-In | `auth-19` | selesai, tema gelap dan terang, keadaan pointer/keyboard dan waktu transisi terukur | [auth-19.md](docs/auth-19.md) |
 | #5 (antrean lama) | Dashboard — Voice Agent Calls | `dashboard-4` | selesai, tema gelap dan terang, 144 keadaan pointer/keyboard dan waktu animasi terukur | [dashboard-4.md](docs/dashboard-4.md) |
+| #7 | Live Run Feed | `agent-activity-2` | draf dari thumbnail, belum diuji terhadap pratinjau langsung | [agent-activity-2.md](docs/agent-activity-2.md) |
 
 README ini memuat hal yang berlaku untuk seluruh proyek. Hasil pengukuran, tipografi, cara memakai, dan keterbatasan tiap replika ditulis di [`docs/`](docs/), satu berkas per replika.
 
@@ -71,7 +72,7 @@ npm run preview    # menyajikan dist/ di http://localhost:4173
 npm run lint       # oxlint
 ```
 
-Rute ditulis di hash: `#/` adalah galeri, `#/<id>` menampilkan satu replika (`#/app-shell-1`, `#/app-shell-13`, `#/navbar-13`, `#/navbar-12`, `#/auth-19`, `#/dashboard-4`). `?theme=dark` atau `?theme=light` memaksakan tema; `?bare` menyembunyikan toolbar melayang agar tangkapan layar hanya berisi replika.
+Rute ditulis di hash: `#/` adalah galeri, `#/<id>` menampilkan satu replika (`#/app-shell-1`, `#/app-shell-13`, `#/navbar-13`, `#/navbar-12`, `#/auth-19`, `#/dashboard-4`, `#/agent-activity-2`). `?theme=dark` atau `?theme=light` memaksakan tema; `?bare` menyembunyikan toolbar melayang agar tangkapan layar hanya berisi replika.
 
 Setiap replika adalah komponen React yang diekspor dari `src/blocks/<id>/` dan menerima data sendiri. Contoh pemakaiannya dan apa yang bisa dicoba ada di dokumen blok masing-masing.
 
@@ -85,6 +86,7 @@ src/
   blocks/navbar-12/       replika Prioritas #4   (docs/navbar-12.md)
   blocks/auth-19/        replika Prioritas #5   (docs/auth-19.md)
   blocks/dashboard-4/    replika #5 antrean lama   (docs/dashboard-4.md)
+  blocks/agent-activity-2/   draf Prioritas #7   (docs/agent-activity-2.md)
     *.css                 token blok untuk kedua tema, terbatas pada html[data-block="<id>"]
     index.tsx             komponen replika
     *.ts, *.tsx           tipe data, contoh data, bagian-bagian shell

@@ -1,5 +1,6 @@
 import { createElement, type ComponentType } from "react"
 
+import { LiveRunFeed } from "@/blocks/agent-activity-2"
 import { AppShell } from "@/blocks/app-shell-1"
 import { FeedShell } from "@/blocks/app-shell-13"
 import { WorkspaceSignIn } from "@/blocks/auth-19"
@@ -78,5 +79,11 @@ export const blocks: BlockEntry[] = [
     summary:
       "Dasbor panggilan agen suara: header dengan jumlah panggilan aktif, toolbar pilih rentang/interval/agen dan menu filter, panel enam angka dengan grafik garis bergaris kisi, lalu kartu agen paling sering dipanggil dan kartu integrasi.",
     Component: VoiceCallsDashboardDemo,
+  },
+  {
+    id: "agent-activity-2",
+    title: "Live Run Feed",
+    summary: "Log eksekusi agen dengan durasi tiap langkah, ringkasan dan simulasi pembatalan atau pengulangan.",
+    Component: LiveRunFeed,
   },
 ]

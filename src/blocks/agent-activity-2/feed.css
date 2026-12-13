@@ -1,0 +1,27 @@
+@import "@fontsource-variable/geist-mono";
+
+html[data-block="agent-activity-2"] {
+  --background: #fff;
+  --card: #fff;
+  --foreground: #171717;
+  --muted-foreground: #737373;
+  --border: #ededed;
+  --feed-footer: #fafafa;
+  --feed-success: #047857;
+  --feed-tag: #ebebeb;
+}
+
+html.dark[data-block="agent-activity-2"] {
+  --background: #111;
+  --card: #171717;
+  --foreground: #fafafa;
+  --muted-foreground: #a3a3a3;
+  --border: #292929;
+  --feed-footer: #1e1e1e;
+  --feed-success: #00bc89;
+  --feed-tag: #303030;
+}
+
+html[data-block="agent-activity-2"] .run-detail {
+  font-family: "Geist Mono Variable", monospace;
+}

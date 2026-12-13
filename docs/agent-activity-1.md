@@ -104,7 +104,9 @@ Pada bingkai awal build, kartu sudah tampak 5 ms setelah perekaman dimulai. Dura
 
 Saat pertanyaan muncul, isian mendapat fokus. Tab menuju Send, keluar dari kartu, kembali ke menu, lalu ke dua tombol Copy value, Copy link, Open link, dua pasang Copy path dan Open file, isian, dan Send. Tombol kosong tidak mengirim jawaban. Pada uji menu, Space membuka menu, dua ArrowDown memilih Fold Finished Steps, Space mengaktifkannya, Escape menutup menu dan Shift+Tab memindahkan fokus mundur. Uji lambat menunggu 1000 ms per tombol. Uji biasa menunggu 220 ms.
 
-Pada uji jawaban terisi, pengiriman tombol Enter melalui CDP setelah mengetik Both membiarkan isian terlihat. Untuk membuka persetujuan, klik Send. Tab berikutnya menuju Approve, Revise, Deny, keluar, kembali ke menu lalu menyusuri aksi setiap langkah sampai Open console. Enter dan Escape pada Revise dalam urutan ini tidak menunjukkan perubahan. Tab lalu Space memilih Deny. Klik pointer pada Revise membuka isian.
+Pada uji di tabel, Enter dikirim tanpa karakternya, jadi tombol dan isian tidak terpicu; persetujuan dibuka dengan klik Send. Tab berikutnya menuju Approve, Revise, Deny, keluar, kembali ke menu lalu menyusuri aksi setiap langkah sampai Open console. Tab lalu Space memilih Deny. Klik pointer pada Revise membuka isian.
+
+Enter dan Space lalu diuji ulang dengan karakternya (`text` pada event `keyDown`) dalam 20 tangkapan. Hasilnya sama di kedua halaman, dengan kotak perubahan yang berselisih paling besar 2 piksel. Enter di isian kosong tidak mengirim apa pun. Enter di isian terisi dan Space di Send mengirim jawaban. Enter di Approve, Revise, dan Deny menjalankan keputusannya; Enter di isian revisi mengirimnya, dan Enter di Cancel kembali ke tiga tombol. Enter juga membuka menu, melipat langkah, dan menekan Copy value serta Open link.
 
 Tabel mencatat kotak perubahan dari awal masing-masing urutan dengan selisih luma di atas 35. Tanda sama berarti koordinat persis sama. Tanda pisah berarti tidak ada piksel di atas ambang. Seluruh 63 langkah berada di bawah ambang 6 dan 8.
 

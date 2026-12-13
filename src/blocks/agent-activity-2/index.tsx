@@ -1,33 +1,9 @@
-import { useEffect, useState } from "react"
-import {
-  Check, Code, Database, Ellipsis, FileText, Link, LoaderCircle,
-  Pencil, RotateCw, Sparkles, Square, X, type LucideIcon,
-} from "lucide-react"
-
+import { Fragment, useEffect, useState } from "react"
+import { Check, LoaderCircle, Pause, Play, RotateCw, X } from "lucide-react"
 import { Button } from "@/components/ui/button"
-import {
-  DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuTrigger,
-} from "@/components/ui/dropdown-menu"
+import { RowActions, RunMenu, type Detail } from "./actions"
+import { duration, example, logLines, type RunStep } from "./model"
 import "./feed.css"
-
-type RunStep = {
-  icon: LucideIcon
-  label: string
-  detail: string
-  durationMs: number
-  tag?: string
-}
-
-const example: RunStep[] = [
-  { icon: Sparkles, label: "Thought for 8s", detail: "the 500 on charge.refunded", durationMs: 8000 },
-  { icon: FileText, label: "Read 412 lines", detail: "src/api/refund-hook.ts", durationMs: 5000 },
-  { icon: Code, label: "6 files, 2 of them handlers", detail: 'grep -rn "charge.refunded" src', durationMs: 2000 },
-  { icon: Database, label: "41 rows in 320ms", detail: "events where type = 'charge.refunded'", durationMs: 320 },
-  { icon: Pencil, label: "+12 -3 in the webhook", detail: "src/api/refund-hook.ts", durationMs: 9000 },
-  { icon: Code, label: "Exit 0 in 12.4s", detail: "pnpm test src/api/__tests__/refund-hook.test.ts", durationMs: 12400 },
-  { icon: Pencil, label: "+8 -1 in the worker", detail: "src/queue/events-worker.ts", durationMs: 6000 },
-  { icon: Link, label: "Created DEV-482", detail: "engineering backlog", tag: "issues", durationMs: 2000 },
-]
 
 export interface LiveRunFeedProps {
   title?: string
@@ -35,90 +11,170 @@ export interface LiveRunFeedProps {
   started?: string
   steps?: readonly RunStep[]
   summary?: string
+  initialCompleted?: number
 }
 
-function duration(ms: number) {
-  return ms < 1000 ? `${ms}ms` : `${(ms / 1000).toFixed(1)}s`
+const badge = "shrink-0 rounded-[6px] bg-(--feed-badge) px-1.5 text-[12px] leading-5 ring-1 ring-border ring-inset"
+const colors = {
+  Working: "bg-violet-500/15 dark:bg-[#281f3a] dark:ring-[#412b6d] text-violet-500 ring-violet-500/25",
+  Done: "bg-emerald-500/15 dark:bg-[#132f26] dark:ring-[#0e523b] text-emerald-500 ring-emerald-500/25",
+  Paused: "text-foreground",
+  Stopped: "bg-red-400/15 dark:bg-[#392222] dark:ring-[#6b3233] text-red-400 ring-red-400/25",
+}
+const label = "shrink-0 text-[13.5px] leading-5 font-[410]"
+const button = "gap-1.5 text-[13.25px] leading-5 text-foreground"
+
+function Dot() {
+  return <span aria-hidden className="size-1 shrink-0 rounded-full bg-muted-foreground/40" />
+}
+
+function LogRow({ step, detailed, complete, current, paused, stopped, notify }: {
+  step: RunStep
+  detailed: boolean
+  complete: boolean
+  current: boolean
+  paused: boolean
+  stopped: boolean
+  notify: (message: string) => void
+}) {
+  const Icon = current && paused ? Pause : step.icon
+  const cancelled = !complete && stopped
+  return (
+    <li className={`group flex h-[34px] items-center gap-2 overflow-hidden px-3 ${current ? "border-y bg-(--feed-footer)" : ""}`}>
+      <Icon className={`size-4 shrink-0 ${complete || current ? "" : "opacity-40"}`} />
+      {step.tag && <span className="run-detail rounded-[6px] border border-(--feed-tag-edge) bg-(--feed-tag) px-[5px] py-px text-foreground">{step.tag}</span>}
+      <span className={`${label} max-w-[60%] truncate ${complete || current ? "text-foreground" : ""} ${!complete && !current ? "text-[13.625px]" : current && !paused ? "run-active text-[13.75px] font-normal" : ""} ${cancelled ? "line-through" : ""}`}>
+        {complete ? step.label : step.pending ?? step.label}
+      </span>
+      {cancelled && <span className={`${badge} font-normal`}>Cancelled</span>}
+      <code className={`run-detail min-w-0 truncate ${cancelled ? "line-through" : ""}`}>{step.detail}</code>
+      {complete && <>
+        <RowActions step={step} notify={notify} />
+        {detailed && <span className="ml-auto w-12 shrink-0 text-right">{duration(step.durationMs)}</span>}
+      </>}
+      {current && !paused && <LoaderCircle className="ml-auto size-3.5 shrink-0 motion-safe:animate-spin" />}
+    </li>
+  )
 }
 
 export function LiveRunFeed({
   title = "Fix Refund Webhook",
-  author = "Leona Wells",
+  author = "Marina Weiss",
   started = "14:02",
   steps = example,
-  summary = "2 files touched · 4 tools called",
+  summary,
+  initialCompleted = steps === example ? 2 : 0,
 }: LiveRunFeedProps) {
-  // A null cursor shows the completed log. Replay never executes the displayed commands.
-  const [cursor, setCursor] = useState<number | null>(null)
-  const [cancelled, setCancelled] = useState(false)
-  const active = cursor !== null && cursor < steps.length && !cancelled
-  const completed = steps.slice(0, cursor ?? steps.length)
+  const start = Math.min(steps.length, Math.max(0, Math.floor(initialCompleted)))
+  const [cursor, setCursor] = useState(start)
+  const [mode, setMode] = useState<"Working" | "Paused" | "Stopped">("Working")
+  const [detail, setDetail] = useState<Detail>("Detailed")
+  const [notice, setNotice] = useState<{ message: string, stack: boolean }>()
+  const count = Math.min(cursor, steps.length)
+  const status = count === steps.length ? "Done" : mode
+  const paused = status === "Paused"
+  const stopped = status === "Stopped"
+  const ended = stopped || status === "Done"
+  const completed = steps.slice(0, count)
   const elapsed = completed.reduce((sum, step) => sum + step.durationMs, 0)
-  const status = active ? "Running" : cancelled ? "Cancelled" : "Done"
-  const StatusIcon = active ? LoaderCircle : cancelled ? X : Check
+  const files = new Set(completed.flatMap(step => step.file ? [step.file] : [])).size
+  const tools = completed.filter(step => step.tool).length
+  const lines = logLines(steps, count, started, stopped)
+  const notify = (message: string) => setNotice({ message, stack: !!notice })
+
+  // Playback advances at a fixed cadence, independent of the recorded durations.
+  useEffect(() => {
+    if (status !== "Working") return
+    const timer = window.setTimeout(() => setCursor(value => value + 1), 1400)
+    return () => window.clearTimeout(timer)
+  }, [status, cursor])
 
   useEffect(() => {
-    if (!active || cursor === null) return
-    const timer = window.setTimeout(() => setCursor(cursor + 1), steps[cursor].durationMs)
+    if (!notice) return
+    const timer = window.setTimeout(() => setNotice(undefined), 4350)
     return () => window.clearTimeout(timer)
-  }, [active, cursor, steps])
+  }, [notice])
 
-  function toggleRun() {
-    setCancelled(active)
-    if (!active) setCursor(0)
-  }
+  const divider = (
+    <li className={`flex ${detail === "Raw" ? "h-[37px]" : "h-[38px]"} items-center gap-3 px-3 before:flex-1 before:border-t before:border-border after:flex-1 after:border-t after:border-border`}>
+      Paused here
+    </li>
+  )
+  const ResultIcon = stopped ? X : Check
+  const result = (
+    <li className="flex h-[34px] items-center gap-1.5 overflow-hidden px-3 whitespace-nowrap">
+      <ResultIcon className="mr-0.5 size-4 shrink-0" />
+      <span className={`${label} mr-0.5 text-foreground`}>{stopped ? "Run stopped" : "Run complete"}</span>
+      {count} steps<Dot />{duration(elapsed)}
+      {stopped && <><Dot />{steps.length - count} cancelled</>}
+    </li>
+  )
 
   return (
-    <main className="min-h-svh bg-background px-3 py-16 text-foreground">
-      <article className="mx-auto max-w-xl overflow-hidden rounded-[14px] bg-card text-[12px] text-muted-foreground shadow-sm ring-1 ring-border">
+    <main className="min-h-svh bg-background px-6 py-16 text-foreground">
+      <article className="mx-auto max-w-xl overflow-hidden rounded-[14px] bg-card text-[12.375px] leading-5 font-[375] text-muted-foreground ring-1 ring-(--feed-edge)">
         <header className="flex h-[71px] items-center gap-2.5 border-b px-3">
-          <span aria-hidden className="grid size-8 shrink-0 place-items-center rounded-full bg-muted font-medium">
+          <span aria-hidden className="grid size-8 shrink-0 place-items-center rounded-full bg-muted font-medium ring-1 ring-border ring-inset">
             {author.split(/\s+/).slice(0, 2).map(part => part[0]).join("")}
           </span>
           <div className="min-w-0 flex-1">
-            <div className="flex items-center gap-2 font-medium">
-              <h1 className="truncate text-[14.5px] leading-5 text-foreground">{title}</h1>
-              <span className={`rounded-md bg-current/10 px-1.5 leading-5 ring-1 ring-current/15 ring-inset ${active || cancelled ? "" : "text-(--feed-success)"}`}>
-                {status}
-              </span>
+            <div className="relative top-px flex items-center gap-2 font-medium">
+              <h1 className="truncate text-[14.25px] leading-5 text-foreground">{title}</h1>
+              <span role="status" className={`${badge} ${colors[status]}`}>{status}</span>
             </div>
-            <p className="truncate leading-5">{author} · Started {started}</p>
+            <p className="relative top-px flex items-center gap-1.5 whitespace-nowrap"><span className="truncate">{author}</span><Dot />Started {started}</p>
           </div>
-          <DropdownMenu>
-            <DropdownMenuTrigger render={<Button variant="ghost" size="icon-sm" aria-label="Run options" className="text-foreground" />}>
-              <Ellipsis />
-            </DropdownMenuTrigger>
-            <DropdownMenuContent align="end">
-              <DropdownMenuItem onClick={toggleRun}>{active ? "Cancel" : "Rerun"}</DropdownMenuItem>
-            </DropdownMenuContent>
-          </DropdownMenu>
+          <RunMenu detail={detail} change={setDetail} log={lines.join("\n")} notify={notify} />
         </header>
-        <ol className="px-3 pt-3">
-          {completed.map(({ icon: Icon, label, detail, durationMs, tag }, index) => (
-            <li key={index} className="flex h-[34px] items-center gap-2">
-              <Icon className="size-4 shrink-0" />
-              {tag && <span className="run-detail rounded-md bg-(--feed-tag) px-1.5 leading-5 text-foreground ring-1 ring-foreground/20 ring-inset">{tag}</span>}
-              <span className="max-w-[60%] truncate text-[13.25px] text-foreground">{label}</span>
-              <code className="run-detail min-w-0 flex-1 truncate" title={detail}>{detail}</code>
-              <span className="w-[78px] shrink-0 text-right max-sm:w-12">{duration(durationMs)}</span>
-            </li>
-          ))}
-        </ol>
-        <div role="status" className="mx-3 mb-3 flex h-[34px] items-center gap-2">
-          <StatusIcon className={`size-4 ${active ? "motion-safe:animate-spin" : ""}`} />
-          <span className="text-[13.25px] text-foreground">{active ? "Running" : cancelled ? "Run cancelled" : "Run complete"}</span>
-          <span className="min-w-0 truncate">
-            {active && steps[cursor] ? steps[cursor].label : (completed.length + (completed.length === 1 ? " step" : " steps") + " · " + duration(elapsed))}
+        {detail === "Raw" ? (
+          <ol className={paused ? "py-3" : "py-2.5"}>
+            {lines.map((line, i) => (
+              <Fragment key={i}>
+                {paused && i === count && divider}
+                <li className={`run-detail flex h-[26px] items-center px-3 ${i === count ? "text-foreground" : i > count ? "line-through" : ""}`}>
+                  <span className={`truncate whitespace-pre ${i === count ? "font-medium" : ""}`}>{line}</span>
+                </li>
+              </Fragment>
+            ))}
+          </ol>
+        ) : (
+          <ol className="py-3">
+            {steps.map((step, i) => (
+              <Fragment key={i}>
+                {i === count && (paused ? divider : stopped && result)}
+                <LogRow step={step} detailed={detail === "Detailed"} complete={i < count} current={!ended && i === count}
+                  paused={paused} stopped={stopped} notify={notify} />
+              </Fragment>
+            ))}
+            {status === "Done" && result}
+          </ol>
+        )}
+        <footer className="flex h-[53px] items-center gap-1.5 border-t dark:border-[#353535] bg-(--feed-footer) px-3">
+          <span className="mr-auto flex min-w-0 flex-wrap items-center gap-x-1.5 leading-4">
+            {summary ?? <>{files} file{files === 1 ? "" : "s"} touched<Dot />{tools} tool{tools === 1 ? "" : "s"} called</>}
           </span>
-        </div>
-        <footer className="flex h-[53px] items-center justify-between gap-2 border-t bg-(--feed-footer) px-3">
-          <span className="truncate">{summary}</span>
-          <Button variant="outline" size="sm" className="h-7 gap-1.5 text-[13px] text-foreground" onClick={toggleRun}>
-            {active ? <Square className="size-3.5" /> : <RotateCw className="size-3.5" />}
-            {active ? "Cancel" : "Rerun"}
-          </Button>
+          {ended ? (
+            <Button variant="outline" size="sm" className={`${button} w-[78px]`} onClick={() => {
+              setCursor(start)
+              setMode("Working")
+              notify("Run restarted")
+            }}>
+              <RotateCw />Rerun
+            </Button>
+          ) : <>
+            <Button variant="outline" size="sm" className={`${button} ${paused ? "w-[91px]" : "w-20"}`} onClick={() => setMode(paused ? "Working" : "Paused")}>
+              {paused ? <><Play />Resume</> : <><Pause />Pause</>}
+            </Button>
+            <Button variant="outline" size="sm" className={`${button} w-[70px]`} onClick={() => {
+              setMode("Stopped")
+              notify("Run stopped")
+            }}>
+              <X />Stop
+            </Button>
+          </>}
         </footer>
       </article>
+      {notice && <div key={notice.message} role="status" data-stack={notice.stack} className="run-notice fixed inset-x-4 top-6 mx-auto max-w-[356px] rounded-lg border bg-card px-3 pt-[9px] pb-[7px] text-[13.875px] leading-[19px] font-medium shadow-lg">{notice.message}</div>}
     </main>
   )
 }

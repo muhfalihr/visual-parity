@@ -3,25 +3,76 @@
 html[data-block="agent-activity-2"] {
   --background: #fff;
   --card: #fff;
-  --foreground: #171717;
+  --foreground: #0a0a0a;
   --muted-foreground: #737373;
-  --border: #ededed;
+  --border: #e5e5e5;
   --feed-footer: #fafafa;
-  --feed-success: #047857;
+  --feed-edge: #ededed;
+  --feed-badge: #f5f5f5;
   --feed-tag: #ebebeb;
+  --feed-tag-edge: #ccc;
+  --radius: 10px;
 }
 
 html.dark[data-block="agent-activity-2"] {
-  --background: #111;
+  --background: #121212;
   --card: #171717;
+  --popover: #171717;
+  --popover-foreground: #fafafa;
   --foreground: #fafafa;
-  --muted-foreground: #a3a3a3;
-  --border: #292929;
+  --muted: #262626;
+  --accent: #262626;
+  --muted-foreground: #a1a1a1;
+  --ring: #737373;
+  --border: oklch(1 0 0 / 10%);
+  --input: oklch(1 0 0 / 15%);
+  --feed-edge: #292929;
   --feed-footer: #1e1e1e;
-  --feed-success: #00bc89;
-  --feed-tag: #303030;
+  --feed-badge: #212121;
+  --feed-tag: #353535;
+  --feed-tag-edge: #606060;
 }
 
 html[data-block="agent-activity-2"] .run-detail {
-  font-family: "Geist Mono Variable", monospace;
+  font: 400 11px/16px "Geist Mono Variable", monospace;
+}
+
+html[data-block="agent-activity-2"] .run-notice {
+  animation: run-slide 400ms ease both, run-slide 350ms ease 4s reverse forwards;
+}
+
+@keyframes run-slide {
+  from { opacity: 0; transform: translateY(calc(-100% - 24px)); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+
+html[data-block="agent-activity-2"] .run-notice[data-stack="true"]::after {
+  content: "";
+  position: absolute;
+  inset: 100% 8px auto;
+  height: 13px;
+  border: 1px solid var(--border);
+  border-top: none;
+  border-radius: 0 0 10px 10px;
+  background: var(--card);
+  opacity: .7;
+  animation: run-away 250ms ease 2s forwards;
+}
+
+@keyframes run-away {
+  to { opacity: 0; }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  html[data-block="agent-activity-2"] .run-active {
+    background: linear-gradient(110deg, currentColor 40%, var(--muted-foreground), currentColor 60%) 100% / 250% 100%;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+    animation: run-glint 1.5s linear infinite;
+  }
+
+  @keyframes run-glint {
+    to { background-position: 0; }
+  }
 }

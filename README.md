@@ -88,6 +88,18 @@ Rute ditulis di hash: `#/` adalah galeri, `#/<id>` menampilkan satu replika (`#/
 
 Setiap replika adalah komponen React yang diekspor dari `src/blocks/<id>/` dan menerima data sendiri. Contoh pemakaiannya dan apa yang bisa dicoba ada di dokumen blok masing-masing.
 
+### Memasang blok di dashboard sendiri
+
+> [!WARNING]
+> Warna, huruf, dan sebagian gaya tiap blok hanya aktif bila elemen `<html>` membawa penanda blok itu, misalnya `<html data-block="profile-8">`. Di galeri, `src/App.tsx` yang memasangnya. Di aplikasi lain penanda itu belum ada, jadi tampilan blok berubah walaupun komponennya tetap jalan.
+
+- **Tanpa penanda**, blok memakai token umum di `src/index.css` (huruf Geist dan warna bawaan shadcn/ui), bukan warna dan huruf hasil pengukuran. Aturan khusus blok juga hilang: di `profile-10`, misalnya, pesan dengan tombol Undo kehilangan posisi dan animasinya.
+- **Satu halaman hanya bisa memuat satu penanda.** Dua blok di halaman yang sama, misalnya kerangka halaman dan halaman tagihan, tidak bisa sama-sama memakai gayanya dengan cara ini.
+- **Untuk satu blok per halaman**, cukup pasang `data-block="<id>"` pada `<html>`, dan kelas `dark` untuk tema gelap. Jangan memasangnya pada pembungkus blok: aturannya ditulis untuk `html`, dan menu, tooltip, serta dialog digambar di luar pembungkus itu.
+- **Untuk beberapa blok di satu dashboard**, satukan dulu token semua blok yang dipakai menjadi satu tema (`:root` dan `.dark` di `src/index.css`), lalu lepas awalan `html[data-block="<id>"]` dari aturan khusus tiap blok. Penyatuan ini belum dikerjakan di repositori ini.
+
+Syarat ini berlaku untuk semua blok, juga bila dokumen bloknya tidak menyebutnya.
+
 ## Struktur
 
 ```

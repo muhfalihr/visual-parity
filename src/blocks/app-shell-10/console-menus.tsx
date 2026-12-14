@@ -2,6 +2,10 @@ import * as React from "react"
 import { cn } from "cn"
 import {
   ActivityIcon,
+  ArchiveIcon,
+  CopyIcon,
+  ExternalLinkIcon,
+  FlagIcon,
   CalendarIcon,
   CheckCheckIcon,
   CheckIcon,
@@ -46,12 +50,13 @@ import {
 } from "@/components/ui/dropdown-menu"
 import { Popover, PopoverContent, PopoverTrigger } from "@/components/ui/popover"
 import { Tooltip, TooltipContent, TooltipTrigger } from "@/components/ui/tooltip"
+import { SidebarMenuAction } from "@/components/ui/sidebar"
 import { useTheme } from "@/hooks/use-theme"
 import type { ThemeChoice } from "@/hooks/use-theme"
 
 import { useConsole } from "./console-context"
 import { CardIcon, DotsIcon } from "./console-icons"
-import type { ConsoleNoticeIcon, ConsoleNotification, ConsoleTone } from "./console-model"
+import type { ConsoleNavItem, ConsoleNoticeIcon, ConsoleProject, ConsoleNotification, ConsoleTone } from "./console-model"
 
 /** The texts of the menus: each was fitted against the reference, see console.css. */
 const MENU_TEXT = "font-normal"
@@ -187,6 +192,65 @@ export function AccountMenu({ children, compact = false }: { children: React.Rea
           Sign Out
           <DropdownMenuShortcut className="text-(--cs-quiet)">⇧⌘Q</DropdownMenuShortcut>
         </DropdownMenuItem>
+      </DropdownMenuContent>
+    </DropdownMenu>
+  )
+}
+
+const PROJECT_ACTIONS = [
+  ["Open Project", ExternalLinkIcon],
+  ["Assign Members", UserPlusIcon],
+  ["Set Milestone", FlagIcon],
+  ["Duplicate", CopyIcon],
+] as const
+
+/** The preview closes the menu on selection without changing the project list. */
+export function ProjectMenu({ project }: { project: ConsoleProject }) {
+  return (
+    <DropdownMenu>
+      <DropdownMenuTrigger
+        render={
+          <SidebarMenuAction
+            className="md:opacity-0 md:group-hover/menu-item:opacity-100 md:group-has-[:focus-visible]/menu-item:opacity-100"
+            aria-label={`Options for ${project.label}`}
+          >
+            <DotsIcon />
+          </SidebarMenuAction>
+        }
+      />
+      <DropdownMenuContent side="right" align="start" className="w-44">
+        <DropdownMenuGroup>
+          <DropdownMenuLabel className="leading-4">Actions</DropdownMenuLabel>
+          {PROJECT_ACTIONS.map(([label, Icon]) => (
+            <DropdownMenuItem key={label}>
+              <Icon className="size-3.5 text-muted-foreground!" />
+              {label}
+            </DropdownMenuItem>
+          ))}
+          <DropdownMenuSeparator className="bg-(--cs-menu-separator)" />
+          <DropdownMenuItem variant="destructive">
+            <ArchiveIcon className="size-3.5 opacity-60" />
+            Archive
+          </DropdownMenuItem>
+        </DropdownMenuGroup>
+      </DropdownMenuContent>
+    </DropdownMenu>
+  )
+}
+
+export function RailMenu({ item, children }: { item: ConsoleNavItem; children: React.ReactElement }) {
+  const [open, setOpen] = React.useState(false)
+  return (
+    <DropdownMenu open={open} onOpenChange={setOpen}>
+      <Tooltip disabled={open}>
+        <TooltipTrigger delay={600} render={<DropdownMenuTrigger render={children} />} />
+        <TooltipContent side="right" className="font-medium">{item.label}</TooltipContent>
+      </Tooltip>
+      <DropdownMenuContent side="right" sideOffset={8} align="start" className="w-48">
+        <DropdownMenuGroup>
+          <DropdownMenuLabel className="leading-4">{item.label}</DropdownMenuLabel>
+          {item.links?.map(link => <DropdownMenuItem key={link}>{link}</DropdownMenuItem>)}
+        </DropdownMenuGroup>
       </DropdownMenuContent>
     </DropdownMenu>
   )

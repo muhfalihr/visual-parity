@@ -17,7 +17,6 @@ import {
   SidebarGroupLabel,
   SidebarHeader,
   SidebarMenu,
-  SidebarMenuAction,
   SidebarMenuButton,
   SidebarMenuItem,
   SidebarMenuSub,
@@ -28,12 +27,12 @@ import {
 } from "@/components/ui/sidebar"
 import { Tooltip, TooltipContent, TooltipTrigger } from "@/components/ui/tooltip"
 
-import { BrandGlyph, DotsIcon } from "./console-icons"
+import { BrandGlyph } from "./console-icons"
 
 import { useConsole } from "./console-context"
 import { initialsOf } from "./console-model"
 import type { ConsoleNavItem, ConsoleProject } from "./console-model"
-import { AccountMenu, NotificationsPopover } from "./console-menus"
+import { AccountMenu, NotificationsPopover, ProjectMenu, RailMenu } from "./console-menus"
 
 /** A 32px navigation row: a transparent frame that fills dark, shows a hairline and turns its icon,
  * label and chevron to the foreground colour when pointed. The group is named: the container of
@@ -196,9 +195,7 @@ function ProjectsGroup() {
                   <ProjectRing used={project.used} />
                   <span className="truncate text-sm font-normal text-(--cs-project-text) transition-colors group-hover/row:text-foreground">{project.label}</span>
                 </SidebarMenuButton>
-                <SidebarMenuAction showOnHover aria-label={`Options for ${project.label}`}>
-                  <DotsIcon />
-                </SidebarMenuAction>
+                <ProjectMenu project={project} />
               </SidebarMenuItem>
             ))}
           </SidebarMenu>
@@ -316,21 +313,21 @@ function ConsoleRail() {
       <SidebarMenu className="mt-px items-center gap-px px-0">
         {console.data.nav.map((item) => {
           const Icon = item.icon
+          const button = (
+            <button
+              type="button"
+              aria-label={item.label}
+              className={cn(
+                "flex size-8 items-center justify-center rounded-[8px] outline-none hover:bg-(--cs-rail-hover) focus-visible:ring-2 focus-visible:ring-ring",
+                item.links?.length ? "text-foreground" : "text-(--cs-icon) hover:text-foreground"
+              )}
+            >
+              <Icon className="size-4" />
+            </button>
+          )
           return (
             <SidebarMenuItem key={item.id} className="-translate-x-px">
-              {tooltip(
-                item.label,
-                <button
-                  type="button"
-                  aria-label={item.label}
-                  className={cn(
-                    "flex size-8 items-center justify-center rounded-[8px] outline-none hover:bg-(--cs-rail-hover) focus-visible:ring-2 focus-visible:ring-ring",
-                    item.links?.length ? "text-foreground" : "text-(--cs-icon) hover:text-foreground"
-                  )}
-                >
-                  <Icon className="size-4" />
-                </button>
-              )}
+              {item.links?.length ? <RailMenu item={item}>{button}</RailMenu> : tooltip(item.label, button)}
             </SidebarMenuItem>
           )
         })}

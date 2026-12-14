@@ -4,6 +4,8 @@ Kerangka aplikasi dengan navigasi bertingkat, proyek, pemakaian anggaran, pencar
 
 ## Hasil pengukuran
 
+Seri awal berasal dari build `f8d4fcb`. Pengujian ulang untuk perubahan pada menu proyek dan navigasi terlipat tercantum di bagian **Menu Active Projects dan sidebar terlipat**.
+
 Rata-rata selisih luma absolut terhadap pratinjau gelap. Dua kolom terakhir menghitung piksel yang berbeda antara server dev dan build produksi pada dua ambang luma.
 
 | Ukuran | Seluruh gambar | >0 | >3 |
@@ -87,6 +89,55 @@ Seri pointer mencakup keadaan diam, sorotan, klik, menu, pencarian, pelipatan, p
 | collapsed | 8,8,48,884 | 1,593 | 0,000 | 0,000 |
 | drawer | 0,0,288,844 | 0,999 | 0,000 | 0,012 |
 | Mark all as read (F02) | 447,38,115,28 | 8,811 | 0,000 | 2,096 |
+
+#### Menu Active Projects dan sidebar terlipat
+
+Klik tiga titik membuka Actions. Open Project, Assign Members, Set Milestone, Duplicate dan Archive menutup menu tanpa perubahan daftar atau dialog lanjutan pada pratinjau. Replika mengikuti perilaku demo itu. Saat sidebar terlipat, Agents, Threads, Tools, Knowledge dan Runs masing-masing membuka submenu. Tools berisi Integrations, Custom Tools dan API Keys. Knowledge berisi Files, Web Search dan Memory. Runs berisi Active, Scheduled dan History.
+
+Pada build produksi, 20 keadaan proyek, 20 keadaan sidebar terlipat, 4 keadaan laci seluler dan 12 langkah keyboard menghasilkan 0 blok di atas 6 maupun 8. Selisih perubahan terbesar 1,143 pada blok 24×24 di (96,192). Tooltip Agents lebarnya 71 px pada replika dan 70 px pada acuan. Tooltip Tools dan Runs juga lebih lebar 1 px. Pada proyek terakhir, perubahan avatar di (357,24,14,17) ikut memperbesar kotak perubahan layar saat menu dibuka, disorot dan ditutup.
+
+| Panel pertama | Kotak x,y,w,h | Seluruh panel | Kiri 6 px | Atas 6 px |
+|---|---|---:|---:|---:|
+| Actions 1440×900 | 240,469,176,181 | 0,010 | 0,000 | 0,000 |
+| Actions 390×844 | 75,461,176,181 | 0,010 | 0,000 | 0,000 |
+| Agents 1440×900 | 56,189,192,116 | 0,003 | 0,000 | 0,000 |
+
+Tombol (216,469,20,20) bernilai 0,613 saat menu terbuka, termasuk ikon tiga titik (219,472,14,14) sebesar 1,250. Gambar diam (0,0,1440,900) bernilai 0,145. Dev dan build berbeda pada 14 piksel, semuanya di bawah ambang 3.
+
+Fokus mencapai tombol pertama setelah 14 Tab pada acuan dan 13 pada replika. Setelah itu kotak perubahan di atas 35 luma sama pada kedua halaman untuk seluruh langkah. Fokus awal, Escape dan Enter setelah memilih berada di (214,467,24,24). Enter, lima kali ↓, ↑ dan pembukaan ulang lewat Spasi menghasilkan kotak (250,480,131,158). Tab terakhir menuju proyek berikutnya di (14,494,228,36).
+
+Rekaman 1406×1050 dihitung dari bingkai pertama hingga terakhir yang berubah pada seluruh layar untuk tiap aksi. Angka mencakup perpindahan fokus dan jeda tooltip. Selisih penutupan sekitar satu bingkai.
+
+| Aksi | Acuan (ms) | Build (ms) |
+|---|---:|---:|
+| Buka / tutup Actions | 83 / 100 | 83 / 83 |
+| Sorot Agents sampai tooltip stabil | 783 | 783 |
+| Buka / tutup Agents | 133 / 100 | 133 / 116 |
+
+Untuk mengulang, jalankan perintah berikut dari Git Bash. Skrip lokal dan tangkapan di `_research` tidak masuk Git. Pada desktop klik (226,479) untuk proyek atau lipat di (258,450) lalu klik (32,205) untuk Agents. Baris berikutnya berjarak 33 px. Pada ponsel buka laci di (26,24) lalu klik (265,471) dan (265,603) dengan Escape di antaranya.
+
+```bash
+s=_research/scripts
+r=_research/previews/app-shell-10-dot
+q=_research/qa/app-shell-10/dot
+u=https://reui.io/preview/base/app-shell-10
+b='http://localhost:4173/?theme=dark&bare=1#/app-shell-10'
+for mode in projects rail keys mobile; do
+  node $s/app-shell-10-assist-project-final.mjs "$u" "$r" "$mode"
+  node $s/app-shell-10-assist-project-final.mjs "$b" "$q" "$mode"
+done
+python $s/app-shell-10-assist-dot-score.py keys mobile projects rail
+node tools/diff.mjs $r-projects/rest.png $q-projects/rest.png seluruh=0,0,1440,900
+node tools/diff.mjs $r-projects/menu0.png $q-projects/menu0.png menu=240,469,176,181 kiri=240,469,6,181 atas=240,469,176,6 tombol=216,469,20,20 ikon=219,472,14,14
+node tools/diff.mjs $r-mobile/menu471.png $q-mobile/menu471.png menu=75,461,176,181 kiri=75,461,6,181 atas=75,461,176,6
+node tools/diff.mjs $r-rail/menu0.png $q-rail/menu0.png menu=56,189,192,116 kiri=56,189,6,116 atas=56,189,192,6
+node tools/shot.mjs "${b/4173/5173}" $q-dev.png --size 1440x900 --wait 2500
+for t in 0 3; do node $s/mm-countdiff.mjs $q-dev.png $q-projects/rest.png $t; done
+actions='m:226,479;w:500;c:226,479;w:700;m:310,511;w:400;c:310,511;w:700;c:258,525;w:1700;m:32,205;w:1500;c:32,205;w:700;m:122,231;w:400;c:122,231'
+D4_WARM=0 node $s/settings-4-film.mjs "$u" 1406x1050 $r-last 2500 "$actions" 1200
+D4_WARM=0 node $s/settings-4-film.mjs "$b" 1406x1050 $q-last 2500 "$actions" 1200
+python $s/app-shell-10-assist-dot-times.py $r-last $q-last
+```
 
 ### Waktu transisi
 
@@ -314,6 +365,8 @@ import { demoConsole } from "@/blocks/app-shell-10/console-model"
 | `children` | Isi halaman di bawah bilah atas. Bila kosong, komponen memakai `ConsolePlaceholders`. |
 
 ## Yang bisa dicoba
+
+Sorot proyek di Active Projects, klik tiga titik dan coba tombol panah. Tekan Escape untuk kembali ke tombol. Lipat sidebar lalu klik ikon Tools untuk melihat ketiga pilihan.
 
 Buka [demo](http://localhost:5173/?theme=system&bare=1#/app-shell-10). Tekan Ctrl+K untuk mencari dan Ctrl+B untuk melipat. Bandingkan menu akun saat sidebar terbuka dan terlipat. Buka lonceng dengan keyboard, tekan Escape untuk menutup tooltip jika muncul, Tab ke daftar lalu Spasi untuk menggulir. Persempit jendela dan buka laci.
 

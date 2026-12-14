@@ -4,7 +4,7 @@ Kerangka aplikasi dengan navigasi bertingkat, proyek, pemakaian anggaran, pencar
 
 ## Hasil pengukuran
 
-Seri awal berasal dari build `f8d4fcb`. Pengujian ulang untuk perubahan pada menu proyek dan navigasi terlipat tercantum di bagian **Menu Active Projects dan sidebar terlipat**.
+Seri awal berasal dari build `f8d4fcb`. Bagian **Menu Active Projects dan sidebar terlipat** mencatat pengujian gelap pada `7cdcb31`. Bagian **Tema terang** memuat pengujian terbaru, termasuk pembandingan ulang menu gelap setelah perubahan ikon.
 
 Rata-rata selisih luma absolut terhadap pratinjau gelap. Dua kolom terakhir menghitung piksel yang berbeda antara server dev dan build produksi pada dua ambang luma.
 
@@ -262,7 +262,39 @@ Ukuran build dalam piksel dengan Inter Variable. Dua teks dengan warna akhir ser
 
 ### Tema terang
 
-Tema terang dapat diperiksa lewat pratinjau yang mengikuti preferensi sistem. Seri tambahan membandingkan thumbnail publik dengan gambar build 1440×960 pada skala 2 yang diperkecil ke 1080×720.
+Pratinjau langsung mengikuti preferensi sistem. Replika diuji lewat [demo terang](http://localhost:5173/?theme=light&bare=1#/app-shell-10) dan build produksi. Tabel berikut memakai seluruh gambar dari titik (0,0).
+
+| Ukuran | Selisih luma | Ukuran | Selisih luma |
+|---|---:|---|---:|
+| 1920×1200 | 0,098 | 1440×900 | 0,174 |
+| 1024×768 | 0,281 | 768×1024 | 0,316 |
+| 700×900 | 0,189 | 640×900 | 0,204 |
+| 639×900 | 0,089 | 390×844 | 0,118 |
+| 640×1500 | 0,110 | 390×1400 | 0,071 |
+
+Pada kedua halaman, laci berwarna `#fafafa` di (10,50) dengan tepi `#e5e5e5` di (287,329). Sorotan tiga titik (220,474), Open Project (362,510) dan pilihan pertama Agents (195,230) berwarna `#f5f5f5`. Ikon Open Project dengan fokus keyboard (251,504,14,14) bernilai 0,000 pada kedua tema.
+
+| Panel | Kotak x,y,w,h | Terang | Kiri 6 px | Atas 6 px | Gelap |
+|---|---|---:|---:|---:|---:|
+| Actions desktop | 240,469,176,181 | 0,001 | 0,004 | 0,007 | 0,002 |
+| Actions seluler | 75,461,176,181 | 0,001 | 0,004 | 0,007 | 0,002 |
+| Agents terlipat | 56,189,192,116 | 0,002 | 0,006 | 0,006 | 0,003 |
+| Laci seluler | 0,0,288,844 | 0,866 | 0,000 | 0,000 | — |
+
+Kolom tepi berlaku untuk tema terang. Laci mencakup nama, merek dan avatar pengganti. Kotak perubahan keyboard saat Actions terbuka pada tema terang adalah (242,480,172,171). Urutan tombol mengikuti pengujian gelap di atas.
+
+Pengujian proyek, sidebar terlipat, laci dan keyboard mencakup 56 keadaan per tema. Tidak ada blok di atas 6 atau 8. Maksimum terang 1,620 pada tooltip Knowledge di (96,288) dan gelap 1,143 pada tooltip Agents di (96,192). Kotak perubahan sama pada 12 langkah keyboard di tiap tema. Dev dan build terang berbeda pada 23 piksel di 1440×900 dan 24 piksel di 390×1400, dengan selisih maksimum masing-masing 2 dan 1 tingkat luma. Delapan ukuran lain tidak berbeda.
+
+Pada rekaman terang 1406×1050, rentang perubahan seluruh layar dalam ms dihitung seperti pada pengujian gelap. Rekaman build diulang karena bingkai terakhir penutupan Actions baru muncul saat aksi berikutnya.
+
+| Aksi | Acuan | Build |
+|---|---:|---:|
+| Buka / tutup Actions | 100 / 100 | 83 / 100 |
+| Lipat sidebar | 267 | 250 |
+| Sorot Agents sampai tooltip stabil | 767 | 750 |
+| Buka / tutup Agents | 150 / 100 | 150 / 116 |
+
+Seri tambahan membandingkan thumbnail publik dengan gambar build 1440×960 pada skala 2 yang diperkecil ke 1080×720.
 
 | Tema | Seluruh gambar | Sidebar 6,6,180,708 | Bilah 193,7,880,36 |
 |---|---:|---:|---:|
@@ -277,6 +309,40 @@ Tema terang dapat diperiksa lewat pratinjau yang mengikuti preferensi sistem. Se
 | 650,480 | #fcfbfc / #fbfbfb | #151515 / #151515 |
 
 ### Mengulang pengukuran
+
+Untuk seri terang, jalankan perintah berikut sesudah mendefinisikan `s`, `r`, `q`, `b`, `u` dan `actions` seperti pada bagian menu proyek. Gunakan direktori keluaran kosong untuk setiap rekaman agar bingkai lama tidak ikut terhitung.
+
+```bash
+k=$s/app-shell-10-assist
+light=${b/dark/light}
+VP_SCHEME=light node $k-sun-sizes.mjs
+for f in _research/qa/app-shell-10/sun-build-*.png; do
+  size=${f##*/sun-build-}
+  node tools/diff.mjs "_research/previews/app-shell-10-sun-$size" "$f"
+  for t in 0 3; do node $s/mm-countdiff.mjs "$f" "${f/sun-build/sun-dev}" $t; done
+done
+rs=${r%-dot}-sun
+qs=${q%-dot}-sun
+for mode in projects rail keys mobile; do
+  node $k-sun.mjs "$u" "$rs" "$mode"
+  node $k-sun.mjs "$light" "$qs" "$mode"
+done
+python $k-sun-score.py keys mobile projects rail
+node tools/diff.mjs $rs-mobile/rest.png $qs-mobile/rest.png drawer=0,0,288,844 kiri=0,0,6,844 atas=0,0,288,6
+for p in "$rs" "$qs"; do
+  node tools/png.mjs sample $p-mobile/rest.png 10,50 287,329
+  node tools/png.mjs sample $p-projects/hover0.png 220,474
+  node tools/png.mjs sample $p-keys/02-Enter.png 362,510
+  node tools/png.mjs sample $p-rail/item0.png 195,230
+done
+VP_SCHEME=light D4_WARM=0 node $s/settings-4-film.mjs "$u" 1406x1050 $rs-film 2500 "$actions" 1200
+VP_SCHEME=light D4_WARM=0 node $s/settings-4-film.mjs "$light" 1406x1050 $qs-repeat 2500 "$actions" 1200
+python $k-dot-times.py $rs-film $qs-repeat
+node tools/diff.mjs $r-keys/02-Enter.png $q-keys/02-Enter.png ikon=251,504,14,14
+node tools/diff.mjs $rs-keys/02-Enter.png $qs-keys/02-Enter.png ikon=251,504,14,14
+```
+
+Untuk panel terang ulangi tiga perintah `diff.mjs` pada bagian menu proyek dengan `$rs` dan `$qs` sebagai awalan jalur acuan dan replika.
 
 Jalankan dari akar repo dengan dev dan preview build aktif. Skrip QA dan gambar di `_research/` hanya tersimpan lokal. Referensi memakai koordinat piksel dan peristiwa input. Untuk mengulang emulasi tema sistem gunakan helper lokal yang mengenali `VP_SCHEME` dan opsi `scheme`. Perubahan lokal pada helper CDP tidak disertakan dalam commit.
 

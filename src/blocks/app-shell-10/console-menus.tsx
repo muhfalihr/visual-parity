@@ -211,7 +211,7 @@ export function ProjectMenu({ project }: { project: ConsoleProject }) {
       <DropdownMenuTrigger
         render={
           <SidebarMenuAction
-            className="md:opacity-0 md:group-hover/menu-item:opacity-100 md:group-has-[:focus-visible]/menu-item:opacity-100"
+            className="hover:bg-(--cs-rail-hover) md:opacity-0 md:group-hover/menu-item:opacity-100 md:group-has-[:focus-visible]/menu-item:opacity-100"
             aria-label={`Options for ${project.label}`}
           >
             <DotsIcon />
@@ -222,8 +222,8 @@ export function ProjectMenu({ project }: { project: ConsoleProject }) {
         <DropdownMenuGroup>
           <DropdownMenuLabel className="leading-4">Actions</DropdownMenuLabel>
           {PROJECT_ACTIONS.map(([label, Icon]) => (
-            <DropdownMenuItem key={label}>
-              <Icon className="size-3.5 text-muted-foreground!" />
+            <DropdownMenuItem key={label} className="focus:bg-(--cs-rail-hover)">
+              <Icon className="size-3.5 opacity-60" />
               {label}
             </DropdownMenuItem>
           ))}
@@ -249,7 +249,11 @@ export function RailMenu({ item, children }: { item: ConsoleNavItem; children: R
       <DropdownMenuContent side="right" sideOffset={8} align="start" className="w-48">
         <DropdownMenuGroup>
           <DropdownMenuLabel className="leading-4">{item.label}</DropdownMenuLabel>
-          {item.links?.map(link => <DropdownMenuItem key={link}>{link}</DropdownMenuItem>)}
+          {item.links?.map(link => (
+            <DropdownMenuItem key={link} className="focus:bg-(--cs-rail-hover)">
+              {link}
+            </DropdownMenuItem>
+          ))}
         </DropdownMenuGroup>
       </DropdownMenuContent>
     </DropdownMenu>

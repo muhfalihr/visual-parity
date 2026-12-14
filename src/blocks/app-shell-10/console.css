@@ -54,7 +54,7 @@ html[data-block="app-shell-10"] {
   --cs-row-border: #efefef;
   --cs-rail-button: #f7f7f7;
   --cs-rail-button-border: #e6e6e6;
-  --cs-rail-hover: #f0f0f0;
+  --cs-rail-hover: #f5f5f5;
   --cs-label: rgb(10 10 10 / 70%);
   --cs-nav-text: #0a0a0acc;
   --cs-sub-text: #303030;
@@ -113,8 +113,8 @@ html[data-block="app-shell-10"] {
   --cs-scroll-thumb: #d4d4d4;
   --cs-link: #2563eb;
   --cs-dialog-field: #ffffff;
-  --cs-drawer: #ffffff;
-  --cs-drawer-border: #e8e8e8;
+  --cs-drawer: #fafafa;
+  --cs-drawer-border: #e5e5e5;
   --cs-overlay: rgb(0 0 0 / 0.1);
   --cs-violet: #7c3aed;
   --cs-red: #ef4444;

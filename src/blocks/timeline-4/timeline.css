@@ -1,0 +1,67 @@
+@import "@fontsource-variable/inter";
+
+/*
+ * Design tokens for the activity timeline: a line of people and teams, small controls and tags.
+ * The dark values were measured on the public reference screenshots with tools/png.mjs, the
+ * light ones on the public thumbnail.
+ */
+html[data-block="timeline-4"] {
+  --font-sans: "Inter Variable", sans-serif;
+
+  --background: #ffffff;
+  --foreground: #0a0a0a;
+  --popover: #ffffff;
+  --popover-foreground: #0a0a0a;
+  --muted: #f5f5f5;
+  --muted-foreground: #737373;
+  --accent: #f5f5f5;
+  --accent-foreground: #171717;
+  --primary: #171717;
+  --primary-foreground: #fafafa;
+  --destructive: #e7000b;
+  --border: #e5e5e5;
+  --input: #e5e5e5;
+  --ring: #a1a1a1;
+  --radius: 10px;
+
+  --line-ink: #000000;
+  --line-deep: #ffffff;
+  --line-track: #fafafa;
+  --line-hatch: #dfdfdf;
+
+  font-family: var(--font-sans);
+}
+
+html.dark[data-block="timeline-4"] {
+  --background: #121212;
+  --foreground: #fafafa;
+  --popover: #171717;
+  --popover-foreground: #fafafa;
+  --muted: #262626;
+  --muted-foreground: #a1a1a1;
+  --accent: #262626;
+  --accent-foreground: #fafafa;
+  --primary: #e5e5e5;
+  --primary-foreground: #171717;
+  --destructive: #ff6467;
+  --border: oklch(1 0 0 / 10%);
+  --input: oklch(1 0 0 / 15%);
+  --ring: #737373;
+
+  --line-ink: #ffffff;
+  --line-deep: #0a0a0a;
+  --line-track: #1d1d1d;
+  --line-hatch: #373737;
+}
+
+/* What is left of a bar is hatched. */
+html[data-block="timeline-4"] .line-progress [data-slot="progress-track"] {
+  background: repeating-linear-gradient(-45deg, var(--line-hatch) 0 1px, transparent 1px 4px) var(--line-track);
+}
+
+/* A pressed button fades on a narrow page. */
+@media (width < 48rem) {
+  html[data-block="timeline-4"] button:active {
+    opacity: 0.6;
+  }
+}

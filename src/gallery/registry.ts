@@ -18,6 +18,7 @@ import { AppPicker } from "@/blocks/dialog-6"
 import { ApiKeys } from "@/blocks/profile-10"
 import { BillingSettings } from "@/blocks/profile-8"
 import { NotificationsSheet } from "@/blocks/sheet-7"
+import { ActivityTimeline } from "@/blocks/timeline-4"
 
 export interface BlockEntry {
   /** Id of the reference block in the master inventory; also the route (`#/<id>`). */
@@ -169,5 +170,11 @@ export const blocks: BlockEntry[] = [
     title: "Notifications Feed",
     summary: "Lembar notifikasi di sisi kanan: baris dengan aksi, berkas, acara, penilaian dan progres, tanda belum dibaca, dan tombol tandai semua.",
     Component: NotificationsSheet,
+  },
+  {
+    id: "timeline-4",
+    title: "Team Activity Feed",
+    summary: "Linimasa kegiatan tim: berkas, rapat dengan daftar peserta, pesan, tenggat dan progres sprint, dengan menu tindakan di tiap baris.",
+    Component: ActivityTimeline,
   },
 ]

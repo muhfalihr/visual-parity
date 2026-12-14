@@ -1,12 +1,12 @@
 import * as React from "react"
-import { FilterIcon } from "lucide-react"
 
-import { Button } from "@/components/ui/button"
 import { useIsMobile } from "@/hooks/use-mobile"
 import { Sheet, SheetContent, SheetHeader, SheetTitle } from "@/components/ui/sheet"
 
 import "./feed-shell.css"
 import { FeedHeader } from "./feed-header"
+import type { FeedActionHandler } from "./feed-header"
+import { FeedManageButton } from "./feed-manage"
 import { DEFAULT_ACTIVE, demoFeed } from "./feed-model"
 import type { FeedData } from "./feed-model"
 import { FeedSidebarBody } from "./feed-sidebar"
@@ -16,6 +16,10 @@ export interface FeedShellProps {
   children?: React.ReactNode
   /** Navigation, the signed-in user and the counters. Defaults to sample data. */
   data?: FeedData
+  /** Where the brand leads. */
+  homeHref?: string
+  /** Called with the id of a command chosen in the top bar or its menus. */
+  onAction?: FeedActionHandler
 }
 
 /** The empty panels a page is composed of, as in the reference layout. */
@@ -49,50 +53,29 @@ export interface FeedPageHeaderProps {
  * title when the two do not fit side by side. */
 export function FeedPageHeader({ title, description, action }: FeedPageHeaderProps) {
   return (
-    <div className="flex flex-wrap items-center justify-between gap-x-4 gap-y-2.5 max-md:mb-1">
+    <div className="flex flex-wrap items-center justify-between gap-x-4 gap-y-2.5 max-[489px]:mb-1">
       <div className="pb-1">
-        <h1 className="text-[16.5px] leading-6 font-[475] text-foreground">{title}</h1>
-        <p className="text-[14.6875px] leading-5 font-[390] text-(--fd-quiet)">{description}</p>
+        <h1 className="text-base font-medium text-foreground">{title}</h1>
+        <p className="text-sm text-muted-foreground">{description}</p>
       </div>
       {action}
     </div>
   )
 }
 
-export interface FeedManageButtonProps {
-  /** Feeds waiting to be reviewed; the counter is shown when there are any. */
-  pending?: number
-  onClick?: () => void
-}
-
-/** The outlined action of the page head, with a counter at its end. */
-export function FeedManageButton({ pending = 0, onClick }: FeedManageButtonProps) {
-  return (
-    <Button
-      variant="outline"
-      onClick={onClick}
-      className="h-8 gap-1.5 rounded-lg border-(--fd-button-border) bg-(--fd-button) px-2.5 text-[14.5px] font-[450] text-foreground hover:bg-(--fd-hover) hover:text-foreground dark:border-(--fd-button-border) dark:bg-(--fd-button) dark:hover:bg-[#1c1c1c]"
-    >
-      <FilterIcon />
-      Manage Feeds
-      {pending > 0 && (
-        <span
-          data-slot="feed-counter"
-          className="inline-flex size-5 items-center justify-center rounded-sm bg-(--fd-counter) text-xs leading-none font-medium text-(--fd-counter-ink) tabular-nums"
-        >
-          {pending}
-        </span>
-      )}
-    </Button>
-  )
-}
+export { FeedManageButton }
 
 /**
  * Community feed app shell: a navigation sidebar with grouped rows, plan chips and live dots; a
  * top bar with brand, search, create action and account; and a scrolling page of feed cards.
- * Below 768px the sidebar becomes a drawer.
+ * The sidebar collapses to a rail of icons; below 768px it becomes a drawer.
  */
-export function FeedShell({ children, data = demoFeed }: FeedShellProps) {
+export function FeedShell({
+  children,
+  data = demoFeed,
+  homeHref = "#/",
+  onAction,
+}: FeedShellProps) {
   const [active, setActive] = React.useState(DEFAULT_ACTIVE)
   const [drawerOpen, setDrawerOpen] = React.useState(false)
   const [collapsed, setCollapsed] = React.useState(false)
@@ -108,16 +91,10 @@ export function FeedShell({ children, data = demoFeed }: FeedShellProps) {
     return () => window.removeEventListener("keydown", onKeyDown)
   }, [isMobile])
 
-  const sidebar = (
-    <FeedSidebarBody
-      data={data}
-      active={active}
-      onSelect={(id) => {
-        setActive(id)
-        setDrawerOpen(false)
-      }}
-    />
-  )
+  const select = (id: string) => {
+    setActive(id)
+    setDrawerOpen(false)
+  }
 
   return (
     <div
@@ -127,6 +104,8 @@ export function FeedShell({ children, data = demoFeed }: FeedShellProps) {
       <FeedHeader
         user={data.user}
         sidebarOpen={!collapsed}
+        homeHref={homeHref}
+        onAction={onAction}
         onToggleSidebar={() => (isMobile ? setDrawerOpen(true) : setCollapsed((value) => !value))}
       />
 
@@ -134,21 +113,21 @@ export function FeedShell({ children, data = demoFeed }: FeedShellProps) {
       <div className="flex min-h-0 flex-1">
         <aside
           aria-label="Sidebar"
-          className="hidden w-(--fd-sidebar) shrink-0 flex-col border-r border-sidebar-border bg-sidebar group-data-[collapsed=true]:hidden md:flex"
+          className="hidden w-(--fd-sidebar) shrink-0 flex-col overflow-hidden border-r border-sidebar-border transition-[width] duration-200 ease-linear group-data-[collapsed]:w-(--fd-rail) md:flex"
         >
-          {sidebar}
+          <FeedSidebarBody data={data} active={active} rail={collapsed} onSelect={select} />
         </aside>
 
         <Sheet open={drawerOpen} onOpenChange={setDrawerOpen}>
           <SheetContent
             side="left"
             showCloseButton={false}
-            className="w-(--fd-sidebar) max-w-none gap-0 border-r border-sidebar-border bg-sidebar p-0 text-sidebar-foreground sm:max-w-none"
+            className="vp-feed-drawer gap-0 data-[side=left]:w-72 bg-sidebar p-0 text-sidebar-foreground"
           >
             <SheetHeader className="sr-only">
               <SheetTitle>Navigation</SheetTitle>
             </SheetHeader>
-            {sidebar}
+            <FeedSidebarBody data={data} active={active} onSelect={select} />
           </SheetContent>
         </Sheet>
 
@@ -159,7 +138,9 @@ export function FeedShell({ children, data = demoFeed }: FeedShellProps) {
                 <FeedPageHeader
                   title="Community Feeds"
                   description="Manage your feed preferences and filters"
-                  action={<FeedManageButton pending={data.pending} />}
+                  action={
+                    <FeedManageButton pending={data.pending} saved={data.saved} onAction={onAction} />
+                  }
                 />
                 <FeedPlaceholders cards={data.cards} />
               </>

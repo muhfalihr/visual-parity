@@ -1,19 +1,17 @@
+@import "@fontsource-variable/inter";
+
 /*
  * Design tokens for the community feed shell replica.
  *
- * The dark values were measured on the public reference screenshot with tools/png.mjs and the
- * fitting scripts, the light ones on the same preview with the light colour scheme emulated. All
- * of them are scoped to this
- * block through html[data-block], so portal content (menus, the drawer) inherits them too and
- * nothing leaks into other blocks.
- *
- * Font sizes and weights of the texts are written where they are used: each text was fitted
- * against the reference on the extent of every word, the amount of ink it leaves and its score, so
- * the values do not sit on the usual type scale. How the glyphs are rasterised is the one thing
- * CSS does not reach: see the README.
+ * The values were measured on the public reference with tools/png.mjs, the light ones on the same
+ * preview with the light colour scheme emulated. All of them are scoped to this block through
+ * html[data-block], so portal content (menus, the drawer) inherits them too and nothing leaks into
+ * other blocks.
  */
 
 html[data-block="app-shell-13"] {
+  --font-sans: "Inter Variable", sans-serif;
+  font-family: var(--font-sans);
   --background: #ffffff;
   --foreground: #0a0a0a;
   --card: #fbfbfb;
@@ -21,44 +19,37 @@ html[data-block="app-shell-13"] {
   --popover: #ffffff;
   --popover-foreground: #0a0a0a;
   --primary: #171717;
-  --primary-foreground: #ffffff;
-  --secondary: #f0f0f0;
+  --primary-foreground: #fafafa;
+  --secondary: #f5f5f5;
   --secondary-foreground: #171717;
   --muted: #f5f5f5;
   --muted-foreground: #737373;
-  --accent: #f0f0f0;
+  --accent: #f5f5f5;
   --accent-foreground: #171717;
-  --border: #e8e8e8;
-  --input: #e3e3e3;
+  --border: #e5e5e5;
+  --input: #e5e5e5;
   --ring: #a1a1a1;
-  --sidebar: #ffffff;
+  --sidebar: #fafafa;
   --sidebar-foreground: #0a0a0a;
-  --sidebar-accent: #f3f3f3;
+  --sidebar-accent: #f5f5f5;
   --sidebar-accent-foreground: #171717;
   --sidebar-border: #e5e5e5;
   --sidebar-ring: #a1a1a1;
 
   /* geometry */
   --fd-sidebar: 240px;
+  --fd-rail: 56px;
   --fd-header: 54px;
   --fd-radius-tile: 8.8px;
 
   /* surfaces and inks that are not part of the shared token set */
-  /* --fd-quiet is the muted text and icon colour; --fd-label the sidebar's group labels */
-  --fd-quiet: #737373;
-  --fd-label: #606060;
   /* --fd-divider draws the header's bottom border and the sidebar's section rules */
   --fd-divider: #e5e5e5;
   --fd-card-ring: #e6e6e6;
-  --fd-hover: #f5f5f5;
   --fd-active: #f3f3f3;
   --fd-active-ink: #171717;
   --fd-tile: #171717;
   --fd-tile-ink: #fafafa;
-  --fd-field: #ffffff;
-  --fd-field-border: #e5e5e5;
-  --fd-button: #ffffff;
-  --fd-button-border: #e5e5e5;
   --fd-counter: #171717;
   --fd-counter-ink: #ffffff;
   --fd-avatar: #e5e5e5;
@@ -81,49 +72,40 @@ html.dark[data-block="app-shell-13"] {
   --card-foreground: #fafafa;
   --popover: #171717;
   --popover-foreground: #fafafa;
-  --primary: #fafafa;
+  --primary: #e5e5e5;
   --primary-foreground: #171717;
-  --secondary: #1f1f1f;
+  --secondary: #262626;
   --secondary-foreground: #fafafa;
-  --muted: #1f1f1f;
+  --muted: #262626;
   --muted-foreground: #a1a1a1;
-  --accent: #27272a;
+  --accent: #262626;
   --accent-foreground: #fafafa;
-  --border: #292a2a;
-  --input: #383838;
-  --ring: #8f8f8f;
-  --sidebar: #0a0a0a;
+  --border: rgb(255 255 255 / 10%);
+  --input: rgb(255 255 255 / 15%);
+  --ring: #737373;
+  --sidebar: #171717;
   --sidebar-foreground: #fafafa;
-  --sidebar-accent: #151515;
-  --sidebar-accent-foreground: #e5e5e5;
+  --sidebar-accent: #262626;
+  --sidebar-accent-foreground: #fafafa;
   --sidebar-border: #292a2a;
-  --sidebar-ring: #8f8f8f;
+  --sidebar-ring: #737373;
 
-  --fd-quiet: #a1a1a1;
-  --fd-label: #afafaf;
-  --fd-divider: #222323;
+  --fd-divider: rgb(255 255 255 / 10%);
   --fd-card-ring: #212121;
-  --fd-hover: #181818;
   --fd-active: #151515;
   --fd-active-ink: #e5e5e5;
   --fd-tile: #e5e5e5;
   --fd-tile-ink: #171717;
-  --fd-field: #141414;
-  --fd-field-border: #383838;
-  --fd-button: #141414;
-  --fd-button-border: #2e2e2e;
   --fd-counter: #e5e5e5;
   --fd-counter-ink: #171717;
   --fd-avatar: #2b2b2b;
   --fd-avatar-ink: #fafafa;
-  --fd-beta-bg: #2e1717;
-  --fd-beta-border: #5b2728;
+  --fd-beta-bg: rgb(255 100 103 / 15%);
+  --fd-beta-border: rgb(255 100 103 / 21%);
   --fd-beta-text: #ff6467;
-  --fd-pro-bg: #08241b;
-  --fd-pro-border: #06442f;
+  --fd-pro-bg: rgb(0 188 125 / 15%);
+  --fd-pro-border: rgb(0 188 125 / 21%);
   --fd-pro-text: #00bc7d;
-  --fd-live: #00c950;
-  --fd-online: #00bc7d;
 }
 
 @layer components {
@@ -133,6 +115,12 @@ html.dark[data-block="app-shell-13"] {
    * changes nothing. */
   .vp-feed-header {
     backdrop-filter: blur(1px);
+  }
+
+  /* The drawer is a raised surface: its rows highlight with the sidebar's own accent. */
+  .vp-feed-drawer {
+    --fd-active: var(--sidebar-accent);
+    --fd-active-ink: var(--sidebar-accent-foreground);
   }
 
   /* Plan chip at the end of a sidebar row; the plan picks the colours. */

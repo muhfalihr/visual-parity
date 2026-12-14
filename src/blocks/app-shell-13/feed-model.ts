@@ -16,7 +16,7 @@ import {
   UsersIcon,
 } from "lucide-react"
 
-import { BoltIcon } from "@/components/icons"
+import { ZapIcon } from "@/components/icons"
 
 /** Plan chip drawn at the end of a row. */
 export type FeedPlan = "beta" | "pro"
@@ -56,6 +56,8 @@ export interface FeedData {
   cards: FeedCard[]
   /** Counter on the "Manage Feeds" button. */
   pending: number
+  /** Number at the end of "Saved Posts" in that button's menu. */
+  saved?: number
 }
 
 export const PLAN_LABEL: Record<FeedPlan, string> = { beta: "Beta", pro: "Pro" }
@@ -67,7 +69,7 @@ export const demoFeed: FeedData = {
       id: "general",
       label: "General",
       items: [
-        { id: "dashboards", label: "Dashboards", icon: BoltIcon },
+        { id: "dashboards", label: "Dashboards", icon: ZapIcon },
         { id: "public-profiles", label: "Public Profiles", icon: UsersIcon },
         { id: "account-settings", label: "Account Settings", icon: UserCog2Icon },
         { id: "network", label: "Network", icon: SettingsIcon, plan: "beta" },
@@ -117,6 +119,7 @@ export const demoFeed: FeedData = {
     { id: "support", label: "Support" },
   ],
   pending: 3,
+  saved: 12,
 }
 
 /** Row highlighted on first load, as in the reference screenshot. */

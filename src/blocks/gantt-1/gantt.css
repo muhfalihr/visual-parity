@@ -1,0 +1,181 @@
+@import "@fontsource-variable/inter";
+
+html[data-block="gantt-1"] {
+  --font-sans: "Inter Variable", sans-serif;
+  font-family: var(--font-sans);
+  /* Written out, because Tailwind leaves out the colours that no class names. */
+  --g1-blue: var(--color-blue-500);
+  --g1-emerald: var(--color-emerald-500);
+  --g1-violet: var(--color-violet-500);
+  --g1-rose: var(--color-rose-500);
+  --g1-amber: var(--color-amber-500);
+  --g1-cyan: var(--color-cyan-500);
+  --g1-orange: var(--color-orange-500);
+  --g1-pink: var(--color-pink-500);
+  --g1-teal: var(--color-teal-500);
+  --g1-indigo: var(--color-indigo-500);
+  --g1-weekend-head: #fbfbfb;
+  --g1-weekend: #fcfcfc;
+  --g1-hatch: #f3f3f3;
+  --g1-today: #e5e5e5;
+  --g1-today-column: #f3f3f3;
+  --g1-row-hover: color-mix(in oklab, var(--muted) 30%, transparent);
+  --g1-row-selected: color-mix(in oklab, var(--primary) 5%, transparent);
+  --g1-divider: #585858;
+  --g1-now: var(--destructive);
+  --g1-ok: #00a63e;
+  --g1-toast-muted: #3f3f3f;
+  --g1-toast-cancel: rgb(0 0 0 / 8%);
+  --g1-lifted: rgb(250 250 250 / 90%);
+}
+
+html.dark[data-block="gantt-1"] {
+  --g1-weekend-head: #151515;
+  --g1-weekend: #1b1b1b;
+  --g1-hatch: #232323;
+  --g1-today: #212121;
+  --g1-today-column: #212121;
+  --g1-divider: #ababab;
+  --g1-toast-muted: #e8e8e8;
+  --g1-toast-cancel: rgb(255 255 255 / 30%);
+  --g1-lifted: rgb(20 20 20 / 90%);
+}
+
+/* The days off: a faint fill with one-pixel lines at 45 degrees. */
+html[data-block="gantt-1"] .g1-weekend {
+  background: repeating-linear-gradient(135deg, transparent 0 5px, var(--g1-hatch) 5px 6px) var(--g1-weekend);
+}
+
+/* Every status has the fill and the outline of its own colour. */
+html[data-block="gantt-1"] .g1-status {
+  --tone: var(--color-emerald-500);
+  --ink: var(--color-emerald-800);
+  color: var(--ink);
+  background-color: color-mix(in oklab, var(--tone) 10%, transparent);
+  border-color: color-mix(in oklab, var(--tone) 15%, transparent);
+}
+html[data-block="gantt-1"] .g1-status[data-status="progress"] {
+  --tone: var(--color-violet-500);
+  --ink: var(--color-violet-800);
+}
+html[data-block="gantt-1"] .g1-status[data-status="review"] {
+  --tone: var(--color-yellow-500);
+  --ink: var(--color-yellow-800);
+}
+html.dark[data-block="gantt-1"] .g1-status {
+  --ink: var(--tone);
+  background-color: color-mix(in oklab, var(--tone) 15%, transparent);
+  border-color: color-mix(in oklab, var(--tone) 25%, transparent);
+}
+html[data-block="gantt-1"] .g1-status[data-status="todo"] {
+  color: var(--foreground);
+  background-color: transparent;
+  border-color: var(--border);
+}
+html.dark[data-block="gantt-1"] .g1-status[data-status="todo"] {
+  background-color: color-mix(in oklab, var(--input) 30%, transparent);
+}
+
+/* A bar is its colour at 20%, with 40% more over the part that is done. */
+html[data-block="gantt-1"] .g1-bar {
+  background: color-mix(in srgb, var(--bar) 20%, transparent);
+}
+html[data-block="gantt-1"] .g1-progress {
+  background: color-mix(in srgb, var(--bar) 40%, transparent);
+  border-color: color-mix(in srgb, var(--bar) 70%, transparent);
+}
+html[data-block="gantt-1"] .g1-bar:hover {
+  background: color-mix(in srgb, var(--bar) 30%, transparent);
+}
+/* the grip at either end shows while the pointer is on the bar */
+html[data-block="gantt-1"] .g1-edge::after {
+  content: "";
+  position: absolute;
+  top: 5px;
+  bottom: 5px;
+  left: 2px;
+  width: 2px;
+  border-radius: 1px;
+  background: color-mix(in srgb, var(--foreground) 40%, transparent);
+  opacity: 0;
+}
+html[data-block="gantt-1"] .g1-edge:last-child::after {
+  left: auto;
+  right: 2px;
+}
+html[data-block="gantt-1"] .g1-bar:hover .g1-edge::after {
+  opacity: 1;
+}
+
+/* The filter ticks a box in front of the name, not a mark behind it. */
+html[data-block="gantt-1"] .g1-check-item {
+  gap: 8px;
+  padding-block: 4.5px;
+  padding-left: 8px;
+}
+html[data-block="gantt-1"] [data-slot="dropdown-menu-label"]:has(+ .g1-check-item) {
+  padding-left: 8px;
+}
+html[data-block="gantt-1"] [data-slot="dropdown-menu-label"] + .g1-check-item {
+  margin-top: 5px;
+}
+/* a highlighted item colours everything in it, the check on its light box included */
+html[data-block="gantt-1"] .g1-check-item :is(.g1-check, .g1-check *) {
+  color: var(--primary-foreground) !important;
+}
+html[data-block="gantt-1"] .g1-check-item > [data-slot$="item-indicator"] {
+  display: none;
+}
+
+/* What floats over the timeline: the markers and the zoom buttons. */
+html[data-block="gantt-1"] .g1-float {
+  border: 1px solid var(--border);
+  box-shadow: 0 1px 2px rgb(0 0 0 / 5%);
+}
+
+html[data-block="gantt-1"] .g1-swatch:checked {
+  box-shadow:
+    inset 0 0 0 0.5px #fff,
+    0 0 0 1px #fff,
+    0 0 0 3px var(--ring);
+}
+
+/* It drops in over 400 ms and leaves the same way, cut short: it is removed 200 ms after it starts. */
+html[data-block="gantt-1"] .g1-toast {
+  position: fixed;
+  top: 24px;
+  left: 50%;
+  z-index: 60;
+  width: 356px;
+  margin-left: -178px;
+  padding: 7px 12px 8px;
+  font-family: ui-sans-serif, system-ui, sans-serif;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  background: var(--popover);
+  color: var(--foreground);
+  box-shadow: 0 4px 12px rgb(0 0 0 / 10%);
+  animation: g1-toast-in 400ms ease;
+}
+html[data-block="gantt-1"] .g1-toast-leaving {
+  /* not the same keyframes in reverse: an animation that keeps its name does not start again */
+  animation: g1-toast-out 400ms ease forwards;
+}
+@keyframes g1-toast-out {
+  to {
+    transform: translateY(-100%);
+    opacity: 0;
+  }
+}
+@keyframes g1-toast-in {
+  from {
+    transform: translateY(-100%);
+    opacity: 0;
+  }
+}
+
+/* A popup stays mounted until its animation has ended; it must not come back at full strength. */
+html[data-block="gantt-1"] [data-slot$="dialog-overlay"][data-closed],
+html[data-block="gantt-1"] [data-slot$="dialog-content"][data-closed] {
+  animation-fill-mode: forwards;
+}

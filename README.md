@@ -30,6 +30,7 @@ Replika visual blok antarmuka dari katalog ReUI, ditulis ulang dari nol dengan k
 | #19 | Drive Explorer | `solution-files-1` | Pohon folder, daftar, kisi, menu berkas dan panel berbagi. Kedua tema diuji langsung. | [solution-files-1.md](docs/solution-files-1.md) |
 | #20 | Workflow Editor | `navbar-5` | Bilah alur kerja, sakelar status, Test Run dan menu tindakan. Kedua tema diuji langsung. | [navbar-5.md](docs/navbar-5.md) |
 | #21 | Keyboard Shortcuts | `sheet-3` | Panel pintasan dengan pencarian perintah, kelompok dan tombol. Kedua tema diuji langsung. | [sheet-3.md](docs/sheet-3.md) |
+| #23 | Project Timeline | `gantt-1` | selesai, kedua tema diukur langsung: 6 ukuran dan 79 keadaan; 61 langkah `Tab` dan waktu transisi terukur di tema gelap | [gantt-1.md](docs/gantt-1.md) |
 
 README ini memuat hal yang berlaku untuk seluruh proyek. Hasil pengukuran, tipografi, cara memakai, dan keterbatasan tiap replika ditulis di [`docs/`](docs/), satu berkas per replika.
 
@@ -59,7 +60,7 @@ Sejak #5 blok dipilih dari yang akan dipakai di proyek dashboard yang dibangun u
 | #20 | Workflow Editor | [`navbar-5`](https://reui.io/preview/base/navbar-5) | |
 | #21 | Keyboard Shortcuts | [`sheet-3`](https://reui.io/preview/base/sheet-3) | |
 | #22 | Operations Workbench | [`app-shell-11`](https://reui.io/preview/base/app-shell-11) | |
-| #23 | Project Timeline | [`gantt-1`](https://reui.io/preview/base/gantt-1) | Studio |
+| #23 | Project Timeline | [`gantt-1`](https://reui.io/preview/base/gantt-1) | Studio (selesai) |
 
 Kolom terakhir hanya diisi untuk halaman yang pemetaannya sudah putus. Cadangan bila suatu halaman butuh variasi: [`auth-16`](https://reui.io/preview/base/auth-16), [`app-shell-23`](https://reui.io/preview/base/app-shell-23), [`app-shell-36`](https://reui.io/preview/base/app-shell-36), [`solution-agents-3`](https://reui.io/preview/base/solution-agents-3), [`flow-3`](https://reui.io/preview/base/flow-3), [`chart-34`](https://reui.io/preview/base/chart-34), [`chart-46`](https://reui.io/preview/base/chart-46), [`dialog-14`](https://reui.io/preview/base/dialog-14), [`form-8`](https://reui.io/preview/base/form-8), [`settings-14`](https://reui.io/preview/base/settings-14), [`solution-billing-4`](https://reui.io/preview/base/solution-billing-4), [`solution-ai-ops-8`](https://reui.io/preview/base/solution-ai-ops-8), [`onboarding-6`](https://reui.io/preview/base/onboarding-6).
 
@@ -69,9 +70,10 @@ Kolom terakhir hanya diisi untuk halaman yang pemetaannya sudah putus. Cadangan 
 | --- | --- |
 | React 19, TypeScript 7, Vite 8 | aplikasi, pemeriksaan tipe (`tsc -b`), build |
 | Tailwind CSS 4 | seluruh styling; token blok sebagai CSS variable |
-| shadcn/ui (CLI, preset `base-nova`) di atas Base UI | primitif gratis: button, kartu, input, grup input, label, separator, menu, navigation menu, tooltip, popover, sheet, breadcrumb, avatar, dialog, select, tab, pembungkus grafik |
+| shadcn/ui (CLI, preset `base-nova`) di atas Base UI | primitif gratis: button, kartu, input, grup input, label, separator, menu, menu konteks, navigation menu, tooltip, popover, kalender, combobox, dialog konfirmasi, sheet, breadcrumb, avatar, dialog, select, tab, pembungkus grafik |
 | lucide-react | ikon |
 | Recharts | grafik garis dengan isi arsir di `dashboard-4` |
+| date-fns, react-day-picker | hitungan tanggal dan kalender di `gantt-1` |
 | Shiki | pewarna contoh kode di `profile-10`, dengan mesin regex JavaScript; tata bahasa diambil per bahasa |
 | Geist dan Geist Mono (`@fontsource-variable/geist`, `@fontsource-variable/geist-mono`) | Geist adalah huruf token umum di `src/index.css`; tidak ada blok yang memakainya lagi. Geist Mono sudah tidak dipakai |
 | Inter (`@fontsource-variable/inter`) | huruf semua blok replika, sama dengan referensinya |
@@ -89,7 +91,7 @@ npm run preview    # menyajikan dist/ di http://localhost:4173
 npm run lint       # oxlint
 ```
 
-Rute ditulis di hash: `#/` adalah galeri, `#/<id>` menampilkan satu replika (`#/app-shell-1`, `#/app-shell-13`, `#/app-shell-10`, `#/navbar-13`, `#/navbar-12`, `#/auth-19`, `#/dashboard-4`, `#/agent-activity-2`, `#/agent-activity-1`, `#/agent-activity-5`, `#/settings-4`, `#/settings-16`, `#/dialog-6`, `#/profile-10`, `#/profile-8`, `#/stats-11`, `#/settings-9`, `#/sheet-7`, `#/timeline-4`, `#/solution-files-1`, `#/navbar-5`, `#/sheet-3`). `?theme=dark` atau `?theme=light` memaksakan tema; `?bare` menyembunyikan toolbar melayang agar tangkapan layar hanya berisi replika.
+Rute ditulis di hash: `#/` adalah galeri, `#/<id>` menampilkan satu replika (`#/app-shell-1`, `#/app-shell-13`, `#/app-shell-10`, `#/navbar-13`, `#/navbar-12`, `#/auth-19`, `#/dashboard-4`, `#/agent-activity-2`, `#/agent-activity-1`, `#/agent-activity-5`, `#/settings-4`, `#/settings-16`, `#/dialog-6`, `#/profile-10`, `#/profile-8`, `#/stats-11`, `#/settings-9`, `#/sheet-7`, `#/timeline-4`, `#/solution-files-1`, `#/navbar-5`, `#/sheet-3`, `#/gantt-1`). `?theme=dark` atau `?theme=light` memaksakan tema; `?bare` menyembunyikan toolbar melayang agar tangkapan layar hanya berisi replika.
 
 Setiap replika adalah komponen React yang diekspor dari `src/blocks/<id>/` dan menerima data sendiri. Contoh pemakaiannya dan apa yang bisa dicoba ada di dokumen blok masing-masing.
 
@@ -146,6 +148,7 @@ src/
   blocks/solution-files-1/ replika Prioritas #19   (docs/solution-files-1.md)
   blocks/navbar-5/ replika Prioritas #20   (docs/navbar-5.md)
   blocks/sheet-3/ replika Prioritas #21   (docs/sheet-3.md)
+  blocks/gantt-1/ replika Prioritas #23   (docs/gantt-1.md)
     *.css                 token blok untuk kedua tema, terbatas pada html[data-block="<id>"]
     index.tsx             komponen replika
     *.ts, *.tsx           tipe data, contoh data, bagian-bagian shell
@@ -172,7 +175,7 @@ Setiap token blok didefinisikan di bawah `html[data-block="<id>"]`, sehingga isi
 - Hanya tangkapan layar dan pratinjau publik yang dibaca. HTML, JSX, dan daftar kelas versi berbayar tidak dibaca, tidak dibongkar dari bundle pratinjau, dan tidak direkonstruksi.
 - Logo, Motion Icons, ilustrasi, dan nama contoh milik ReUI tidak direplika: wordmark memakai nama fiktif, avatar memakai inisial, ikon memakai Lucide.
 - Nama kelas dibuat sendiri dan deskriptif; tidak ada nama kelas milik ReUI.
-- Hanya pustaka gratis: React, Tailwind, Base UI, shadcn/ui, Lucide, Recharts, Shiki, Geist, Inter (semuanya berlisensi terbuka).
+- Hanya pustaka gratis: React, Tailwind, Base UI, shadcn/ui, Lucide, Recharts, Shiki, date-fns, react-day-picker, Geist, Inter (semuanya berlisensi terbuka).
 - Label navigasi mengikuti kata umum yang terlihat pada tangkapan layar publik; itu isi contoh, bukan kode.
 
 Materi riset (tangkapan layar referensi, gambar pemasaran, unduhan font) disimpan di `_research/`, yang diabaikan git dan tidak pernah di-commit; inventaris yang di-commit tidak memuat deskripsi asli katalog.
@@ -262,6 +265,8 @@ Data skill tidak disertakan di repositori ini.
 - Waktu animasi dibaca dari posisi per *frame*, bukan dari kesan lamanya. Lintasan tooltip yang dibaca "≈200ms" ternyata, setelah posisi tiap *frame* dicocokkan ke kurva CSS, adalah `transform 400ms ease` (bawaan Recharts), cocok sampai < 1px untuk gerakan pointer maupun fokus keyboard: kurva itu cepat di tengah, sehingga yang terlihat bergerak hanya separuh waktunya.
 - Animasi juga harus dibaca dari apa yang berubah di seluruh halaman dari satu *frame* ke berikutnya, bukan dari satu titik atau satu kolom. Grafik `dashboard-4` lama dinilai "tidak beranimasi" dari baris garisnya saja; garisnya memang berdiri diam, tetapi arsiran di bawahnya disapu dari kiri ke kanan selama 1500ms (kurva `ease`, dari titik pertama sampai titik terakhir) dan berubah bentuk dari bentuk lamanya bila bilah alat mengganti deretnya. Keduanya perilaku bawaan Recharts: `Area` dengan animasinya menggambar dirinya saat *mount* dan mengubah bentuk saat datanya berganti, `Line` dibuat tanpa animasi, dan `Area`-nya diberi `key` nama angkanya, sehingga memilih angka lain me-*mount*-nya ulang dan sapuan itu terulang. Tangkapan halaman yang sedang beranimasi butuh jeda: `tools/shot.mjs` menunggu 400ms secara bawaan, terlalu pendek untuk sapuan 1,5 detik (`--wait 3500`).
 - Saat grafik Recharts mendapat fokus dari keyboard, tooltip-nya ditaruh di tengah kotaknya sendiri, yang mencakup label sumbu. Referensi menaruhnya 201px di bawah tepi atas bidang grafik dan menjaga baris itu saat tombol panah memindahkan hari; di `dashboard-4` tooltip dinaikkan 18px selama fokus keyboard (`:focus-visible`) berada di dalam grafik dan pointer tidak di atasnya. Perhentian `Tab` grafik adalah `<svg>` permukaannya, bukan pembungkusnya.
+- Peristiwa dari isi portal (menu, dialog) naik lewat pohon React, bukan pohon DOM. Kanvas `gantt-1` yang menangkap pointer di `onPointerDown` ikut menelan klik pada menunya sendiri; jaga dengan `event.currentTarget.contains(event.target)`.
+- Animasi CSS yang namanya tetap tidak mulai ulang, juga bila arahnya dibalik (`reverse`). Keluar dan masuk butuh `@keyframes` dengan nama berbeda.
 
 ## Lisensi
 

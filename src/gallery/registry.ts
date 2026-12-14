@@ -22,6 +22,7 @@ import { ActivityTimeline } from "@/blocks/timeline-4"
 import { DriveExplorer } from "@/blocks/solution-files-1"
 import { WorkflowEditor } from "@/blocks/navbar-5"
 import { KeyboardShortcuts } from "@/blocks/sheet-3"
+import { ProjectTimeline } from "@/blocks/gantt-1"
 
 export interface BlockEntry {
   /** Id of the reference block in the master inventory; also the route (`#/<id>`). */
@@ -197,5 +198,11 @@ export const blocks: BlockEntry[] = [
     title: "Keyboard Shortcuts",
     summary: "Panel pintasan keyboard dengan pencarian menurut kelompok, perintah dan tombol.",
     Component: KeyboardShortcuts,
+  },
+  {
+    id: "gantt-1",
+    title: "Project Timeline",
+    summary: "Daftar tugas di samping linimasa: geser dan tarik batang, ketergantungan, lima skala waktu, filter orang, dan dialog tugas.",
+    Component: ProjectTimeline,
   },
 ]

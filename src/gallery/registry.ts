@@ -16,6 +16,7 @@ import { EditorActionBar } from "@/blocks/navbar-13"
 import { ConnectedApps } from "@/blocks/settings-16"
 import { AppPicker } from "@/blocks/dialog-6"
 import { ApiKeys } from "@/blocks/profile-10"
+import { BillingSettings } from "@/blocks/profile-8"
 
 export interface BlockEntry {
   /** Id of the reference block in the master inventory; also the route (`#/<id>`). */
@@ -155,5 +156,11 @@ export const blocks: BlockEntry[] = [
     title: "Developer API Keys",
     summary: "Daftar kunci API: salin, ganti, cabut, atau hapus kunci, dialog kunci baru, dan contoh kode per topik dalam lima bahasa.",
     Component: ApiKeys,
+  },
+  {
+    id: "profile-8",
+    title: "Billing Settings",
+    summary: "Halaman tagihan: peringatan perpanjangan, paket dan pemakaian, kontak penagihan dengan tooltip, dan riwayat faktur.",
+    Component: BillingSettings,
   },
 ]

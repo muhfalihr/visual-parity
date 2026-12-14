@@ -28,6 +28,7 @@ Replika visual blok antarmuka dari katalog ReUI, ditulis ulang dari nol dengan k
 | #17 | Notifications Feed | `sheet-7` | selesai, tema gelap dan terang, 12 ukuran, 56 keadaan pointer, 32 langkah keyboard dan waktu transisi terukur | [sheet-7.md](docs/sheet-7.md) |
 | #18 | Team Activity Feed | `timeline-4` | selesai, kedua tema diukur langsung: 19 ukuran, 91 keadaan pointer, 31 langkah keyboard; waktu transisi terukur di tema gelap | [timeline-4.md](docs/timeline-4.md) |
 | #19 | Drive Explorer | `solution-files-1` | Pohon folder, daftar, kisi, menu berkas dan panel berbagi. Kedua tema diuji langsung. | [solution-files-1.md](docs/solution-files-1.md) |
+| #20 | Workflow Editor | `navbar-5` | Bilah alur kerja, sakelar status, Test Run dan menu tindakan. Kedua tema diuji langsung. | [navbar-5.md](docs/navbar-5.md) |
 
 README ini memuat hal yang berlaku untuk seluruh proyek. Hasil pengukuran, tipografi, cara memakai, dan keterbatasan tiap replika ditulis di [`docs/`](docs/), satu berkas per replika.
 
@@ -72,7 +73,7 @@ Kolom terakhir hanya diisi untuk halaman yang pemetaannya sudah putus. Cadangan 
 | Recharts | grafik garis dengan isi arsir di `dashboard-4` |
 | Shiki | pewarna contoh kode di `profile-10`, dengan mesin regex JavaScript; tata bahasa diambil per bahasa |
 | Geist dan Geist Mono (`@fontsource-variable/geist`, `@fontsource-variable/geist-mono`) | huruf blok-blok lama dan teks monospace, disajikan dari paket npm |
-| Inter (`@fontsource-variable/inter`) | huruf referensi `app-shell-10`, `navbar-12`, `agent-activity-5`, `settings-4`, `settings-16`, `dialog-6`, `profile-10`, `profile-8`, `stats-11`, `settings-9`, `sheet-7`, `timeline-4`, dan `solution-files-1` |
+| Inter (`@fontsource-variable/inter`) | huruf referensi `app-shell-10`, `navbar-12`, `agent-activity-5`, `settings-4`, `settings-16`, `dialog-6`, `profile-10`, `profile-8`, `stats-11`, `settings-9`, `sheet-7`, `timeline-4`, `solution-files-1`, dan `navbar-5` |
 | oxlint | lint |
 
 ## Menjalankan
@@ -87,7 +88,7 @@ npm run preview    # menyajikan dist/ di http://localhost:4173
 npm run lint       # oxlint
 ```
 
-Rute ditulis di hash: `#/` adalah galeri, `#/<id>` menampilkan satu replika (`#/app-shell-1`, `#/app-shell-13`, `#/app-shell-10`, `#/navbar-13`, `#/navbar-12`, `#/auth-19`, `#/dashboard-4`, `#/agent-activity-2`, `#/agent-activity-1`, `#/agent-activity-5`, `#/settings-4`, `#/settings-16`, `#/dialog-6`, `#/profile-10`, `#/profile-8`, `#/stats-11`, `#/settings-9`, `#/sheet-7`, `#/timeline-4`, `#/solution-files-1`). `?theme=dark` atau `?theme=light` memaksakan tema; `?bare` menyembunyikan toolbar melayang agar tangkapan layar hanya berisi replika.
+Rute ditulis di hash: `#/` adalah galeri, `#/<id>` menampilkan satu replika (`#/app-shell-1`, `#/app-shell-13`, `#/app-shell-10`, `#/navbar-13`, `#/navbar-12`, `#/auth-19`, `#/dashboard-4`, `#/agent-activity-2`, `#/agent-activity-1`, `#/agent-activity-5`, `#/settings-4`, `#/settings-16`, `#/dialog-6`, `#/profile-10`, `#/profile-8`, `#/stats-11`, `#/settings-9`, `#/sheet-7`, `#/timeline-4`, `#/solution-files-1`, `#/navbar-5`). `?theme=dark` atau `?theme=light` memaksakan tema; `?bare` menyembunyikan toolbar melayang agar tangkapan layar hanya berisi replika.
 
 Setiap replika adalah komponen React yang diekspor dari `src/blocks/<id>/` dan menerima data sendiri. Contoh pemakaiannya dan apa yang bisa dicoba ada di dokumen blok masing-masing.
 
@@ -127,6 +128,7 @@ src/
   blocks/sheet-7/        replika Prioritas #17   (docs/sheet-7.md)
   blocks/timeline-4/     replika Prioritas #18   (docs/timeline-4.md)
   blocks/solution-files-1/ replika Prioritas #19   (docs/solution-files-1.md)
+  blocks/navbar-5/ replika Prioritas #20   (docs/navbar-5.md)
     *.css                 token blok untuk kedua tema, terbatas pada html[data-block="<id>"]
     index.tsx             komponen replika
     *.ts, *.tsx           tipe data, contoh data, bagian-bagian shell

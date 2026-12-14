@@ -20,6 +20,7 @@ import { BillingSettings } from "@/blocks/profile-8"
 import { NotificationsSheet } from "@/blocks/sheet-7"
 import { ActivityTimeline } from "@/blocks/timeline-4"
 import { DriveExplorer } from "@/blocks/solution-files-1"
+import { WorkflowEditor } from "@/blocks/navbar-5"
 
 export interface BlockEntry {
   /** Id of the reference block in the master inventory; also the route (`#/<id>`). */
@@ -183,5 +184,11 @@ export const blocks: BlockEntry[] = [
     title: "Drive Explorer",
     summary: "Penjelajah berkas dengan pohon folder, daftar, kisi, pencarian, filter, dan tindakan per berkas.",
     Component: DriveExplorer,
+  },
+  {
+    id: "navbar-5",
+    title: "Workflow Editor",
+    summary: "Bilah alur kerja dengan sakelar status, riwayat, uji coba dan menu tindakan.",
+    Component: WorkflowEditor,
   },
 ]

@@ -21,6 +21,7 @@ import { NotificationsSheet } from "@/blocks/sheet-7"
 import { ActivityTimeline } from "@/blocks/timeline-4"
 import { DriveExplorer } from "@/blocks/solution-files-1"
 import { WorkflowEditor } from "@/blocks/navbar-5"
+import { KeyboardShortcuts } from "@/blocks/sheet-3"
 
 export interface BlockEntry {
   /** Id of the reference block in the master inventory; also the route (`#/<id>`). */
@@ -190,5 +191,11 @@ export const blocks: BlockEntry[] = [
     title: "Workflow Editor",
     summary: "Bilah alur kerja dengan sakelar status, riwayat, uji coba dan menu tindakan.",
     Component: WorkflowEditor,
+  },
+  {
+    id: "sheet-3",
+    title: "Keyboard Shortcuts",
+    summary: "Panel pintasan keyboard dengan pencarian menurut kelompok, perintah dan tombol.",
+    Component: KeyboardShortcuts,
   },
 ]

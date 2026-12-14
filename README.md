@@ -113,12 +113,12 @@ Syarat ini berlaku untuk semua blok, juga bila dokumen bloknya tidak menyebutnya
 > - Menyambungkannya ke agen sungguhan berarti mengubah isi komponennya, supaya daftar langkah dan statusnya bisa diisi dari luar. Itu belum dikerjakan.
 
 > [!NOTE]
-> **Pilihan rentang waktu dan filter di `dashboard-4` menghitung angka dengan rumus contoh, jadi data asli bisa tampil dengan angka yang keliru.**
+> **`dashboard-4` memakai data contoh sampai Anda memasang callback-nya.** Tanpa callback, pilihan rentang waktu dan filter menghitung angka dengan rumus contoh, jadi data asli bisa tampil dengan angka yang keliru.
 >
-> - Angka, agen, koneksi, dan jumlah panggilan aktif bisa diisi dari luar lewat `kpis`, `agents`, `integrations`, dan `header`. Tampilan awalnya (`Last 7 days`, `Daily`, `All agents`, tanpa filter) memakai isi itu apa adanya.
-> - Begitu pemakai memilih `Last 28 days`, `Hourly`, tim `Support`, atau `Business Hours`, blok ini tidak meminta data baru. `callView` di `dashboard-model.ts` menghitung angkanya sendiri dari data contoh yang tertanam di sana, sebagian dari pangsa perkiraan.
-> - Kode pemakai juga tidak diberi tahu saat pilihan itu berubah, atau saat koneksi diputus atau disambungkan lewat `Disconnect`, `Reconnect`, dan `Undo`.
-> - Akibatnya dasbor bisa terlihat benar padahal angkanya bukan data asli. Sebelum dipakai dengan data asli, perubahan filter dan koneksi perlu dikirim ke kode pemakai, dan angkanya diisi dari sana. Itu belum dikerjakan.
+> - Pasang `onFiltersChange` untuk tahu saat rentang, interval, tim, atau filter berubah. Sejak itu blok menampilkan `kpis` dan `agents` apa adanya dan tidak menghitung apa pun sendiri.
+> - Pasang `onIntegrationStatusChange` untuk tahu saat koneksi diputus, disambungkan, atau dikembalikan lewat `Undo`. Sejak itu statusnya dibaca dari `integrations`.
+> - Tombol `+ Add`, `View more`, dan `Manage` belum memberi tahu kode pemakai; ketiganya hanya menampilkan pesan.
+> - Contohnya ada di [docs/dashboard-4.md](docs/dashboard-4.md#memakai-data-sendiri).
 
 ## Struktur
 

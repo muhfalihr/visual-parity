@@ -29,6 +29,7 @@ import {
   callView,
   shareOf,
   type AgentMeasure,
+  type AgentRow,
   type AgentVolume,
   type CallFilters,
   type Integration,
@@ -145,13 +146,28 @@ const STATUS_CLASS: Record<IntegrationStatus, string> = {
 /** The options that stand for "no filter": switching another one on switches these off. */
 const isDefaultFilter = (value: string) => value.startsWith("all-")
 
-export interface VoiceCallsDashboardProps {
+export type VoiceCallsDashboardProps = {
   /** The figures above the chart; the first is selected. */
   kpis?: KpiTab[]
-  agents?: AgentVolume[]
   integrations?: Integration[]
   header?: { label: string; activeCalls: number }
-}
+  /** Called when a connection is switched off, connected, or put back with Undo. With it the
+   * caller holds the statuses: the page shows those of `integrations`. */
+  onIntegrationStatusChange?: (integration: Integration, status: IntegrationStatus) => void
+} & (
+  | {
+      /** Called with the new position of the selects and the filter menu. With it the caller holds
+       * the figures: the page shows `kpis` and `agents` as they are given, whatever the filters
+       * say. It is not called for the first view, which stands on `DEFAULT_FILTERS`. */
+      onFiltersChange: (filters: CallFilters) => void
+      agents?: AgentRow[]
+    }
+  | {
+      /** Without it the page cuts every view out of the sample data itself. */
+      onFiltersChange?: undefined
+      agents?: AgentVolume[]
+    }
+)
 
 /** A dashboard of voice-agent calls: a header, a toolbar of selects and buttons, a panel of six
  * figures with the chart of the selected one, and two cards under it. Every control works as in
@@ -163,20 +179,28 @@ export function VoiceCallsDashboard({
   agents = VOICE_CALLS_AGENTS,
   integrations = VOICE_CALLS_INTEGRATIONS,
   header = VOICE_CALLS_HEADER,
+  onFiltersChange,
+  onIntegrationStatusChange,
 }: VoiceCallsDashboardProps) {
   const [selected, setSelected] = React.useState(0)
   const [filters, setFilters] = React.useState<CallFilters>(DEFAULT_FILTERS)
   const [chartOptions, setChartOptions] = React.useState<ChartOptions>({ minMax: true, area: true, smooth: true })
   const [measure, setMeasure] = React.useState<AgentMeasure>("calls")
-  const [statuses, setStatuses] = React.useState<IntegrationStatus[]>(() => integrations.map((entry) => entry.status))
+  const [ownStatuses, setOwnStatuses] = React.useState<IntegrationStatus[]>(() => integrations.map((entry) => entry.status))
+  const statuses = onIntegrationStatusChange ? integrations.map((entry) => entry.status) : ownStatuses
   const [toast, setToast] = React.useState<(Toast & { leaving: boolean; key: number }) | null>(null)
   const [pending, setPending] = React.useState<Integration | null>(null)
   const toastTimer = React.useRef<ReturnType<typeof setTimeout> | null>(null)
   const nextToastKey = React.useRef(0)
   /** The button that opened the dialog, which gets the focus back when it closes. */
   const dialogTriggerRef = React.useRef<HTMLButtonElement | null>(null)
-  // what the selects and the filter menu ask for, cut out of the data
-  const view = React.useMemo(() => callView(kpis, agents, filters), [kpis, agents, filters])
+  // what the selects and the filter menu ask for: the caller's own figures, or a cut of the sample
+  // data (the type of the props asks for whole sample agents when there is no callback)
+  const callerData = onFiltersChange !== undefined
+  const view = React.useMemo(
+    () => (callerData ? { kpis, agents } : callView(kpis, agents as AgentVolume[], filters)),
+    [callerData, kpis, agents, filters],
+  )
 
   const dismissToast = React.useCallback(() => {
     setToast((current) => (current ? { ...current, leaving: true } : current))
@@ -201,35 +225,42 @@ export function VoiceCallsDashboard({
     [],
   )
 
-  const setStatus = (name: string, status: IntegrationStatus) => {
-    setStatuses((current) => integrations.map((entry, index) => (entry.name === name ? status : current[index])))
+  const changeFilters = (change: Partial<CallFilters>) => {
+    const next = { ...filters, ...change }
+    setFilters(next)
+    onFiltersChange?.(next)
+  }
+
+  const setStatus = (integration: Integration, status: IntegrationStatus) => {
+    setOwnStatuses((current) => integrations.map((entry, index) => (entry.name === integration.name ? status : current[index])))
+    onIntegrationStatusChange?.(integration, status)
   }
 
   const kpi = view.kpis[selected] ?? view.kpis[0]
   const filterCount = filters.active.length
   const connected = statuses.filter((status) => status === "live" || status === "syncing").length
-  const busiest = Math.max(...view.agents.map((entry) => entry.calls))
+  const busiest = Math.max(1, ...view.agents.map((entry) => entry.calls))
 
   /** Connects or reconnects a connection and offers to take it back. */
   const connect = (integration: Integration, previous: IntegrationStatus) => {
-    setStatus(integration.name, "live")
+    setStatus(integration, "live")
     showToast({
       title: previous === "off" ? "Integration connected" : "Integration reconnected",
       description: integration.name,
       tone: "success",
-      action: { label: "Undo", run: () => setStatus(integration.name, previous) },
+      action: { label: "Undo", run: () => setStatus(integration, previous) },
     })
   }
 
   const confirmDisconnect = () => {
     if (!pending) return
-    const previous = statuses[integrations.indexOf(pending)]
-    setStatus(pending.name, "off")
+    const previous = statuses[integrations.findIndex((entry) => entry.name === pending.name)]
+    setStatus(pending, "off")
     showToast({
       title: "Integration disconnected",
       description: pending.name,
       tone: "success",
-      action: { label: "Undo", run: () => setStatus(pending.name, previous) },
+      action: { label: "Undo", run: () => setStatus(pending, previous) },
     })
     setPending(null)
   }
@@ -259,7 +290,7 @@ export function VoiceCallsDashboard({
           <Select
             items={RANGE_OPTIONS}
             value={filters.range}
-            onValueChange={(value) => setFilters((current) => ({ ...current, range: value ?? current.range }))}
+            onValueChange={(value) => changeFilters({ range: value ?? filters.range })}
           >
             <SelectTrigger className={`w-40 gap-1.5 font-normal ${trigger}`} aria-label="Range">
               <CalendarIcon className="size-4" />
@@ -276,7 +307,7 @@ export function VoiceCallsDashboard({
           <Select
             items={INTERVAL_OPTIONS}
             value={filters.interval}
-            onValueChange={(value) => setFilters((current) => ({ ...current, interval: value ?? current.interval }))}
+            onValueChange={(value) => changeFilters({ interval: value ?? filters.interval })}
           >
             <SelectTrigger className={`w-40 font-normal ${trigger}`} aria-label="Interval">
               <SelectValue />
@@ -292,7 +323,7 @@ export function VoiceCallsDashboard({
           <Select
             items={AGENT_OPTIONS}
             value={filters.agents}
-            onValueChange={(value) => setFilters((current) => ({ ...current, agents: value ?? current.agents }))}
+            onValueChange={(value) => changeFilters({ agents: value ?? filters.agents })}
           >
             <SelectTrigger className={`w-40 font-normal ${trigger}`} aria-label="Agents">
               <SelectValue />
@@ -339,16 +370,11 @@ export function VoiceCallsDashboard({
                           key={option.value}
                           checked={standing === option.value}
                           onCheckedChange={() =>
-                            setFilters((current) =>
-                              current.active.includes(option.value)
-                                ? { ...current, active: current.active.filter((value) => value !== option.value) }
-                                : {
-                                    ...current,
-                                    active: isDefaultFilter(option.value)
-                                      ? current.active.filter((value) => !isDefaultFilter(value)).concat(option.value)
-                                      : [...current.active.filter((value) => !isDefaultFilter(value)), option.value],
-                                  },
-                            )
+                            changeFilters({
+                              active: filters.active.includes(option.value)
+                                ? filters.active.filter((value) => value !== option.value)
+                                : [...filters.active.filter((value) => !isDefaultFilter(value)), option.value],
+                            })
                           }
                         >
                           <option.icon />
@@ -441,8 +467,13 @@ export function VoiceCallsDashboard({
         {/* the inset colour shows one pixel on each side of the outline and two below it, as in the reference */}
         <div className="rounded-[11px] bg-(--d4-gap) px-px pb-0.5">
           <div className="relative rounded-[10px] border border-border bg-(--d4-inset-fill) p-4 shadow-(--d4-inset-shadow)">
-            {chartOptions.minMax && <ChartLegend kpi={kpi} />}
-            <CallsChart points={kpi.series} name={kpi.label} format={kpi.format} smooth={chartOptions.smooth} area={chartOptions.area} />
+            {chartOptions.minMax && kpi.series.length > 0 && <ChartLegend kpi={kpi} />}
+            {/* a view of the caller's can hold no point at all */}
+            {kpi.series.length > 0 ? (
+              <CallsChart points={kpi.series} name={kpi.label} format={kpi.format} smooth={chartOptions.smooth} area={chartOptions.area} />
+            ) : (
+              <div className="d4-chart" />
+            )}
             <Button
               variant="outline"
               className={`absolute right-4 bottom-3 rounded-[10px] ${trigger} ${triggerPaint}`}

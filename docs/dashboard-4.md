@@ -155,7 +155,7 @@ Tampilan lain dihitung dari pangsa dan sedikit berbeda:
 | `Weekdays`, agen pertama | 152,323 | 152,779 |
 | `Weekends`, agen pertama | 37,918 | 37,462 |
 
-**Semua ini data contoh.** Saat pilihan atau filter diganti, blok ini menghitung angkanya sendiri dan tidak meminta data baru; kode pemakai juga tidak diberi tahu. Lihat [catatan di README](../README.md#memasang-blok-di-dashboard-sendiri) sebelum memakainya dengan data asli.
+**Semua ini data contoh.** Tanpa `onFiltersChange`, blok ini menghitung sendiri angka tiap pilihan dan filter dari data itu. Untuk data asli, lihat [Memakai data sendiri](#memakai-data-sendiri).
 
 ### Tema terang
 
@@ -221,7 +221,7 @@ const integrations: Integration[] = [{ name: "OpenAI", description: "Transcripts
 <VoiceCallsDashboard kpis={kpis} agents={agents} integrations={integrations} />
 ```
 
-Tanpa prop, isinya seperti di referensi. Prop ini hanya mengisi tampilan awal; pilihan dan filter menghitung sisanya dari data contoh (lihat [Model datanya](#model-datanya)). `series` tiap angka adalah deret titik grafiknya (`label`, `value`, dan untuk grafik per jam `tick`: nama hari yang ditulis di bawahnya).
+Tanpa prop, isinya seperti di referensi. Tanpa `onFiltersChange`, prop ini hanya mengisi tampilan awal; pilihan dan filter menghitung sisanya dari data contoh. `series` tiap angka adalah deret titik grafiknya (`label`, `value`, dan untuk grafik per jam `tick`: nama hari yang ditulis di bawahnya).
 
 | Prop | Kegunaan |
 | --- | --- |
@@ -229,6 +229,34 @@ Tanpa prop, isinya seperti di referensi. Prop ini hanya mengisi tampilan awal; p
 | `agents` | baris `Most Called Agents`: `calls` seminggu, `business` yang jatuh di jam kerja, `fortnight` empat belas hari, `month` dua puluh delapan hari, `tone` warna bilahnya, `scope` timnya (bawaan `VOICE_CALLS_AGENTS`) |
 | `integrations` | koneksi di kartu kanan: `name`, `description`, `status` (`live`, `syncing`, `expired`, `off`), `icon`, dan `framed` bila ikonnya berdiri di dalam kotak bergaris (bawaan `VOICE_CALLS_INTEGRATIONS`) |
 | `header` | judul halaman dan jumlah panggilan aktif di pilnya (bawaan `VOICE_CALLS_HEADER`) |
+| `onFiltersChange` | dipanggil dengan `CallFilters` saat rentang, interval, tim, atau filter diganti; sejak itu `kpis` dan `agents` digambar apa adanya |
+| `onIntegrationStatusChange` | dipanggil dengan koneksi dan status barunya (`off` atau `live`) saat koneksi diputus atau disambungkan, dan dengan status lamanya saat `Undo`; sejak itu status dibaca dari `integrations` |
+
+### Memakai data sendiri
+
+Pasang kedua callback, simpan datanya di kode Anda, lalu isi propnya lagi sesudah data baru datang:
+
+```tsx
+const [data, setData] = useState(firstView)   // { kpis, agents } untuk DEFAULT_FILTERS
+const [items, setItems] = useState(connections)
+
+<VoiceCallsDashboard
+  kpis={data.kpis}
+  agents={data.agents}
+  integrations={items}
+  onFiltersChange={async (filters) => setData(await loadCalls(filters))}
+  onIntegrationStatusChange={(integration, status) =>
+    setItems((current) => current.map((entry) => (entry.name === integration.name ? { ...entry, status } : entry)))
+  }
+/>
+```
+
+- **Dengan `onFiltersChange`, data contoh tidak dipakai lagi.** Blok ini hanya memberi tahu pilihan barunya dan terus menampilkan data lama sampai prop diganti. Callback tidak dipanggil untuk tampilan awal, yang memakai `DEFAULT_FILTERS`. Bila pemakai mengganti pilihan dengan cepat, abaikan jawaban dari permintaan yang lebih lama.
+- **Agen cukup berisi `name`, `calls`, dan `tone`** (`AgentRow`), dan urutannya mengikuti urutan dari kode Anda.
+- **`filters.active`** berisi filter yang menyala: `business`, `after`, `weekdays`, `weekends`. Nilai `all-hours` dan `all-days` berarti tanpa batasan.
+- **Dengan `onIntegrationStatusChange`, status baru tampil sesudah `integrations` diganti.** Bila permintaan Anda gagal, biarkan propnya: koneksinya tetap seperti semula. Toast-nya tetap muncul seketika, jadi kegagalan perlu Anda beri tahu sendiri.
+- **Deret yang kosong boleh**: grafiknya kosong dan `Min`/`Max` hilang.
+- **`+ Add`, `View more`, dan `Manage` belum punya callback**; ketiganya hanya menampilkan toast.
 
 Model di [`dashboard-model.ts`](../src/blocks/dashboard-4/dashboard-model.ts) juga diekspor: `callView(kpis, agents, filters)` menghitung angka, grafik, dan agen untuk satu set pilihan (`DEFAULT_FILTERS`, `RANGE_OPTIONS`, `INTERVAL_OPTIONS`, `AGENT_OPTIONS`, `FILTER_GROUPS`). Token warnanya ada di [`dashboard.css`](../src/blocks/dashboard-4/dashboard.css), terbatas pada `html[data-block="dashboard-4"]`.
 

@@ -52,10 +52,15 @@ export type Tone = "blue" | "purple" | "amber" | "green" | "red" | "cyan" | "ind
 export type AgentScope = "support" | "sales"
 
 /** An agent and the calls it took: the dot, the tinted part of the bar and the figure carry `tone`. */
-export interface AgentVolume {
+export interface AgentRow {
   name: string
-  /** The calls of the week. */
   calls: number
+  tone: Tone
+}
+
+/** An agent of the sample data: `calls` are those of the week, and the figures `callView` cuts the
+ * other views from stand beside them. */
+export interface AgentVolume extends AgentRow {
   /** The calls of the week that fall in the working hours. */
   business: number
   /** The calls of the fourteen days that end on the week: the reference's figures, which are not
@@ -63,7 +68,6 @@ export interface AgentVolume {
   fortnight: number
   /** The calls of the 28 days that end on the week, the reference's figures as well. */
   month: number
-  tone: Tone
   scope: AgentScope
 }
 
@@ -456,7 +460,7 @@ export function callView(kpis: KpiTab[], agents: AgentVolume[], filters: CallFil
 }
 
 /** The share of an agent's calls in the calls of all the agents, in whole percent. */
-export function shareOf(agent: AgentVolume, agents: AgentVolume[]) {
+export function shareOf(agent: AgentRow, agents: AgentRow[]) {
   const all = agents.reduce((sum, entry) => sum + entry.calls, 0)
-  return Math.round((agent.calls / all) * 100)
+  return all ? Math.round((agent.calls / all) * 100) : 0
 }

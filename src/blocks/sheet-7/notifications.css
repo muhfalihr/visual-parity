@@ -1,0 +1,63 @@
+@import "@fontsource-variable/inter";
+
+/*
+ * Design tokens for the notifications sheet: rows with an icon or initials, small controls and
+ * tags. The dark values were measured on the public reference screenshots with tools/png.mjs,
+ * the light ones on the public thumbnail.
+ */
+html[data-block="sheet-7"] {
+  --font-sans: "Inter Variable", sans-serif;
+
+  --background: #ffffff;
+  --foreground: #0a0a0a;
+  --popover: #ffffff;
+  --popover-foreground: #0a0a0a;
+  --muted: #f5f5f5;
+  --muted-foreground: #737373;
+  --primary: #171717;
+  --primary-foreground: #fafafa;
+  --destructive: #e7000b;
+  --border: #e5e5e5;
+  --input: #e5e5e5;
+  --ring: #a1a1a1;
+  --radius: 10px;
+
+  --feed-ink: #000000;
+  --feed-deep: #ffffff;
+  --feed-track: #fafafa;
+  --feed-hatch: #e5e5e5;
+
+  font-family: var(--font-sans);
+}
+
+html.dark[data-block="sheet-7"] {
+  --background: #121212;
+  --foreground: #fafafa;
+  --popover: #171717;
+  --popover-foreground: #fafafa;
+  --muted: #262626;
+  --muted-foreground: #a1a1a1;
+  --primary: #e5e5e5;
+  --primary-foreground: #171717;
+  --destructive: #ff6467;
+  --border: oklch(1 0 0 / 10%);
+  --input: oklch(1 0 0 / 15%);
+  --ring: #737373;
+
+  --feed-ink: #ffffff;
+  --feed-deep: #0a0a0a;
+  --feed-track: #1f1f1f;
+  --feed-hatch: #393939;
+}
+
+/* What is left of a bar is hatched. */
+html[data-block="sheet-7"] .feed-progress [data-slot="progress-track"] {
+  background: repeating-linear-gradient(-45deg, var(--feed-hatch) 0 1px, transparent 1px 4px) var(--feed-track);
+}
+
+/* A pressed button or link fades on a narrow page. */
+@media (width < 48rem) {
+  html[data-block="sheet-7"] :is(a, button):active {
+    opacity: 0.6;
+  }
+}

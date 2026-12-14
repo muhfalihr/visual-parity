@@ -17,6 +17,7 @@ import { ConnectedApps } from "@/blocks/settings-16"
 import { AppPicker } from "@/blocks/dialog-6"
 import { ApiKeys } from "@/blocks/profile-10"
 import { BillingSettings } from "@/blocks/profile-8"
+import { NotificationsSheet } from "@/blocks/sheet-7"
 
 export interface BlockEntry {
   /** Id of the reference block in the master inventory; also the route (`#/<id>`). */
@@ -162,5 +163,11 @@ export const blocks: BlockEntry[] = [
     title: "Billing Settings",
     summary: "Halaman tagihan: peringatan perpanjangan, paket dan pemakaian, kontak penagihan dengan tooltip, dan riwayat faktur.",
     Component: BillingSettings,
+  },
+  {
+    id: "sheet-7",
+    title: "Notifications Feed",
+    summary: "Lembar notifikasi di sisi kanan: baris dengan aksi, berkas, acara, penilaian dan progres, tanda belum dibaca, dan tombol tandai semua.",
+    Component: NotificationsSheet,
   },
 ]

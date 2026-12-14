@@ -25,6 +25,7 @@ Replika visual blok antarmuka dari katalog ReUI, ditulis ulang dari nol dengan k
 | #14 | Billing Settings | `profile-8` | selesai, tema gelap dan terang, 37 keadaan pointer, 30 langkah keyboard, 13 titik patah dan waktu transisi terukur | [profile-8.md](docs/profile-8.md) |
 | #15 | API Quota Usage | `stats-11` | tema gelap dan terang, pemakaian, biaya, sisa kuota dan interaksi tombol | [stats-11.md](docs/stats-11.md) |
 | #16 | General & Display | `settings-9` | tema gelap dan terang, panel lipat, pilihan, sakelar dan navigasi keyboard | [settings-9.md](docs/settings-9.md) |
+| #17 | Notifications Feed | `sheet-7` | selesai, tema gelap dan terang, 12 ukuran, 56 keadaan pointer, 32 langkah keyboard dan waktu transisi terukur | [sheet-7.md](docs/sheet-7.md) |
 
 README ini memuat hal yang berlaku untuk seluruh proyek. Hasil pengukuran, tipografi, cara memakai, dan keterbatasan tiap replika ditulis di [`docs/`](docs/), satu berkas per replika.
 
@@ -69,7 +70,7 @@ Kolom terakhir hanya diisi untuk halaman yang pemetaannya sudah putus. Cadangan 
 | Recharts | grafik garis dengan isi arsir di `dashboard-4` |
 | Shiki | pewarna contoh kode di `profile-10`, dengan mesin regex JavaScript; tata bahasa diambil per bahasa |
 | Geist dan Geist Mono (`@fontsource-variable/geist`, `@fontsource-variable/geist-mono`) | huruf blok-blok lama dan teks monospace, disajikan dari paket npm |
-| Inter (`@fontsource-variable/inter`) | huruf referensi `app-shell-10`, `navbar-12`, `agent-activity-5`, `settings-4`, `settings-16`, `dialog-6`, `profile-10`, `profile-8`, `stats-11`, dan `settings-9` |
+| Inter (`@fontsource-variable/inter`) | huruf referensi `app-shell-10`, `navbar-12`, `agent-activity-5`, `settings-4`, `settings-16`, `dialog-6`, `profile-10`, `profile-8`, `stats-11`, `settings-9`, dan `sheet-7` |
 | oxlint | lint |
 
 ## Menjalankan
@@ -84,7 +85,7 @@ npm run preview    # menyajikan dist/ di http://localhost:4173
 npm run lint       # oxlint
 ```
 
-Rute ditulis di hash: `#/` adalah galeri, `#/<id>` menampilkan satu replika (`#/app-shell-1`, `#/app-shell-13`, `#/app-shell-10`, `#/navbar-13`, `#/navbar-12`, `#/auth-19`, `#/dashboard-4`, `#/agent-activity-2`, `#/agent-activity-1`, `#/agent-activity-5`, `#/settings-4`, `#/settings-16`, `#/dialog-6`, `#/profile-10`, `#/profile-8`, `#/stats-11`, `#/settings-9`). `?theme=dark` atau `?theme=light` memaksakan tema; `?bare` menyembunyikan toolbar melayang agar tangkapan layar hanya berisi replika.
+Rute ditulis di hash: `#/` adalah galeri, `#/<id>` menampilkan satu replika (`#/app-shell-1`, `#/app-shell-13`, `#/app-shell-10`, `#/navbar-13`, `#/navbar-12`, `#/auth-19`, `#/dashboard-4`, `#/agent-activity-2`, `#/agent-activity-1`, `#/agent-activity-5`, `#/settings-4`, `#/settings-16`, `#/dialog-6`, `#/profile-10`, `#/profile-8`, `#/stats-11`, `#/settings-9`, `#/sheet-7`). `?theme=dark` atau `?theme=light` memaksakan tema; `?bare` menyembunyikan toolbar melayang agar tangkapan layar hanya berisi replika.
 
 Setiap replika adalah komponen React yang diekspor dari `src/blocks/<id>/` dan menerima data sendiri. Contoh pemakaiannya dan apa yang bisa dicoba ada di dokumen blok masing-masing.
 
@@ -121,6 +122,7 @@ src/
   blocks/profile-8/      replika Prioritas #14   (docs/profile-8.md)
   blocks/stats-11/       replika Prioritas #15   (docs/stats-11.md)
   blocks/settings-9/     replika Prioritas #16   (docs/settings-9.md)
+  blocks/sheet-7/        replika Prioritas #17   (docs/sheet-7.md)
     *.css                 token blok untuk kedua tema, terbatas pada html[data-block="<id>"]
     index.tsx             komponen replika
     *.ts, *.tsx           tipe data, contoh data, bagian-bagian shell

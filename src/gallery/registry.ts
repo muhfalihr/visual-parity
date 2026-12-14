@@ -7,6 +7,7 @@ import { AppConnections } from "@/blocks/settings-4"
 import { AppShell } from "@/blocks/app-shell-1"
 import { AgentsConsole } from "@/blocks/app-shell-10"
 import { FeedShell } from "@/blocks/app-shell-13"
+import { ApiQuota } from "@/blocks/stats-11"
 import { WorkspaceSignIn } from "@/blocks/auth-19"
 import { VoiceCallsDashboard } from "@/blocks/dashboard-4"
 import { MarketingNavbar } from "@/blocks/navbar-12"
@@ -135,6 +136,12 @@ export const blocks: BlockEntry[] = [
     title: "Connect App Picker",
     summary: "Dialog untuk memilih satu aplikasi: pencarian, kisi kartu dengan satu pilihan, keadaan kosong, dan tombol tambah.",
     Component: AppPicker,
+  },
+  {
+    id: "stats-11",
+    title: "API Quota Usage",
+    summary: "Kartu pemakaian API dengan biaya, sisa panggilan gratis dan tanggal pembaruan kuota.",
+    Component: ApiQuota,
   },
   {
     id: "profile-10",

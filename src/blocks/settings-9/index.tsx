@@ -87,7 +87,7 @@ function PreferenceRow({ field, onChange }: { field: Preference; onChange: Works
   const control = { "aria-labelledby": id, "aria-describedby": id + "-help" }
 
   return (
-    <div className="flex flex-wrap items-center justify-between gap-2.5 px-4 py-[11px]">
+    <div className="flex flex-wrap items-center justify-between gap-2.5 px-[17px] py-[11px]">
       <div className="flex flex-1 flex-col gap-1">
         <div className="flex items-center gap-2">
           <span id={id} className="font-medium leading-snug">{field.label}</span>
@@ -104,7 +104,7 @@ function PreferenceRow({ field, onChange }: { field: Preference; onChange: Works
           <SelectTrigger {...control} className="w-40 shrink-0">
             <SelectValue />
           </SelectTrigger>
-          <SelectContent>
+          <SelectContent className="ring-popover-foreground/10">
             <SelectGroup>
               {field.options.map(option => <SelectItem key={option} value={option}>{option}</SelectItem>)}
             </SelectGroup>
@@ -124,12 +124,12 @@ function PreferencesSection({ title, fields, onChange }: {
 }) {
   const [open, setOpen] = useState(true)
   return (
-    <Collapsible open={open} onOpenChange={setOpen} className="rounded-[14px] border border-(--prefs-edge) bg-(--prefs-header)">
-      <CollapsibleTrigger className="flex h-9 w-full items-center justify-between rounded-[3px] pr-6 pl-4 font-semibold outline-hidden focus-visible:ring-1 focus-visible:ring-(--prefs-focus) focus-visible:inset-ring-1 focus-visible:inset-ring-ring/50">
+    <Collapsible open={open} onOpenChange={setOpen} className="rounded-[14px] border border-(--prefs-edge) bg-(--prefs-header) bg-clip-padding dark:bg-clip-border">
+      <CollapsibleTrigger className="flex h-9 w-full items-center justify-between rounded-[3px] pr-6 pl-4 font-semibold focus-visible:relative focus-visible:ring-2 focus-visible:ring-(--prefs-focus) focus-visible:outline-2 focus-visible:-outline-offset-1 focus-visible:outline-ring/50">
         {title}
         <ChevronDownIcon className={`size-4 text-muted-foreground transition-transform ${open ? "" : "-rotate-90"}`} />
       </CollapsibleTrigger>
-      <CollapsibleContent className="-mx-px -mb-px divide-y rounded-[14px] border bg-card px-px shadow-xs">
+      <CollapsibleContent className="relative -mx-px -mb-px divide-y rounded-[14px] border bg-card bg-clip-padding shadow-xs dark:bg-clip-border">
         {fields.map(field => <PreferenceRow key={field.id} field={field} onChange={onChange} />)}
       </CollapsibleContent>
     </Collapsible>

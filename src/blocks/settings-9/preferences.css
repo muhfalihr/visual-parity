@@ -6,7 +6,7 @@ html[data-block="settings-9"] {
   --radius: 10px;
   --background: #fff;
   --foreground: #000;
-  --card: #fff;
+  --card: var(--background);
   --popover: #fff;
   --popover-foreground: #0a0a0a;
   --accent: #f5f5f5;
@@ -14,12 +14,12 @@ html[data-block="settings-9"] {
   --primary: #171717;
   --primary-foreground: #fafafa;
   --muted-foreground: #737373;
-  --border: #e5e5e5;
-  --input: #e5e5e5;
+  --border: oklch(92.2% 0 0);
+  --input: var(--border);
   --ring: #a1a1a1;
-  --prefs-header: #fafafa;
-  --prefs-edge: #e5e5e5;
-  --prefs-focus: #d0d0d0;
+  --prefs-header: oklch(98.5% 0 0);
+  --prefs-edge: var(--border);
+  --prefs-focus: var(--background);
 }
 
 html.dark[data-block="settings-9"] {
@@ -33,10 +33,10 @@ html.dark[data-block="settings-9"] {
   --primary: #e5e5e5;
   --primary-foreground: #171717;
   --muted-foreground: #a1a1a1;
-  --border: rgb(255 255 255 / 10%);
-  --input: rgb(255 255 255 / 15%);
+  --border: oklch(1 0 0 / 10%);
+  --input: oklch(1 0 0 / 15%);
   --ring: #737373;
   --prefs-header: #1c1c1c;
   --prefs-edge: rgb(240 255 255 / 6.3%);
-  --prefs-focus: #424242;
+  --prefs-focus: #101010;
 }

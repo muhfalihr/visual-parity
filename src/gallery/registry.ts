@@ -19,6 +19,7 @@ import { ApiKeys } from "@/blocks/profile-10"
 import { BillingSettings } from "@/blocks/profile-8"
 import { NotificationsSheet } from "@/blocks/sheet-7"
 import { ActivityTimeline } from "@/blocks/timeline-4"
+import { DriveExplorer } from "@/blocks/solution-files-1"
 
 export interface BlockEntry {
   /** Id of the reference block in the master inventory; also the route (`#/<id>`). */
@@ -176,5 +177,11 @@ export const blocks: BlockEntry[] = [
     title: "Team Activity Feed",
     summary: "Linimasa kegiatan tim: berkas, rapat dengan daftar peserta, pesan, tenggat dan progres sprint, dengan menu tindakan di tiap baris.",
     Component: ActivityTimeline,
+  },
+  {
+    id: "solution-files-1",
+    title: "Drive Explorer",
+    summary: "Penjelajah berkas dengan pohon folder, daftar, kisi, pencarian, filter, dan tindakan per berkas.",
+    Component: DriveExplorer,
   },
 ]

@@ -18,13 +18,15 @@
  * outline of the reference: over the page it is the outline of a trigger, over a card the outline
  * of a quiet button, over the selected figure the rule beside it. In the light theme they are solid.
  *
- * Font sizes and weights are written where they are used: each text was fitted against the
- * reference on the extent of every word and its ink, so they do not sit on the usual type scale.
+ * The text is Inter at the usual sizes (24, 14, 12.8 and 12 pixels), written where it is used; the
+ * message at the top of the page is set in the face of the system, as in the reference.
  */
 
-@import "@fontsource-variable/geist-mono";
+@import "@fontsource-variable/inter";
 
 html[data-block="dashboard-4"] {
+  --font-sans: "Inter Variable", sans-serif;
+  font-family: var(--font-sans);
   --background: #ffffff;
   --foreground: #0a0a0a;
   --card: #fafafa;
@@ -38,7 +40,7 @@ html[data-block="dashboard-4"] {
   --muted: #f5f5f5;
   --muted-foreground: #737373;
   --accent: #f5f5f5;
-  --accent-foreground: #0a0a0a;
+  --accent-foreground: #171717;
   --destructive: #e7000b;
   --border: #e5e5e5;
   --input: #e5e5e5;
@@ -56,18 +58,19 @@ html[data-block="dashboard-4"] {
   --d4-gap: #fafafa;
   --d4-inset-fill: #ffffff;
   --d4-inset-shadow: 0 1px 2px rgb(0 0 0 / 5%);
-  --d4-tint: 20%;
+  --d4-tint: 20.5%;
   --d4-toast-shadow: 0 4px 12px rgb(0 0 0 / 10%);
+  --d4-toast-muted: #3f3f3f;
   --d4-key: #f7f7f7;
   --d4-tab-hover: #f8f8f8;
   --d4-track: #f5f5f5;
   --d4-axis: #666666;
-  --d4-axis-size: 12.8px;
+  --d4-axis-size: 12px;
   --d4-grid: rgb(0 0 0 / 5%);
   --d4-series: #155dfc;
   --d4-cursor: rgb(0 0 0 / 6%);
   --d4-area-tint: rgb(21 93 252 / 4%);
-  --d4-area-hatch: 0.1;
+  --d4-area-hatch: 0.12;
   --d4-dialog-rule: #ececec;
   --d4-logo: #525252;
   --d4-framed: #ffffff;
@@ -83,19 +86,20 @@ html[data-block="dashboard-4"] {
   --d4-filter-on: #f5f5f5;
   --d4-filter-hover: #e6e6e6;
 
+  --d4-calls: #155dfc;
   --d4-ok: #00bc7d;
   --d4-info: #8e51ff;
 
   /* the badges of the connections: a tint, its outline and its text */
   --d4-live: #e5f8f1;
   --d4-live-line: #c3efe0;
-  --d4-live-ink: #13543c;
-  --d4-syncing: #f1ebff;
-  --d4-syncing-line: #8e51ff;
-  --d4-syncing-ink: #7433ea;
-  --d4-expired: #fdf3d9;
-  --d4-expired-line: #f0b113;
-  --d4-expired-ink: #92600a;
+  --d4-live-ink: #004f3b;
+  --d4-syncing: #f3edff;
+  --d4-syncing-line: #e4d6ff;
+  --d4-syncing-ink: #4d179a;
+  --d4-expired: #fdf7e5;
+  --d4-expired-line: #fbedc3;
+  --d4-expired-ink: #733e0a;
   --d4-off: #ebebeb;
   --d4-off-line: #a3a3a3;
   --d4-off-ink: #525252;
@@ -105,17 +109,17 @@ html[data-block="dashboard-4"] {
   --d4-blue: #2b7fff;
   --d4-blue-ink: #155dfc;
   --d4-purple: #8e51ff;
-  --d4-purple-ink: #7433ea;
+  --d4-purple-ink: #7f22fe;
   --d4-amber: #fe9a00;
-  --d4-amber-ink: #c27400;
+  --d4-amber-ink: #e17100;
   --d4-green: #00bc7d;
-  --d4-green-ink: #008a5a;
+  --d4-green-ink: #009966;
   --d4-red: #ff2056;
-  --d4-red-ink: #d5164a;
+  --d4-red-ink: #ec003f;
   --d4-cyan: #00b8db;
-  --d4-cyan-ink: #0087a4;
+  --d4-cyan-ink: #0092b8;
   --d4-indigo: #615fff;
-  --d4-indigo-ink: #4a45d6;
+  --d4-indigo-ink: #4f39f6;
 }
 
 html.dark[data-block="dashboard-4"] {
@@ -143,19 +147,18 @@ html.dark[data-block="dashboard-4"] {
   --d4-gap: #171717;
   --d4-inset-fill: transparent;
   --d4-inset-shadow: none;
-  --d4-tint: 21%;
-  --d4-toast-shadow: 0 8px 24px rgb(0 0 0 / 21%);
+  --d4-toast-muted: #e8e8e8;
   --d4-key: #202020;
   --d4-tab-hover: #1d1d1d;
   --d4-track: #262626;
   --d4-axis: #666666;
   --d4-grid: rgb(255 255 255 / 5%);
   --d4-cursor: rgb(255 255 255 / 8.6%);
-  --d4-area-hatch: 0.1;
+  --d4-area-hatch: 0.12;
   --d4-dialog-rule: #242424;
   --d4-logo: #fafafa;
-  --d4-framed: #171717;
-  --d4-framed-line: rgb(255 255 255 / 12%);
+  --d4-framed: #212121;
+  --d4-framed-line: rgb(255 255 255 / 10%);
 
   --d4-trigger: rgb(255 255 255 / 4.5%);
   --d4-trigger-hover: rgb(255 255 255 / 4.5%);
@@ -163,27 +166,28 @@ html.dark[data-block="dashboard-4"] {
   --d4-filter-on: #262626;
   --d4-filter-hover: #2f2f2f;
 
+  --d4-calls: #50a2ff;
   --d4-ok: #00bc7d;
 
   --d4-live: #132f26;
   --d4-live-line: #0e523b;
-  --d4-live-ink: #1abc7d;
+  --d4-live-ink: #00bc7d;
   --d4-syncing: #281f3a;
   --d4-syncing-line: #412b6d;
   --d4-syncing-ink: #8e51ff;
   --d4-expired: #372e13;
   --d4-expired-line: #654e0e;
-  --d4-expired-ink: #f0b113;
+  --d4-expired-ink: #f0b100;
   --d4-off: #212121;
   --d4-off-line: #373737;
   --d4-off-ink: #fafafa;
 
   --d4-blue-ink: #50a2ff;
   --d4-purple-ink: #a684ff;
-  --d4-amber-ink: #ffb917;
-  --d4-green-ink: #17d492;
+  --d4-amber-ink: #ffb900;
+  --d4-green-ink: #00d492;
   --d4-red-ink: #ff637e;
-  --d4-cyan-ink: #17d3f2;
+  --d4-cyan-ink: #00d3f2;
   --d4-indigo-ink: #7c86ff;
 }
 
@@ -202,7 +206,7 @@ html[data-block="dashboard-4"] {
  * the tabs themselves, and the rule of the selected figure stays inside its cell, above the
  * outline; in a row it hangs a pixel below the cell, over the outline of the panel. */
 @media (max-width: 639.98px) {
-  html[data-block="dashboard-4"] [role="tab"]:not(:last-child) {
+  html[data-block="dashboard-4"] [role="tab"] {
     border-bottom-color: var(--border);
   }
 
@@ -250,29 +254,20 @@ html[data-block="dashboard-4"] .d4-chart {
   aspect-ratio: auto;
 }
 
-/* The figures beside the agents' bars are set in the monospace member of the typeface, as in the
- * reference: its digits are a little narrower than the sans ones and its 1 stands on a base line. */
-html[data-block="dashboard-4"] .d4-figure {
-  font-family: "Geist Mono Variable", ui-monospace, monospace;
-  font-size: 12px;
-  font-weight: 600;
-}
-
 /* The chart's tooltip: the date of the day, a rule, and the measure with its figure. It is as
  * wide as the longest of its lines asks, but never narrower than the tooltip of the Calls tab,
- * which the shortest label leaves at that minimum; its text is set half a pixel smaller than
- * the usual size, as the reference's is. */
+ * which the shortest label leaves at that minimum. */
 html[data-block="dashboard-4"] .d4-chart-tooltip {
-  min-width: 158px;
+  min-width: 160px;
   width: max-content;
   padding: 4px 10px;
   border: 1px solid color-mix(in srgb, var(--border) 50%, transparent);
   border-radius: 10px;
   background: var(--background);
   color: var(--foreground);
-  font-size: 12.5px;
+  font-size: 12px;
   line-height: 20px;
-  box-shadow: 0 8px 16px rgb(0 0 0 / 12%);
+  box-shadow: 0 20px 25px -5px rgb(0 0 0 / 10%), 0 8px 10px -6px rgb(0 0 0 / 10%);
 }
 
 html[data-block="dashboard-4"] .d4-chart-tooltip-rule {
@@ -281,19 +276,17 @@ html[data-block="dashboard-4"] .d4-chart-tooltip-rule {
   background: color-mix(in srgb, var(--foreground) 5%, transparent);
 }
 
-/* The dialog leaves over 200 ms, the backdrop as long as its box. The primitive keeps both
- * mounted until the box's animation has finished and then drops them; an animation does not hold
- * its last frame by default, so a backdrop shorter than the box would come back at full strength
- * between its own end and that drop. */
+/* The dialog holds its last frame while it leaves. The primitive keeps the box and its backdrop
+ * mounted until their animation has finished and then drops them; an animation does not hold its
+ * last frame by default, so the backdrop could come back at full strength before that drop. */
 html[data-block="dashboard-4"] [data-slot="dialog-overlay"][data-closed],
 html[data-block="dashboard-4"] [data-slot="dialog-content"][data-closed] {
-  animation-duration: 200ms;
   animation-fill-mode: forwards;
 }
 
-/* The message at the top of the page. It drops in over 400 ms and leaves over 200 ms, as the
- * reference's message does; both durations were read from a recording of the reference. Its icon
- * stands a pixel higher and a pixel further from the text than the box's padding would put it. */
+/* The message at the top of the page. It drops in over 400 ms and leaves the same way, cut short:
+ * it is removed 200 ms after it starts, as the reference's message is. Both were read from a
+ * recording of the reference. */
 html[data-block="dashboard-4"] .d4-toast {
   position: fixed;
   top: 24px;
@@ -301,20 +294,22 @@ html[data-block="dashboard-4"] .d4-toast {
   z-index: 60;
   display: flex;
   align-items: center;
-  gap: 9px;
+  gap: 8px;
   width: 356px;
   margin-left: -178px;
-  padding: 7px 11px;
+  min-height: 56px;
+  padding: 7px 12px 8px;
+  font-family: ui-sans-serif, system-ui, sans-serif;
   border: 1px solid var(--border);
   border-radius: 10px;
   background: var(--popover);
   color: var(--foreground);
   box-shadow: var(--d4-toast-shadow);
-  animation: d4-toast-in 400ms cubic-bezier(0.21, 1.02, 0.73, 1) both;
+  animation: d4-toast-in 400ms ease;
 }
 
 html[data-block="dashboard-4"] .d4-toast-leaving {
-  animation: d4-toast-out 200ms ease-in both;
+  animation: d4-toast-out 400ms ease forwards;
 }
 
 @keyframes d4-toast-in {
@@ -334,7 +329,7 @@ html[data-block="dashboard-4"] .d4-toast-leaving {
     opacity: 1;
   }
   to {
-    transform: translateY(-12px);
+    transform: translateY(-100%);
     opacity: 0;
   }
 }

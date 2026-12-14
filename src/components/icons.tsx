@@ -69,6 +69,20 @@ export const BookOpenIcon: LucideIcon = React.forwardRef<SVGSVGElement, LucidePr
   }
 )
 
+/** "calendar": a pixel lower, with longer rings. */
+export const CalendarIcon: LucideIcon = React.forwardRef<SVGSVGElement, LucideProps>(
+  function CalendarIcon(props, ref) {
+    return <Outline ref={ref} d="M8 2v4M16 2v4M5 4h14a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2zM3 10h18" {...props} />
+  }
+)
+
+/** "calendar-days": the same older frame with its six days. */
+export const CalendarDaysIcon: LucideIcon = React.forwardRef<SVGSVGElement, LucideProps>(
+  function CalendarDaysIcon(props, ref) {
+    return <Outline ref={ref} d="M8 2v4M16 2v4M5 4h14a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2zM3 10h18M8 14h.01M12 14h.01M16 14h.01M8 18h.01M12 18h.01M16 18h.01" {...props} />
+  }
+)
+
 /** "circle-check": with a smaller check. */
 export const CircleCheckIcon: LucideIcon = React.forwardRef<SVGSVGElement, LucideProps>(
   function CircleCheckIcon(props, ref) {

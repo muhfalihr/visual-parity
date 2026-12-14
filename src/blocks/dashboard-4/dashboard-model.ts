@@ -7,8 +7,7 @@
  * selects and the filter menu do.
  */
 import {
-  BriefcaseIcon,
-  CalendarDaysIcon,
+  BriefcaseBusinessIcon,
   ClockIcon,
   CoffeeIcon,
   HashIcon,
@@ -20,6 +19,8 @@ import {
   VideoIcon,
   type LucideIcon,
 } from "lucide-react"
+
+import { CalendarDaysIcon } from "@/components/icons"
 
 /** A point of the chart: a day, or an hour of a day. */
 export interface ChartPoint {
@@ -60,6 +61,8 @@ export interface AgentVolume {
   /** The calls of the fourteen days that end on the week: the reference's figures, which are not
    * the week's calls times one share. */
   fortnight: number
+  /** The calls of the 28 days that end on the week, the reference's figures as well. */
+  month: number
   tone: Tone
   scope: AgentScope
 }
@@ -142,7 +145,7 @@ const HOURLY = [
   427, 287, 235, 235, 330, 620, 1244, 2565, 4632, 6275, 6885, 6817, 6276, 6520, 6859, 6732, 6077, 5046, 3876, 3000, 2408, 1794, 1177, 719,
   435, 285, 227, 226, 315, 600, 1204, 2476, 4498, 6127, 6735, 6682, 6147, 6365, 6701, 6590, 5957, 4956, 3814, 2951, 2365, 1769, 1169, 714,
   426, 278, 220, 218, 303, 573, 1148, 2365, 4322, 5924, 6539, 6504, 5980, 6188, 6520, 6424, 5820, 4855, 3735, 2888, 2316, 1731, 1143, 700,
-  405, 264, 209, 204, 278, 527, 1053, 2174, 3989, 5497, 6088, 6064, 5537, 5745, 5933, 6020, 5426, 4531, 3494, 2728, 2164, 1627, 1077, 664,
+  405, 264, 209, 204, 278, 527, 1053, 2174, 3989, 5497, 6088, 6064, 5527, 5741, 6040, 5927, 5426, 4531, 3494, 2728, 2164, 1627, 1077, 664,
   301, 189, 148, 146, 193, 372, 747, 1540, 2846, 3948, 4383, 4383, 4031, 4141, 4380, 4325, 3934, 3290, 2539, 1963, 1570, 1183, 784, 481,
   251, 155, 126, 126, 164, 306, 616, 1271, 2361, 3300, 3676, 3681, 3387, 3472, 3671, 3636, 3311, 2776, 2145, 1648, 1324, 995, 664, 395,
   414, 301, 221, 217, 294, 542, 1085, 2229, 4169, 5855, 6551, 6576, 6047, 6188, 6552, 6498, 5933, 4985, 3856, 2969, 2378, 1798, 1197, 741,
@@ -204,9 +207,9 @@ const week = (values: number[]): ChartPoint[] => values.map((value, day) => ({ l
 
 /** The six figures of the default view: a week of days, every agent, no filter. The series are
  * the reference's, point by point; the calls of the days add up to the 482,032 of the first tab,
- * the costs to its 207,732 credits and the LLM costs to its $46,342. The two averages were read
- * along the line of their charts (their shape) and set level with the figure the reference
- * writes for the second day in its tooltip and for the week in its tab. */
+ * the costs to its 207,732 credits and the LLM costs to its $46,342. The two averages
+ * were read along the line of their charts, level with the smallest and the largest figure the
+ * reference writes above them. */
 export const VOICE_CALLS_KPIS: KpiTab[] = [
   { label: "Calls", value: "482,032", format: whole, series: week(DAILY) },
   { label: "Avg. duration", value: "2:55", format: duration, series: week([176.1, 179, 179.8, 169.1, 172.9, 174.5, 174.5]) },
@@ -216,27 +219,27 @@ export const VOICE_CALLS_KPIS: KpiTab[] = [
     value: "0.43",
     unit: "credits",
     format: (value) => value.toFixed(2),
-    series: week([0.43251, 0.43998, 0.44202, 0.4141, 0.42494, 0.42906, 0.42859]),
+    series: week([0.43345, 0.44064, 0.44283, 0.41545, 0.42597, 0.43004, 0.42959]),
   },
   { label: "Total LLM cost", value: "$46,342", format: (value) => `$${whole(value)}`, series: week([7821, 7774, 7591, 6645, 4910, 4163, 7438]) },
   {
     label: "Avg. LLM cost",
     value: "$0.096",
     format: (value) => `$${value.toFixed(3)}`,
-    series: week([0.09649, 0.098, 0.09844, 0.09268, 0.09495, 0.09577, 0.09567]),
+    series: week([0.09648, 0.09798, 0.09844, 0.09268, 0.09493, 0.09576, 0.09566]),
   },
 ]
 
-/** The calls of the agents add up to the calls of the week (482,032) and to those of the fourteen
- * days (949,558), team by team. */
+/** The calls of the agents add up to the calls of the week (482,032), of the fourteen days
+ * (949,558) and of the 28 days (1,863,847). */
 export const VOICE_CALLS_AGENTS: AgentVolume[] = [
-  { name: "Docs Support Agent", calls: 190241, business: 144232, fortnight: 372201, tone: "blue", scope: "support" },
-  { name: "Website Agent", calls: 114921, business: 89671, fortnight: 228196, tone: "purple", scope: "sales" },
-  { name: "Billing Triage Agent", calls: 53908, business: 40874, fortnight: 105433, tone: "amber", scope: "support" },
-  { name: "Acme Co.", calls: 34656, business: 27039, fortnight: 69157, tone: "green", scope: "sales" },
-  { name: "Store Assistant", calls: 32024, business: 24987, fortnight: 62937, tone: "red", scope: "sales" },
-  { name: "Onboarding Coach v2.4 Advanced", calls: 29591, business: 22435, fortnight: 59021, tone: "cyan", scope: "support" },
-  { name: "Returns Concierge Agent", calls: 26691, business: 20237, fortnight: 52613, tone: "indigo", scope: "support" },
+  { name: "Docs Support Agent", calls: 190241, business: 144232, fortnight: 372201, month: 732188, tone: "blue", scope: "support" },
+  { name: "Website Agent", calls: 114921, business: 89671, fortnight: 228196, month: 446822, tone: "purple", scope: "sales" },
+  { name: "Billing Triage Agent", calls: 53908, business: 40874, fortnight: 105433, month: 206555, tone: "amber", scope: "support" },
+  { name: "Acme Co.", calls: 34656, business: 27039, fortnight: 69157, month: 135866, tone: "green", scope: "sales" },
+  { name: "Store Assistant", calls: 32024, business: 24987, fortnight: 62937, month: 123702, tone: "red", scope: "sales" },
+  { name: "Onboarding Coach v2.4 Advanced", calls: 29591, business: 22435, fortnight: 59021, month: 115452, tone: "cyan", scope: "support" },
+  { name: "Returns Concierge Agent", calls: 26691, business: 20237, fortnight: 52613, month: 103262, tone: "indigo", scope: "support" },
 ]
 
 /** The share of the working hours in the calls of a team. */
@@ -287,7 +290,7 @@ export const FILTER_GROUPS: FilterGroup[] = [
     label: "Days",
     options: [
       { value: "all-days", label: "All Days", icon: CalendarDaysIcon },
-      { value: "weekdays", label: "Weekdays", icon: BriefcaseIcon },
+      { value: "weekdays", label: "Weekdays", icon: BriefcaseBusinessIcon },
       { value: "weekends", label: "Weekends", icon: CoffeeIcon },
     ],
   },
@@ -436,8 +439,8 @@ export function callView(kpis: KpiTab[], agents: AgentVolume[], filters: CallFil
       ]
 
   // the calls of the agents of the scope: the working hours and the kind of day cut them by the
-  // share they have in the agent's team; a longer range has its own figures for fourteen days and
-  // takes the week's shares for twenty-eight
+  // share they have in the agent's team; the longer ranges have
+  // figures of their own
   const shown = agents
     .filter((agent) => scope === "all" || agent.scope === scope)
     .map((agent) => {
@@ -445,9 +448,10 @@ export function callView(kpis: KpiTab[], agents: AgentVolume[], filters: CallFil
       const byHours = hours === "business" ? business : hours === "after" ? 1 - business : 1
       const weekend = team[agent.scope].calls.filter((_, day) => isWeekend(day) === (days === "weekends"))
       const byDays = days ? total(weekend) / total(team[agent.scope].calls) : 1
-      const rangeShare = filters.range === "7d" ? 1 : filters.range === "14d" ? agent.fortnight / agent.calls : total(MONTH_CALLS) / total(DAILY)
+      const rangeShare = filters.range === "7d" ? 1 : filters.range === "14d" ? agent.fortnight / agent.calls : agent.month / agent.calls
       return { ...agent, calls: Math.round(agent.calls * byHours * byDays * rangeShare) }
     })
+    .sort((a, b) => b.calls - a.calls)
   return { kpis: tabs, calls, agents: shown }
 }
 

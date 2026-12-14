@@ -165,7 +165,7 @@ function CallsTooltip({
         <span className="flex-1 text-muted-foreground">{payload?.[0]?.name}</span>
         {/* thirteen pixels from the label, as in the reference; the tooltip grows with both, and
          * its figures are as wide one as another, so that a day of narrow digits is no narrower */}
-        <span className="ml-[7px] tabular-nums">{format(point.value)}</span>
+        <span className="ml-[7px] font-semibold tabular-nums">{format(point.value)}</span>
       </div>
     </div>
   )
@@ -208,20 +208,18 @@ export function CallsChart({ points, name, format, smooth, area }: CallsChartPro
         </defs>
         <CartesianGrid vertical={false} stroke="var(--d4-grid)" strokeDasharray="3 3" />
         {/* a point scale spreads the points from the left edge of the plot to its right one; of an
-         * hourly chart only the first hour of a day gets a label; of a longer range a day is
-         * left out when its label would come within 4.3 pixels of the one before: the gap the
-         * reference keeps between "30 Jul" and "31 Jul", more than the one before "10 Aug" */}
+         * hourly chart only the first hour of a day gets a label; a day is left out when its label
+         * would come too near the one before, but never the first or the last one */}
         <XAxis
           dataKey="label"
           scale="point"
           axisLine={false}
           tickLine={false}
-          interval={dayTicks.length ? 0 : points.length > 14 ? "preserveStartEnd" : 0}
+          interval={dayTicks.length ? 0 : "preserveStartEnd"}
           ticks={dayTicks.length ? dayTicks : undefined}
           tickFormatter={(label) => tickOf.get(label) ?? label}
-          minTickGap={4.3}
           tick={<DayTick edges={[points[0].label, points.at(-1)!.label]} />}
-          tickMargin={13.6}
+          tickMargin={14}
           tickSize={0}
           height={38}
         />

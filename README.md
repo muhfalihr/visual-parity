@@ -13,7 +13,7 @@ Replika visual blok antarmuka dari katalog ReUI, ditulis ulang dari nol dengan k
 | #3 | Navbar — Editor Action Bar | `navbar-13` | selesai, kedua tema terukur: 0.000 di semua ukuran | [navbar-13.md](docs/navbar-13.md) |
 | #4 | Navbar — Marketing Mega Menu | `navbar-12` | selesai, tema gelap, keadaan pointer/fokus/keyboard dan animasi terukur | [navbar-12.md](docs/navbar-12.md) |
 | #5 | Auth — Invite-Only Sign-In | `auth-19` | selesai, kedua tema terukur: 0.000 di luar isi yang diganti | [auth-19.md](docs/auth-19.md) |
-| #5 (antrean lama) | Dashboard — Voice Agent Calls | `dashboard-4` | selesai, tema gelap dan terang, 144 keadaan pointer/keyboard dan waktu animasi terukur | [dashboard-4.md](docs/dashboard-4.md) |
+| #5 (antrean lama) | Dashboard — Voice Agent Calls | `dashboard-4` | selesai, tema gelap dan terang, 59 keadaan dan 54 langkah keyboard per tema serta waktu animasi terukur | [dashboard-4.md](docs/dashboard-4.md) |
 | #6 | AI Agents Console | `app-shell-10` | tema gelap dan terang, sidebar lipat, laci seluler, pencarian, notifikasi, keyboard dan animasi terukur | [app-shell-10.md](docs/app-shell-10.md) |
 | #7 | Live Run Feed | `agent-activity-2` | selesai, kedua tema terukur: 26 keadaan pointer, 19 langkah keyboard, dan gerak notifikasi | [agent-activity-2.md](docs/agent-activity-2.md) |
 | #8 | Approval Run Console | `agent-activity-1` | selesai, kedua tema terukur: 32 keadaan pointer, 16 langkah keyboard, dan gerak notifikasi | [agent-activity-1.md](docs/agent-activity-1.md) |
@@ -73,8 +73,8 @@ Kolom terakhir hanya diisi untuk halaman yang pemetaannya sudah putus. Cadangan 
 | lucide-react | ikon |
 | Recharts | grafik garis dengan isi arsir di `dashboard-4` |
 | Shiki | pewarna contoh kode di `profile-10`, dengan mesin regex JavaScript; tata bahasa diambil per bahasa |
-| Geist dan Geist Mono (`@fontsource-variable/geist`, `@fontsource-variable/geist-mono`) | huruf blok-blok lama dan teks monospace, disajikan dari paket npm |
-| Inter (`@fontsource-variable/inter`) | huruf referensi `app-shell-10`, `navbar-12`, `agent-activity-5`, `settings-4`, `settings-16`, `dialog-6`, `profile-10`, `profile-8`, `stats-11`, `settings-9`, `sheet-7`, `timeline-4`, `solution-files-1`, `navbar-5`, dan `sheet-3` |
+| Geist dan Geist Mono (`@fontsource-variable/geist`, `@fontsource-variable/geist-mono`) | Geist adalah huruf token umum di `src/index.css`; tidak ada blok yang memakainya lagi. Geist Mono sudah tidak dipakai |
+| Inter (`@fontsource-variable/inter`) | huruf semua blok replika, sama dengan referensinya |
 | oxlint | lint |
 
 ## Menjalankan
@@ -111,6 +111,14 @@ Syarat ini berlaku untuk semua blok, juga bila dokumen bloknya tidak menyebutnya
 > - Dari luar hanya judul dan beberapa teks contoh yang bisa diganti, misalnya nama layanan atau nomor tiket.
 > - Hanya keputusan Approve, Revise, dan Deny yang dikirim ke kode pemakai, lewat `onDecision`. Pause, Resume, dan Restart belum memberi tahu kode pemakai.
 > - Menyambungkannya ke agen sungguhan berarti mengubah isi komponennya, supaya daftar langkah dan statusnya bisa diisi dari luar. Itu belum dikerjakan.
+
+> [!NOTE]
+> **Pilihan rentang waktu dan filter di `dashboard-4` menghitung angka dengan rumus contoh, jadi data asli bisa tampil dengan angka yang keliru.**
+>
+> - Angka, agen, koneksi, dan jumlah panggilan aktif bisa diisi dari luar lewat `kpis`, `agents`, `integrations`, dan `header`. Tampilan awalnya (`Last 7 days`, `Daily`, `All agents`, tanpa filter) memakai isi itu apa adanya.
+> - Begitu pemakai memilih `Last 28 days`, `Hourly`, tim `Support`, atau `Business Hours`, blok ini tidak meminta data baru. `callView` di `dashboard-model.ts` menghitung angkanya sendiri dari data contoh yang tertanam di sana, sebagian dari pangsa perkiraan.
+> - Kode pemakai juga tidak diberi tahu saat pilihan itu berubah, atau saat koneksi diputus atau disambungkan lewat `Disconnect`, `Reconnect`, dan `Undo`.
+> - Akibatnya dasbor bisa terlihat benar padahal angkanya bukan data asli. Sebelum dipakai dengan data asli, perubahan filter dan koneksi perlu dikirim ke kode pemakai, dan angkanya diisi dari sana. Itu belum dikerjakan.
 
 ## Struktur
 
@@ -171,7 +179,7 @@ Materi riset (tangkapan layar referensi, gambar pemasaran, unduhan font) disimpa
 
 ## Keterbatasan
 
-- **Blok lama masih memakai huruf yang belum tentu benar.** Dengan jenis huruf, ukuran, bobot, dan posisi yang tepat, kotak teks bernilai 0.000–0.01: begitu hasilnya di `navbar-12`, `settings-16`, dan `dialog-6`, yang memakai Inter. `navbar-12` semula memakai Geist dengan ukuran pecahan dan panelnya berhenti di 4.163; dengan Inter 14px dan 12px nilainya 0.000. `agent-activity-1` dan `agent-activity-2` juga sudah diganti ke Inter. Blok yang masih memakai Geist (`dashboard-4`) belum diuji ulang dengan Inter, jadi selisih teks di dokumennya mungkin berasal dari jenis hurufnya, bukan dari cara peramban menggambar huruf.
+- **Semua blok kini memakai Inter.** Blok lama semula memakai Geist dengan ukuran pecahan, dan selisih teksnya berhenti di 2–4. Dengan jenis huruf, ukuran, bobot, dan posisi yang tepat, kotak teks bernilai 0.000–0.01. `dashboard-4` adalah yang terakhir diganti; sesudah itu seluruh halamannya turun dari 1.311 ke 0.101 pada 1440×1140, tema gelap.
 - **Referensi hanya ada untuk keadaan yang bisa dicapai dengan pointer dan keyboard.** Pratinjau publik dibaca sebagai piksel saja: tangkapan layar pada beberapa ukuran, lalu dengan pointer di atas tiap kontrol, sesudah ditekan, dengan fokus keyboard, dan dengan tombol yang ditekan di dalamnya, dengan mengirim event mouse dan tombol dan tidak membaca apa pun dari halamannya. Pratinjau ikut skema warna sistem, jadi tema terang diukur dengan cara yang sama setelah browser diminta melaporkan skema terang. Keadaan yang tidak bisa dicapai begitu diperiksa benar secara fungsi dan tidak diberi angka.
 - **Angka teks berlaku untuk mesin pengukurnya.** Rasteriser tiap sistem berbeda: halaman yang sama bernilai 0,650 di Windows dan 0,672 di Chromium Linux. Tata letak dan wilayah tanpa teks tidak terpengaruh.
 - **Referensi tidak disertakan.** Tangkapan layar referensi tidak di-commit, jadi angka di `docs/` baru bisa diulang setelah tangkapan layar itu diambil sendiri dari pratinjau publik; caranya ditulis di dokumen tiap blok.

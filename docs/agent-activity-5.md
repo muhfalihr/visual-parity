@@ -149,27 +149,22 @@ Hurufnya **Inter**, bukan Geist seperti blok lain. Buktinya: dengan Geist, teks 
 
 ### Tema terang
 
-| Wilayah pada thumbnail 1080×720 | Gelap (kontrol) | Terang |
+Pratinjau publik ikut skema warna sistem, jadi tema terang diukur langsung terhadapnya, dengan cara yang sama seperti tema gelap. Angka lama yang berasal dari thumbnail tidak dipakai lagi.
+
+| Seluruh gambar | Terang | Gelap |
 | --- | ---: | ---: |
-| Seluruh gambar | 1.267 | 0.395 |
-| Kartu 288,48,504,303 | 2.346 | 1.981 |
-| Kepala 400,53,200,18 | 1.442 | 1.178 |
-| Bidang panel 640,90,90,180 | 0.016 | 0.009 |
-| Kaki 520,318,60,30 | 0.167 | 0.243 |
-| Perintah 319,102,255,14 | 21.233 | 19.438 |
+| 1440×1000 | 0.005 | 0.006 |
+| 1024×1000 | 0.006 | 0.008 |
+| 768×1000 | 0.009 | 0.010 |
+| 390×1000 | 0.022 | 0.023 |
 
-Teks perintah di thumbnail memakai huruf monospace lain yang lebih lebar, pada kedua tema.
+Selisih kedua tema hampir sama karena asalnya sama: huruf dan isi yang sengaja diganti.
 
-| Warna dasar | Thumbnail | Build |
-| --- | --- | --- |
-| Halaman 10,10 | #ffffff | #ffffff |
-| Kepala 600,60 dan kaki 600,333 | #fafafa | #fafafa |
-| Badge Done | #e6fbf4 | #e6f8f2 |
-| Badge Failed | #fde5e4 | #fce6e6 |
-| Badge Skipped | #fef8e3 | #fdf8e6 |
-| Badge Completed with issues | #faf4e1 | #f9f3e2 |
+Pointer di atas tiap kontrol dan klik pada kontrol yang berbeda menghasilkan 16 keadaan terang di 1440×1000. Dinilai sebagai perubahan terhadap halaman diam, kotak 24 px terburuk bernilai 2.3 dan tidak ada yang melewati batas 8. Enam langkah Tab pertama juga dibandingkan. Di langkah Tab pertama referensi belum menyorot tombol menu karena ikonnya masih dimuat, jadi urutannya terpaut satu langkah di rekaman ini.
 
-Sorotan, menu, pesan, dan badge Retrying di tema terang tidak punya referensi.
+Yang dibetulkan setelah diukur langsung: garis tepi lencana 15% (dulu 10%).
+
+Untuk mengulang, ikuti [langkah 7 QA visual](../README.md#qa-visual) dan tunggu 4,5 detik sebelum mengambil gambar.
 
 ### Mengulang pengukuran
 
@@ -199,8 +194,6 @@ await page.wait(700)
 await page.screenshot("retrying.png")
 await page.close()
 ```
-
-Thumbnail terang diambil pada 1440×960 skala 2, lalu dikecilkan dengan `tools/shrink.mjs` ke 1080x720.
 
 ## Keterbatasan blok ini
 

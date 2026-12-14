@@ -125,30 +125,22 @@ Tampilan yang terbaca di referensi dan dihasilkan model tanpa selisih: 7 hari 48
 
 ### Tema terang
 
-Tema terang tidak punya tangkapan berukuran penuh, hanya thumbnail publik 1080×720 (tangkapan 1440×960 pada skala 2 yang diperkecil). Replika diperkecil dengan cara yang sama, dan thumbnail gelapnya dinilai terhadap replika gelap sebagai pembanding, supaya terlihat berapa selisih yang berasal dari pengecilan dan dari teks thumbnail itu sendiri.
+Pratinjau publik ikut skema warna sistem, jadi tema terang diukur langsung terhadapnya, dengan cara yang sama seperti tema gelap. Angka lama yang berasal dari thumbnail tidak dipakai lagi.
 
-| Wilayah | Thumbnail terang / replika terang | Thumbnail gelap / replika gelap (pembanding) |
-| --- | --- | --- |
-| Seluruh gambar | 1.828 | 1.661 |
-| Judul dan pil | 1.964 | 2.039 |
-| Bilah alat | 4.072 | 4.232 |
-| Enam angka | 4.265 | 4.583 |
-| Grafik | 1.314 | 0.864 |
-| Dua kartu | 3.717 | 3.694 |
+| Seluruh gambar | Terang | Gelap |
+| --- | ---: | ---: |
+| 1440×1000 | 1.196 | 1.152 |
+| 1024×1000 | 1.676 | 1.619 |
+| 768×1000 | 1.358 | 1.290 |
+| 390×1000 | 1.785 | 1.789 |
 
-Tema terang bernilai setinggi pembandingnya di mana-mana kecuali di grafiknya (1,314 terhadap 0,864). Warna bidang datarnya:
+Selisih kedua tema hampir sama karena asalnya sama: huruf dan isi yang sengaja diganti.
 
-| Bidang | Thumbnail terang | Replika terang |
-| --- | --- | --- |
-| Halaman | `#ffffff` | `#ffffff` |
-| Kartu panel | `#ffffff` | `#ffffff` |
-| Kartu bawah | `#fafafa` | `#fafafa` |
-| Tab terpilih | `#f7f7f7` | `#f7f7f7` |
-| Tab lain, pemicu `Calls` | `#f9f9f9`–`#fafafa` | `#fafafa` |
-| Bidang grafik dengan arsirnya | `#f4f7ff`–`#f7fbff` | `#f2f6fe`–`#fafbff` |
-| Bilah agen pertama | `#cbdef5`–`#cdddf5` | `#cbddf8` |
+Pointer di atas tiap kontrol dan klik pada kontrol yang berbeda menghasilkan 30 keadaan terang di 1440×1000. Dinilai sebagai perubahan terhadap halaman diam, kotak 24 px terburuk bernilai 6.2 dan tidak ada yang melewati batas 8. Enam langkah Tab pertama juga dibandingkan, dan warna cincin fokusnya sama. Rekaman keadaan menangkap grafik di tengah animasinya, jadi arsirnya bisa terpaut beberapa frame. Warna tombol filter yang sedang aktif tidak terbaca: di referensi pilihannya tidak berhasil dipasang lewat keyboard.
 
-Selisihnya paling banyak tiga tingkat per kanal pada tema terang; pada pembanding gelap arsiran grafik dan bilah agen berbeda empat tingkat di kanal birunya. Itu derau pemampatan WebP pada thumbnail: pada tangkapan berukuran penuh 1440×1140, yang tidak dimampatkan, arsiran dan bilah yang sama berselisih paling banyak dua tingkat (`#171e2c` terhadap `#171d2a` di (800, 573), `#273853` terhadap `#263853` di (373, 808)).
+Yang dibetulkan setelah diukur langsung: garis dan tepi tombol `#e5e5e5`, celah dan bayangan di sekeliling kotak putih di dalam kartu, isi dan sorotan menu `#f5f5f5`, sorotan tab `#f8f8f8`, warna bilah agen 20%, lencana Live, bayangan pesan, ikon berhasil `#00bc7d`, dan cincin fokus.
+
+Untuk mengulang, ikuti [langkah 7 QA visual](../README.md#qa-visual) dan tunggu 4,5 detik sebelum mengambil gambar. Warna merah agen terakhir menjadi `#ff2056` di kedua tema.
 
 ### Mengulang pengukuran
 
@@ -195,27 +187,10 @@ Jalur keyboard: `Tab` dua puluh enam kali, lalu urutan `Tab;Enter;ArrowDown;Arro
 
 Waktu animasi dibaca dari *frame* `Page.screencastFrame` (60 per detik): satu event dikirim, lalu satu piksel per bidang diikuti dari *frame* ke *frame* (latar kotak pilihan di (150, 108), menu `Configure` di (1150, 110), tombol `Confirm` di (797, 621) dan latar di (400, 900), toast di (800, 30)), atau tepi sesuatu yang bergerak (tepi bawah toast di kolom 800, tepi atas tooltip di kolom 200–320 di dalam bidang grafik, tepi kirinya pada baris 425–475). Yang berubah di seluruh halaman dari satu *frame* ke berikutnya menunjukkan apa yang masih dilukis: arsiran grafik dibaca sebagai piksel paling kanan di atas kartu bawah yang berubah dari *frame* sebelumnya, setelah `c:433,150` (klik tab), `c:393,84;w:600;c:393,121` (`Hourly`) atau `c:1240,84;w:600;c:1220,202` (`Smooth Line`), dengan 2300ms untuk menunggu sapuan selesai. Untuk tooltip, posisi tiap *frame* dinormalkan ke 0–1 lalu dicari kurva CSS yang rata-rata selisihnya paling kecil. Rekaman replika diambil dari build: di server pengembangan popup dan dialognya terlukis puluhan milidetik lebih lambat.
 
-Tema terang:
-
-```bash
-node tools/read-image.mjs dashboard-4-light.webp thumbnail-terang.png   # thumbnail publik, diubah ke PNG; begitu juga -dark.webp
-node tools/shot.mjs "http://localhost:4173/?theme=light&bare=1#/dashboard-4" replika-terang@2x.png --size 1440x960 --scale 2 --wait 3500
-node tools/shrink.mjs replika-terang@2x.png replika-terang-kecil.png 1080x720
-node tools/diff.mjs thumbnail-terang.png replika-terang-kecil.png seluruh=0,0,1080,720 header=108,10,864,33 toolbar=108,46,864,34 tabs=108,84,864,56 panel=108,140,864,389 kartu=108,538,864,182
-# pembandingnya: tema gelap dengan `?theme=dark` diperlakukan sama (thumbnail-gelap.png, replika-gelap-kecil.png), lalu diff yang sama
-# halaman, kartu panel, kartu bawah, tab terpilih, tab lain, pilihan Calls, arsiran grafik (dua titik), bilah agen pertama (dua titik)
-node tools/png.mjs sample thumbnail-terang.png 20,300 115,300 300,548 150,112 300,112 480,560 600,430 700,458 280,606 400,606
-node tools/png.mjs sample replika-terang-kecil.png 20,300 115,300 300,548 150,112 300,112 480,560 600,430 700,458 280,606 400,606
-# arsiran dan bilah yang sama tanpa pemampatan, tema gelap, ukuran penuh
-node tools/png.mjs sample referensi-1440x1140.png 800,573 373,808
-node tools/png.mjs sample replika-1440x1140.png 800,573 373,808
-```
-
 ## Keterbatasan blok ini
 
 - **Sisa selisih teks adalah cara rasteriser menggambar glyph, bukan ukuran, bobot, atau posisinya** (lihat [Keterbatasan](../README.md#keterbatasan)). Di blok ini terbesar pada judul (12.833 di 390px) dan pada baris tab serta bilah alat (2.9–3.8), yang penuh teks kecil abu-abu.
 - **Logo koneksi diganti.** OpenAI, Slack, Google Meet, dan Zoom digambar dengan ikon Lucide seukuran logo mereka (`Sparkles`, `Hash`, `Video`, `MonitorPlay`); `Voice Gateway` memakai ikon jaringan di dalam kotak bergaris kecil, seperti referensi. Ikon corong pemicu `1 Filter` kira-kira 1,5px lebih lebar di referensi.
-- **Tema terang hanya terukur dari thumbnail** 1080×720: selisih per wilayah dan warna bidang datarnya ada di bagian Tema terang, tetapi hover, garis, ring fokus, dan animasinya tidak punya pembanding dan hanya mengikuti token tema terang.
 - **Tangkapan keadaan referensi adalah *frame* rekaman**: teks 11–12px di dalamnya kabur, dan tangkapan diamnya diambil sebelum logo koneksi dimuat. Karena itu keadaan dinilai per blok sebagai perubahan terhadap tangkapan diam, dan label `1 Filter` serta logo selalu tersisa.
 - **Penutupan dialog referensi tidak terbaca di peramban headless**: setelah `Cancel` atau `Confirm` halaman tetap menampilkan latar yang meredup sampai pointer bergerak, dan dengan `Escape` pun tidak ada *frame* yang dilukis. Waktu penutupan replika (200ms) karena itu tidak punya pembanding.
 - **Tampilan yang diturunkan** (tim × filter, 28 hari per agen, dua filter sekaligus) tidak pernah terlihat di referensi dan hanya dijamin jumlahnya: angka 14 hari `Business Hours` berselisih di digit terakhirnya.

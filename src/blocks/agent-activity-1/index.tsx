@@ -14,10 +14,10 @@ export interface ApprovalRunConsoleProps {
 
 const tones = {
   plain: "text-foreground bg-(--console-badge) ring-border",
-  green: "bg-emerald-500/15 dark:bg-[#132f26] dark:ring-[#0e523b] text-emerald-500 ring-emerald-500/25",
-  violet: "bg-violet-500/15 dark:bg-[#281f3a] dark:ring-[#412b6d] text-violet-500 ring-violet-500/25",
-  red: "bg-red-400/15 dark:bg-[#392222] dark:ring-[#6b3233] text-red-400 ring-red-400/25",
-  amber: "bg-amber-500/15 dark:bg-[#372e13] dark:ring-[#654e0e] text-amber-500 ring-amber-500/25",
+  green: "bg-emerald-500/10 text-emerald-900 ring-emerald-500/15 dark:bg-[#132f26] dark:ring-[#0e523b] dark:text-emerald-500",
+  violet: "bg-[#8e51ff]/10 text-violet-900 ring-[#8e51ff]/15 dark:bg-[#281f3a] dark:ring-[#412b6d] dark:text-violet-500",
+  red: "bg-[#e7000b]/10 text-red-800 ring-[#e7000b]/15 dark:bg-[#392222] dark:ring-[#6b3233] dark:text-red-400",
+  amber: "bg-yellow-500/10 text-yellow-900 ring-yellow-500/15 dark:bg-[#372e13] dark:ring-[#654e0e] dark:text-amber-500",
 }
 const button = "text-[13.25px] leading-5"
 const surface = "border-y dark:border-[#343535] bg-neutral-50 dark:bg-[#1e1e1e]"
@@ -87,8 +87,8 @@ function Row({ step, current, done, paused, progress, options, notify, children 
   return (
     <li className={"group/row flex gap-2 px-4 " + (current ? surface + " py-2.5 max-sm:has-[form]:-mb-px" : options.compact ? "py-1" : "py-2")}>
       {done || current || gate
-        ? <Icon key={done ? "done" : "ongoing"} className={"approval-icon mt-0.5 size-4 shrink-0 " + (gate ? step.tag ? "text-red-400" : "text-emerald-500" :
-          running ? paused ? "text-foreground" : "text-foreground motion-safe:animate-spin" : failed ? "text-red-400" : "")} />
+        ? <Icon key={done ? "done" : "ongoing"} className={"approval-icon mt-0.5 size-4 shrink-0 " + (gate ? step.tag ? "text-[#e7000b] dark:text-red-400" : "text-emerald-500" :
+          running ? paused ? "text-foreground" : "text-foreground motion-safe:animate-spin" : failed ? "text-[#e7000b] dark:text-red-400" : "")} />
         : <span className="mt-0.5 size-4 shrink-0 rounded-full border border-dashed border-muted-foreground" />}
       <div className="min-w-0 flex-1">
         <div className="group flex items-center gap-x-2 max-sm:flex-wrap">
@@ -110,7 +110,7 @@ function Row({ step, current, done, paused, progress, options, notify, children 
         </div>
         {done && note && <p className="mt-0.5 max-sm:pr-6">{note}</p>}
         {current && children}
-        {running && <div role="progressbar" aria-label={step.task} aria-valuenow={progress} className="mt-2 h-1 overflow-hidden rounded-full bg-primary/10">
+        {running && <div role="progressbar" aria-label={step.task} aria-valuenow={progress} className="mt-2 h-1 overflow-hidden rounded-full bg-neutral-200 dark:bg-primary/10">
           <div className="h-full bg-primary transition-transform" style={{ transform: "translateX(" + (progress - 100) + "%)" }} />
         </div>}
       </div>

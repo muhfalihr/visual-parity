@@ -33,6 +33,27 @@ Tipografi yang terukur:
 
 Bobot 430, 450 dan 565 adalah angka yang paling pas dengan referensi, bukan nilai bulat.
 
+### Tema terang
+
+Pratinjau publik ikut skema warna sistem, jadi tema terang diukur langsung terhadapnya, dengan cara yang sama seperti tema gelap. Angka lama yang berasal dari thumbnail tidak dipakai lagi.
+
+| Seluruh gambar | Terang | Gelap |
+| --- | ---: | ---: |
+| 1440×1000 | 0.448 | 0.387 |
+| 1024×1000 | 0.726 | 0.748 |
+| 768×1000 | 0.925 | 0.929 |
+| 390×1000 | 0.722 | 1.118 |
+
+Selisih kedua tema hampir sama karena asalnya sama: huruf dan isi yang sengaja diganti.
+
+Pointer di atas tiap kontrol dan klik pada kontrol yang berbeda menghasilkan 33 keadaan terang di 1440×1000. Dinilai sebagai perubahan terhadap halaman diam, 22 keadaan ada di bawah batas 8 dan 11 melewatinya, dengan nilai tertinggi 19.0. Tujuh di antaranya klik pada baris: di replika baris yang diklik menjadi baris aktif, di referensi sorotan tetap di Overview. Empat lainnya di baris nama workspace, yang susunannya memang berbeda (lihat [Keterbatasan blok ini](#keterbatasan-blok-ini)). Enam langkah Tab pertama juga dibandingkan, dan warna cincin fokusnya sama.
+
+Yang dibetulkan setelah diukur langsung: sidebar `#fcfcfc`, panel `#fdfdfd`, garis `#e5e5e5`, lencana angka 14, label Prod dan US-East tanpa isi, bayangan kartu pengguna, cincin fokus, dan latar sorotan `#f0f0f0`.
+
+Untuk mengulang, ikuti [langkah 7 QA visual](../README.md#qa-visual) dan tunggu 4,5 detik sebelum mengambil gambar.
+
+Warna sorotan ikut dibetulkan di tema gelap: `#1f1f1f` di baris sidebar, dan kartu pengguna tidak lagi berubah saat disentuh.
+
 ### Mengulang pengukuran
 
 Tangkapan layar referensi tidak disertakan di repositori (lihat [Batas pengerjaan](../README.md#batas-pengerjaan-clean-room)). Ambil sendiri dari pratinjau publik `reui.io/preview/base/app-shell-1` pada 1440×900, tema gelap, lalu:
@@ -46,7 +67,8 @@ node tools/diff.mjs referensi.png replika.png sidebar=0,0,256,900 main=256,0,118
 ## Keterbatasan blok ini
 
 - **Sisa selisih sidebar adalah rasterisasi huruf.** Referensi tampak dirender dengan posisi glyph sub-piksel; pada Windows dengan zoom 100% Chrome membulatkan posisi glyph ke piksel bulat. Ukuran, bobot (tinta total dalam ±3%), dan posisi teks sama, tetapi tepi glyph berbeda sub-piksel, dan label di depan chip tag terukur 1px lebih lebar di referensi sehingga chipnya bergeser 1px. Ini tidak bisa diubah lewat CSS.
-- **Tema terang dan keadaan terlipat tidak punya referensi.** Tangkapan layar publik hanya memperlihatkan tema gelap dalam keadaan terbuka. Nilai tema terang adalah perkiraan; rail, flyout, menu, dan drawer hanya diperiksa benar secara fungsi.
+- **Menu di atas sidebar belum sesuai referensi.** Di referensi seluruh baris nama workspace adalah satu tombol yang membuka daftar workspace, dan titik tiganya bagian dari tombol itu. Di replika titik tiga adalah tombol terpisah dengan menu lain (Rename workspace, Workspace settings, Invite members, Collapse sidebar). Daftar workspace di referensi ditutup dengan `New Workspace` dan keterangannya, di replika dengan `Create workspace` saja. Berlaku di kedua tema.
+- **Keadaan terlipat belum diukur.** Rail, flyout, menu, dan drawer hanya diperiksa benar secara fungsi.
 - **Ada isi yang sengaja diganti**: wordmark, avatar (inisial, bukan foto), nama user, dan workspace.
 
 ## Memakai shell sebagai komponen

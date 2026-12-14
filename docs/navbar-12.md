@@ -76,18 +76,22 @@ Versi pertama blok ini memakai Geist dengan ukuran pecahan (14.4px, 14.25px, 12.
 
 ### Tema terang
 
-Tema terang tidak punya tangkapan berukuran penuh, hanya thumbnail publik 1080×720, dan thumbnail ini menunjukkan **versi yang lebih lama dari blok ini**: barnya letaknya lebih rendah di halaman dan kartunya bidang pekat bergaris tipis, bukan garis putus. Karena itu hanya warna bidang datarnya yang diambil. Thumbnail gelap pasangannya menunjukkan seberapa tepat warna thumbnail: bidang datar bergeser satu tingkat luma ke arah mana pun (tombol `#e4e4e4` untuk `#e5e5e5`, halaman `#111111` untuk `#121212`).
+Pratinjau publik ikut skema warna sistem, jadi tema terang diukur langsung terhadapnya, dengan cara yang sama seperti tema gelap. Angka lama yang berasal dari thumbnail tidak dipakai lagi.
 
-| Bidang | Thumbnail terang | Replika terang |
-| --- | --- | --- |
-| Halaman dan bar | `#ffffff` | `#ffffff` |
-| Kartu | `#fdfdfd` | `#fdfdfd` |
-| Tombol | `#151515`–`#171717` | `#171717` |
-| Tile merek | `#111111`–`#1a1a1a` | `#171717` |
-| Teks tombol | `#ffffff` | `#ffffff` |
-| Teks label | `#000000` | `#000000` |
+| Seluruh gambar | Terang | Gelap |
+| --- | ---: | ---: |
+| 1440×1000 | 0.034 | 0.030 |
+| 1024×1000 | 0.046 | 0.041 |
+| 768×1000 | 0.060 | 0.055 |
+| 390×1000 | 0.062 | 0.048 |
 
-Tile dan tombol memakai satu token (`--primary`), jadi keduanya `#171717`. Rentang thumbnail adalah derau kompresinya sendiri (satu tingkat luma ke arah mana pun), bukan warna yang berbeda. Warna hover dan garis tema terang tidak terbaca dari thumbnail dan mengikuti primitifnya (`--muted`, `--border`).
+Selisih kedua tema hampir sama karena asalnya sama: huruf dan isi yang sengaja diganti.
+
+Pointer di atas tiap kontrol dan klik pada kontrol yang berbeda menghasilkan 8 keadaan terang di 1440×1000. Dinilai sebagai perubahan terhadap halaman diam, kotak 24 px terburuk bernilai 3.4 dan tidak ada yang melewati batas 8. Enam langkah Tab pertama juga dibandingkan, dan warna cincin fokusnya sama.
+
+Yang dibetulkan setelah diukur langsung: garis bawah bar dan pemisah `#e5e5e5` (dulu `#e7e7e7` dan `#f0f0f0`) dan cincin fokus `#a1a1a1`.
+
+Untuk mengulang, ikuti [langkah 7 QA visual](../README.md#qa-visual) dan tunggu 4,5 detik sebelum mengambil gambar.
 
 ### Mengulang pengukuran
 
@@ -134,20 +138,9 @@ Entri yang disentuh: buka menu dengan klik pemicunya, letakkan pointer di ujung 
 
 Satu tangkapan kadang keluar sebelum peramban selesai melukis satu pita halaman; bandingkan area halaman dengan tangkapan diam dan tangkap ulang bila berbeda.
 
-Tema terang:
-
-```bash
-node tools/read-image.mjs navbar-12-light.webp thumbnail-terang.png   # thumbnail publik, diubah ke PNG
-node tools/shot.mjs "http://localhost:4173/?theme=light&bare=1#/navbar-12" replika-terang@2x.png --size 1440x960 --scale 2
-node tools/shrink.mjs replika-terang@2x.png replika-terang-kecil.png 1080x720
-node tools/png.mjs sample thumbnail-terang.png 540,80 540,160 180,290 540,470 540,620 981,170 29,170   # halaman, bar, kartu, kartu lebar, halaman, tombol, tile
-node tools/png.mjs sample replika-terang-kecil.png 540,600 540,10 180,150 540,355 981,18 15,16
-```
-
 ## Keterbatasan blok ini
 
 - **Mereknya diganti.** Logo dan wordmark referensi tidak direplika: tile 28px memakai `BoltIcon`, dan namanya "Kura", nama karangan yang dipilih karena lebarnya sama dengan wordmark referensi. Dengan `brand` lain yang lebih lebar atau lebih sempit, menu dan panel ikut bergeser. Kotak merek (16.169) adalah penggantian itu, bukan kesalahan tata letak.
-- **Tema terang hanya terukur sampai warna bidangnya**, dari thumbnail yang berasal dari versi lebih lama blok ini (bar letaknya berbeda, kartunya pekat). Tata letak, garis, hover, dan fokusnya di tema terang mengikuti primitif dan tidak diberi angka.
 - **Di bawah 640px tautan `Pricing` terletak di bawah tombol.** Referensi membiarkan tautan itu di tempatnya, tersembunyi di bawah `Get Started` tetapi tetap dilalui `Tab` (ring fokusnya kelihatan melingkari tombol). Replika mengulang kejadian itu apa adanya, termasuk urutan `Tab`-nya; dengan lebih dari satu tautan, tautan-tautan itu bertumpuk di tempat yang sama.
 - **Yang tidak terukur:** animasi panel dibaca saat pointer beristirahat di pemicunya, bukan saat dibuka dengan klik; nama untuk pembaca layar dan keadaan `aria` tidak dibandingkan, sebab pratinjau hanya dibaca sebagai piksel; dan entri yang keterangannya panjang sehingga terbungkus ke baris kedua tidak ada di referensi pada ukuran yang ditangkap. Entri replika tumbuh mengikuti keterangannya, tetapi itu tidak terukur.
 - **Teks panel berbeda sedikit selama panel membuka dan menutup** (kotak panel paling besar 3.0, ≈350ms); begitu animasinya selesai nilainya 0.0.

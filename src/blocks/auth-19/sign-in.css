@@ -5,9 +5,8 @@
  * reference screenshots with tools/png.mjs and are exact: the page is #0a0a0a, the card #171717
  * with a ring of the foreground at a tenth, the outline buttons and the input are filled with the
  * input colour at 30% (white at 4.5% over the card, #212121) and outlined with the input colour,
- * and the primary button is #e5e5e5. The light theme has no full-size reference, only the public
- * thumbnail (a 1440x960 capture shrunk), and its lines and surfaces agree with it to within one or
- * two luma levels. Everything is scoped to this block through html[data-block], so portal content
+ * and the primary button is #e5e5e5. The light ones were checked on the same preview with the
+ * light colour scheme emulated. Everything is scoped to this block through html[data-block], so portal content
  * inherits it too and nothing leaks into other blocks.
  *
  * The border and input colours are written in oklch on purpose: over the translucent fill of the

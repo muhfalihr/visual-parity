@@ -2,7 +2,7 @@ import { PLAN_LABEL } from "./feed-model"
 import type { FeedData, FeedItem, FeedPlan } from "./feed-model"
 
 const ROW =
-  "flex h-8 w-full items-center gap-2 rounded-md px-2 text-[14.5px] font-normal text-sidebar-foreground outline-none transition-colors hover:bg-(--fd-hover) focus-visible:ring-2 focus-visible:ring-ring data-[active]:bg-(--fd-active) data-[active]:text-(--fd-active-ink)"
+  "flex h-8 w-full items-center gap-2 rounded-md px-2 text-[14.5px] font-normal text-sidebar-foreground outline-none transition-colors hover:bg-(--fd-active) focus-visible:ring-2 focus-visible:ring-ring data-[active]:bg-(--fd-active) data-[active]:text-(--fd-active-ink)"
 
 /** The slot of the leading icon: the icon itself, or the dot of a live feed. */
 function FeedSlot({ item }: { item: FeedItem }) {

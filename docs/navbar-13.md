@@ -68,16 +68,22 @@ Ukuran dan bobot dengan pecahan adalah angka yang paling pas dengan referensi, b
 
 ### Tema terang
 
-Tema terang tidak punya tangkapan berukuran penuh, hanya thumbnail publik 1080×720. Thumbnail itu ternyata tangkapan 1440×960 pada skala 2 yang diperkecil, dan `tools/shrink.mjs` mengulang pengecilannya: tangkapan referensi gelap yang diperkecil bernilai 0.126 terhadap thumbnail gelap, dan itulah biaya pengecilannya sendiri. Dengan patokan itu:
+Pratinjau publik ikut skema warna sistem, jadi tema terang diukur langsung terhadapnya, dengan cara yang sama seperti tema gelap. Angka lama yang berasal dari thumbnail tidak dipakai lagi.
 
-| Wilayah thumbnail | Replika gelap terhadap thumbnail gelap | Replika terang terhadap thumbnail terang |
-| --- | --- | --- |
-| Seluruh gambar | 0.188 | 0.180 |
-| Bar | 2.582 | 2.354 |
-| Kartu isi | 0.062 | 0.066 |
-| Teks di bar | 2.724 | 2.509 |
+| Seluruh gambar | Terang | Gelap |
+| --- | ---: | ---: |
+| 1440×1000 | 0.091 | 0.087 |
+| 1024×1000 | 0.129 | 0.122 |
+| 768×1000 | 0.171 | 0.162 |
+| 390×1000 | 0.173 | 0.163 |
 
-Jadi tema terang sejauh ini sama dekatnya dengan thumbnailnya seperti tema gelap dengan thumbnailnya. Garis tipisnya (garis bawah bar, pemisah, ring kartu, garis `Collapse preview`) dipasang satu per satu terhadap thumbnail terang dengan thumbnail gelap sebagai pembanding, dan tidak bisa dibedakan lebih tajam dari beberapa tingkat luma.
+Selisih kedua tema hampir sama karena asalnya sama: huruf dan isi yang sengaja diganti.
+
+Pointer di atas tiap kontrol dan klik pada kontrol yang berbeda menghasilkan 8 keadaan terang di 1440×1000. Dinilai sebagai perubahan terhadap halaman diam, kotak 24 px terburuk bernilai 1.4 dan tidak ada yang melewati batas 8. Enam langkah Tab pertama juga dibandingkan, dan warna cincin fokusnya sama.
+
+Yang dibetulkan setelah diukur langsung: garis bar `#e5e5e5`, garis kartu `#e6e6e6`, cincin fokus `#a1a1a1`, dan garis Collapse preview yang ikut berubah saat mendapat fokus.
+
+Untuk mengulang, ikuti [langkah 7 QA visual](../README.md#qa-visual) dan tunggu 4,5 detik sebelum mengambil gambar.
 
 ### Mengulang pengukuran
 
@@ -111,23 +117,10 @@ await page.close();   // ulangi dengan click({ x, y }) untuk ditekan dan page.ke
 
 Pusat keempat tombol pada 1440×900: (24, 24), (1079, 24), (1227, 24), (1364, 24). Tangkapannya dinilai dengan wilayah yang sama seperti di atas, ditambah `tutup=4,4,40,40` untuk tombol tutup saat disentuh, `tutup=1,1,46,46` saat terfokus, dan untuk tombol lain sudut-sudutnya 20×14 di atas dan di bawah label (contohnya `1154,4,20,14` untuk `Collapse preview`).
 
-Tema terang:
-
-```bash
-node tools/read-image.mjs navbar-13-light.webp thumbnail-terang.png   # thumbnail publik, diubah ke PNG
-node tools/read-image.mjs navbar-13-dark.webp thumbnail-gelap.png     # pembandingnya
-node tools/shot.mjs "http://localhost:4173/?theme=light&bare=1#/navbar-13" replika-terang@2x.png --size 1440x960 --scale 2
-node tools/shot.mjs "http://localhost:4173/?theme=dark&bare=1#/navbar-13" replika-gelap@2x.png --size 1440x960 --scale 2
-node tools/shot.mjs "https://reui.io/preview/base/navbar-13" referensi-gelap@2x.png --size 1440x960 --scale 2 --wait 2500
-node tools/shrink.mjs replika-terang@2x.png replika-terang-kecil.png 1080x720        # begitu juga dua lainnya
-node tools/diff.mjs thumbnail-terang.png replika-terang-kecil.png seluruh=0,0,1080,720 bar=0,0,1080,36 kartu=0,36,1080,684 teks=36,4,990,28
-```
-
 ## Keterbatasan blok ini
 
 - **Sisa selisih teks adalah cara rasteriser menggambar glyph, bukan ukuran, bobot, atau posisinya.** Ujung kata sama sampai 1px dan jumlah tinta sama sampai 5%, tetapi huruf demi huruf dalam satu kata diletakkan pada pecahan piksel yang berbeda, sehingga kotak 16px yang penuh huruf masih bernilai puluhan. Teks yang berwarna terang di atas gelap tidak bisa lebih dekat dari ini di Edge pada Windows.
 - **Sudut tombol `Collapse preview` bernilai 0.02–0.06, bukan 0.** Garis dan latarnya adalah lapisan tembus pandang (cahaya halaman 15% dan 4.5%); dengan cat pekat warna yang sama sudutnya bernilai 0.40–0.51. Sisanya beberapa tingkat luma pada satu-dua piksel di lengungan dalam sudutnya, yang tidak diubah oleh radius, alfa, atau cara menggambar garis.
-- **Tema terang terukur hanya sampai thumbnail.** Garis dan bidangnya pas dalam beberapa tingkat luma. Teks hitam replika 4–8% lebih ringan daripada di thumbnail untuk semua ukuran dan bobot, termasuk ikon, jadi itu sifat rasteriser thumbnail dan bukan warna: tinta labelnya diambil `#000000`, cermin label putih `#ffffff` di tema gelap, karena thumbnail paling dekat ke sana. Warna hover tema terang tidak terlihat di thumbnail dan mengikuti varian tombolnya (`--muted`).
 - **Keadaan tanpa referensi**: apa yang terjadi setelah tombol tutup, `Send feedback`, dan `Submit invoice` ditekan tidak kelihatan di pratinjau (tampilannya tidak berubah), jadi ketiganya hanya melaporkan lewat `onClose`, `onSendFeedback`, dan `onSubmit`. Fokus keyboard hanya diukur pada 1440×900.
 - **Nama tombol tutup untuk pembaca layar (`Close`) adalah pilihan sendiri**: tombol itu hanya berikon dan pratinjau tidak memperlihatkan teks tersembunyinya.
 

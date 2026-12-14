@@ -46,13 +46,13 @@ const TYPES: Record<KeyType, { label: string; description: string; icon: typeof 
     label: "Secret",
     description: "Server calls with every scope.",
     icon: LockIcon,
-    className: "bg-yellow-500/10 text-yellow-900 border-yellow-500/10 dark:bg-yellow-500/15 dark:text-yellow-500 dark:border-yellow-500/25",
+    className: "bg-yellow-500/10 text-yellow-900 border-yellow-500/15 dark:bg-yellow-500/15 dark:text-yellow-500 dark:border-yellow-500/25",
   },
   publishable: {
     label: "Publishable",
     description: "Browser calls from domains you approve.",
     icon: GlobeIcon,
-    className: "bg-emerald-500/10 text-emerald-900 border-emerald-500/10 dark:bg-emerald-500/15 dark:text-emerald-500 dark:border-emerald-500/25",
+    className: "bg-emerald-500/10 text-emerald-900 border-emerald-500/15 dark:bg-emerald-500/15 dark:text-emerald-500 dark:border-emerald-500/25",
   },
 }
 

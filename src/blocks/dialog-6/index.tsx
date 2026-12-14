@@ -84,7 +84,7 @@ export function AppPicker({
                 {found.map((app) => (
                   <label
                     key={app.id}
-                    className="flex min-w-0 cursor-pointer flex-col gap-3 rounded-[10px] border border-input bg-popover p-3 transition-colors hover:bg-muted/35 has-data-checked:bg-muted/35"
+                    className="flex min-w-0 cursor-pointer flex-col gap-3 rounded-[10px] border border-input bg-popover p-3 transition-colors hover:bg-muted/40 has-data-checked:bg-muted/40 dark:hover:bg-muted/35 dark:has-data-checked:bg-muted/35"
                   >
                     <span className="flex items-start justify-between">
                       <app.icon aria-hidden className={`size-5 ${app.iconClassName ?? ""}`} />

@@ -71,7 +71,7 @@ export function FeedManageButton({ pending = 0, onClick }: FeedManageButtonProps
     <Button
       variant="outline"
       onClick={onClick}
-      className="h-8 gap-1.5 rounded-lg border-(--fd-button-border) bg-(--fd-button) px-2.5 text-[14.5px] font-[450] text-foreground hover:bg-(--fd-hover) hover:text-foreground dark:border-(--fd-button-border) dark:bg-(--fd-button) dark:hover:bg-(--fd-hover)"
+      className="h-8 gap-1.5 rounded-lg border-(--fd-button-border) bg-(--fd-button) px-2.5 text-[14.5px] font-[450] text-foreground hover:bg-(--fd-hover) hover:text-foreground dark:border-(--fd-button-border) dark:bg-(--fd-button) dark:hover:bg-[#1c1c1c]"
     >
       <FilterIcon />
       Manage Feeds

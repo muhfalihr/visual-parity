@@ -105,16 +105,22 @@ Tinggi baris keterangan aplikasi sama dengan ukuran hurufnya, jadi ekor huruf se
 
 ### Tema terang
 
-| Wilayah pada thumbnail 1080×720 | Gelap (kontrol) | Terang |
-| --- | ---: | ---: |
-| Seluruh gambar | 0.639 | 0.528 |
-| Judul 332,138,134,18 | 6.723 | 3.172 |
-| Keterangan 332,158,164,16 | 3.495 | 2.490 |
-| Pencarian 332,180,416,32 | 1.639 | 1.654 |
-| Teks kartu 1 336,252,130,40 | 2.514 | 1.572 |
-| Add app 334,552,412,30 | 1.248 | 0.762 |
+Pratinjau publik ikut skema warna sistem, jadi tema terang diukur langsung terhadapnya, dengan cara yang sama seperti tema gelap. Angka lama yang berasal dari thumbnail tidak dipakai lagi.
 
-Latar (#e5e5e5), dialog (#ffffff), kaki dialog (#fafafa), dan tombol mati (#878787) terbaca sama persis. Thumbnail memperlihatkan kolom pencarian berfokus, jadi replikanya diambil dengan cara yang sama. Warna sorot dan kartu terpilih di tema terang tidak punya referensi.
+| Seluruh gambar | Terang | Gelap |
+| --- | ---: | ---: |
+| 1440×1000 | 0.241 | 0.211 |
+| 1024×1000 | 0.339 | 0.297 |
+| 768×1000 | 0.451 | 0.396 |
+| 390×1000 | 0.889 | 0.779 |
+
+Selisih kedua tema hampir sama karena asalnya sama: huruf dan isi yang sengaja diganti.
+
+Pointer di atas tiap kontrol dan klik pada kontrol yang berbeda menghasilkan 19 keadaan terang di 1440×1000. Dinilai sebagai perubahan terhadap halaman diam, kotak 24 px terburuk bernilai 7.5 dan tidak ada yang melewati batas 8. Enam langkah Tab pertama juga dibandingkan, dan warna cincin fokusnya sama.
+
+Yang dibetulkan setelah diukur langsung: teks dialog `#0a0a0a` (dulu hitam penuh) dan isi kartu yang disentuh atau dipilih `#fbfbfb`.
+
+Untuk mengulang, ikuti [langkah 7 QA visual](../README.md#qa-visual) dan tunggu 4,5 detik sebelum mengambil gambar.
 
 ### Mengulang pengukuran
 

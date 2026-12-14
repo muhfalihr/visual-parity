@@ -3,7 +3,7 @@
 /*
  * Design tokens for the API keys page: a table of keys, a code sample and the messages above
  * them. The dark values were measured on the public reference screenshots with tools/png.mjs, the
- * light ones on the public thumbnail. The code has the colours of GitHub's dark and light themes.
+ * light ones on the same preview with the light colour scheme emulated. The code has the colours of GitHub's dark and light themes.
  */
 html[data-block="profile-10"] {
   --font-sans: "Inter Variable", sans-serif;

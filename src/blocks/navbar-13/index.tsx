@@ -102,8 +102,8 @@ export function EditorActionBar({
             <MegaphoneIcon data-icon="inline-start" />
             {words.feedback}
           </Button>
-          {/* An outline button: its line and its surface are thin veils of the page's light. Under the
-           * keyboard focus the ring shows around it while its own line stays */}
+          {/* An outline button: its line and its surface are thin veils of the page's light. In
+           * the dark theme its own line stays under the keyboard focus, with the ring around it */}
           <Button
             variant="outline"
             aria-pressed={previewHidden}
@@ -111,7 +111,7 @@ export function EditorActionBar({
               setHidden(!previewHidden)
               onTogglePreview?.(!previewHidden)
             }}
-            className={`${ACTION} focus-visible:border-border dark:focus-visible:border-input max-sm:hidden`}
+            className={`${ACTION} dark:focus-visible:border-input max-sm:hidden`}
           >
             {previewHidden ? words.show : words.collapse}
           </Button>

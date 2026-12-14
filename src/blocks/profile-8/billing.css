@@ -3,7 +3,8 @@
 /*
  * Design tokens for the billing page: a warning, cards with an icon tile, and a table of
  * invoices. The dark values were measured on the public reference screenshots with
- * tools/png.mjs, the light ones on the public thumbnail.
+ * tools/png.mjs, the light ones on the same preview with the light colour
+ * scheme emulated.
  */
 html[data-block="profile-8"] {
   --font-sans: "Inter Variable", sans-serif;
@@ -25,6 +26,7 @@ html[data-block="profile-8"] {
 
   --billing-ink: #000000;
   --billing-deep: #ffffff;
+  --billing-tile-ink: #171717;
 
   font-family: var(--font-sans);
 }
@@ -46,6 +48,7 @@ html.dark[data-block="profile-8"] {
 
   --billing-ink: #ffffff;
   --billing-deep: #0a0a0a;
+  --billing-tile-ink: #fafafa;
 }
 
 /* A pressed button fades on a narrow page. */

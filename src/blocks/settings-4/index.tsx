@@ -147,7 +147,7 @@ export function AppConnections({
               <ul>
                 {group.apps.map(app => (
                   <li key={app.name} className="flex items-center gap-2 rounded-[10px] border-dashed py-3 not-last:border-b dark:border-white/15">
-                    <span className="mr-0.5 grid size-10 shrink-0 place-items-center rounded-[10px] border border-white bg-[#fafafa] shadow-sm dark:border-[#0a0a0a] dark:bg-[#202020]">
+                    <span className="mr-0.5 grid size-10 shrink-0 place-items-center rounded-[10px] border border-white bg-[#f9f9f9] shadow-[inset_0_0_0_1px_#fff,0_1px_3px_rgb(0_0_0/0.12),0_1px_3px_-1px_rgb(0_0_0/0.05)] dark:shadow-sm dark:border-[#0a0a0a] dark:bg-[#202020]">
                       <app.icon aria-hidden className="size-4" color={app.color} />
                     </span>
                     <div className="min-w-0 flex-1">

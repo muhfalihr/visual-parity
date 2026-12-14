@@ -128,27 +128,22 @@ Hurufnya Inter.
 
 ### Tema terang
 
-| Wilayah pada thumbnail 1080×720 | Gelap (kontrol) | Terang |
+Pratinjau publik ikut skema warna sistem, jadi tema terang diukur langsung terhadapnya, dengan cara yang sama seperti tema gelap. Angka lama yang berasal dari thumbnail tidak dipakai lagi.
+
+| Seluruh gambar | Terang | Gelap |
 | --- | ---: | ---: |
-| Seluruh gambar | 0.803 | 0.726 |
-| Judul 770,22,100,24 | 5.252 | 3.121 |
-| Tombol kepala 1005,20,50,28 | 1.201 | 0.924 |
-| Pending approval 757,126,304,114 | 1.747 | 1.323 |
-| Berkas 790,264,270,64 | 1.456 | 0.930 |
-| Task assigned 757,338,304,88 | 1.633 | 1.220 |
-| Reactions 790,522,270,54 | 3.711 | 2.780 |
-| Penilaian 790,644,270,60 | 4.344 | 3.685 |
-| Latar 0,0,740,720 | 0.021 | 0.013 |
+| 1440×1000 | 0.422 | 0.367 |
+| 1024×1000 | 0.593 | 0.516 |
+| 768×1000 | 0.790 | 0.688 |
+| 390×1000 | 1.534 | 1.331 |
 
-| Warna bidang | Thumbnail | Build |
-| --- | --- | --- |
-| Latar di balik lembar | #e5e5e5 | #e5e5e5 |
-| Lembar | #ffffff | #ffffff |
-| Tombol Approve | #181818 | #141414 |
-| Label tag | #f9f9f9 | #f9f9f9 |
-| Batang gulir | #e2e2e2 | #e5e5e5 |
+Selisih kedua tema hampir sama karena asalnya sama: huruf dan isi yang sengaja diganti.
 
-Batang progres, sorotan, dan tooltip di tema terang tidak punya referensi.
+Pointer di atas tiap kontrol dan klik pada kontrol yang berbeda menghasilkan 25 keadaan terang di 1440×1000. Dinilai sebagai perubahan terhadap halaman diam, kotak 24 px terburuk bernilai 5.2 dan tidak ada yang melewati batas 8. Enam langkah Tab pertama juga dibandingkan, dan warna cincin fokusnya sama.
+
+Tidak ada warna yang perlu dibetulkan.
+
+Untuk mengulang, ikuti [langkah 7 QA visual](../README.md#qa-visual) dan tunggu 4,5 detik sebelum mengambil gambar.
 
 ### Mengulang pengukuran
 
@@ -179,15 +174,12 @@ Pusat kontrol di 1440×2440: tandai semua 1358,46; tutup 1390,46; `@nama` 1100,9
 
 Dev dan build tidak berbeda satu piksel pun di kedelapan ukuran.
 
-Thumbnail diambil pada 1440×960 skala 2, lalu dikecilkan dengan `tools/shrink.mjs` ke 1080x720.
-
 ## Keterbatasan blok ini
 
 - **Nama dan foto diganti dengan sengaja.** Foto menjadi inisial. Nama orang dan ruang kerja diganti nama fiktif selebar aslinya, jadi tata letak tidak bergeser.
 - **Beberapa huruf di teks sesudah `@nama`** bergeser sepersekian piksel (0.040 dan 0.049 di kotak teksnya).
 - **Fokus tidak pindah ke lembar saat terbuka**, sama seperti di referensi. Akibatnya Tab pertama menyentuh tombol di belakang lembar, dan pembaca layar tidak diberi tahu bahwa lembar terbuka. Bila di aplikasi Anda itu lebih penting daripada kesamaan dengan referensi, hapus `initialFocus={false}` di `index.tsx`; fokus lalu masuk ke tombol pertama di lembar.
 - **Lima ikon digambar sendiri.** Referensi memakai bentuk Lucide sebelum versi 1 untuk kalender, centang dalam lingkaran, kartu kredit, rantai, dan senyum. Bentuk itu ada di `icons.ts`.
-- **Warna batang progres di tema terang** adalah perkiraan, karena thumbnail tidak memuatnya.
 - **Gaya blok hanya aktif dengan penandanya**: lihat [Memasang blok di dashboard sendiri](../README.md#memasang-blok-di-dashboard-sendiri).
 
 ## Memakai NotificationsSheet sebagai komponen

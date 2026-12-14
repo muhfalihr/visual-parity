@@ -3,7 +3,7 @@
 /*
  * Design tokens for the list of connected apps: a heading with one action, and a list inset in a
  * frame. The dark values were measured on the public reference screenshots with tools/png.mjs,
- * the light ones on the public thumbnail.
+ * the light ones on the same preview with the light colour scheme emulated.
  */
 html[data-block="settings-16"] {
   --font-sans: "Inter Variable", sans-serif;
@@ -23,7 +23,7 @@ html[data-block="settings-16"] {
   --radius: 10px;
 
   --apps-frame: #fafafa;
-  --apps-tile: #fafafa;
+  --apps-tile: #f9f9f9;
   --apps-tile-edge: #ffffff;
 
   font-family: var(--font-sans);

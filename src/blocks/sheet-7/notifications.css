@@ -3,7 +3,7 @@
 /*
  * Design tokens for the notifications sheet: rows with an icon or initials, small controls and
  * tags. The dark values were measured on the public reference screenshots with tools/png.mjs,
- * the light ones on the public thumbnail.
+ * the light ones on the same preview with the light colour scheme emulated.
  */
 html[data-block="sheet-7"] {
   --font-sans: "Inter Variable", sans-serif;

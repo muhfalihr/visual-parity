@@ -2,8 +2,8 @@
  * Design tokens for the community feed shell replica.
  *
  * The dark values were measured on the public reference screenshot with tools/png.mjs and the
- * fitting scripts. The light theme has no full-size reference (only a scaled public thumbnail),
- * so its colours are estimates calibrated against that thumbnail. All of them are scoped to this
+ * fitting scripts, the light ones on the same preview with the light colour scheme emulated. All
+ * of them are scoped to this
  * block through html[data-block], so portal content (menus, the drawer) inherits them too and
  * nothing leaks into other blocks.
  *
@@ -14,9 +14,9 @@
  */
 
 html[data-block="app-shell-13"] {
-  --background: #fcfcfc;
+  --background: #ffffff;
   --foreground: #0a0a0a;
-  --card: #fcfcfc;
+  --card: #fbfbfb;
   --card-foreground: #0a0a0a;
   --popover: #ffffff;
   --popover-foreground: #0a0a0a;
@@ -24,19 +24,19 @@ html[data-block="app-shell-13"] {
   --primary-foreground: #ffffff;
   --secondary: #f0f0f0;
   --secondary-foreground: #171717;
-  --muted: #f4f4f4;
+  --muted: #f5f5f5;
   --muted-foreground: #737373;
   --accent: #f0f0f0;
   --accent-foreground: #171717;
   --border: #e8e8e8;
   --input: #e3e3e3;
-  --ring: #a3a3a3;
+  --ring: #a1a1a1;
   --sidebar: #ffffff;
   --sidebar-foreground: #0a0a0a;
   --sidebar-accent: #f3f3f3;
   --sidebar-accent-foreground: #171717;
-  --sidebar-border: #e8e8e8;
-  --sidebar-ring: #a3a3a3;
+  --sidebar-border: #e5e5e5;
+  --sidebar-ring: #a1a1a1;
 
   /* geometry */
   --fd-sidebar: 240px;
@@ -48,27 +48,27 @@ html[data-block="app-shell-13"] {
   --fd-quiet: #737373;
   --fd-label: #606060;
   /* --fd-divider draws the header's bottom border and the sidebar's section rules */
-  --fd-divider: #ededed;
-  --fd-card-ring: #e9e9e9;
-  --fd-hover: #f0f0f0;
+  --fd-divider: #e5e5e5;
+  --fd-card-ring: #e6e6e6;
+  --fd-hover: #f5f5f5;
   --fd-active: #f3f3f3;
   --fd-active-ink: #171717;
   --fd-tile: #171717;
   --fd-tile-ink: #fafafa;
   --fd-field: #ffffff;
-  --fd-field-border: #e3e3e3;
+  --fd-field-border: #e5e5e5;
   --fd-button: #ffffff;
   --fd-button-border: #e5e5e5;
   --fd-counter: #171717;
   --fd-counter-ink: #ffffff;
   --fd-avatar: #e5e5e5;
   --fd-avatar-ink: #171717;
-  --fd-beta-bg: #fff1f2;
-  --fd-beta-border: #fecdd3;
-  --fd-beta-text: #be123c;
-  --fd-pro-bg: #e3f7f0;
-  --fd-pro-border: #bfe9db;
-  --fd-pro-text: #065f46;
+  --fd-beta-bg: rgb(231 0 11 / 10%);
+  --fd-beta-border: rgb(231 0 11 / 15%);
+  --fd-beta-text: #9f0712;
+  --fd-pro-bg: rgb(0 188 125 / 10%);
+  --fd-pro-border: rgb(0 188 125 / 15%);
+  --fd-pro-text: #004f3b;
   /* --fd-live is the dot of a live feed in the sidebar; --fd-online the presence dot on the avatar */
   --fd-live: #00c950;
   --fd-online: #00bc7d;
@@ -103,7 +103,7 @@ html.dark[data-block="app-shell-13"] {
   --fd-label: #afafaf;
   --fd-divider: #222323;
   --fd-card-ring: #212121;
-  --fd-hover: #1a1a1a;
+  --fd-hover: #181818;
   --fd-active: #151515;
   --fd-active-ink: #e5e5e5;
   --fd-tile: #e5e5e5;

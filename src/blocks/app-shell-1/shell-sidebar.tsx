@@ -159,7 +159,7 @@ function UserCard({ name, email }: { name: string; email: string }) {
             <button
               type="button"
               aria-label={`Account menu: ${name}`}
-              className="flex h-[38px] w-full min-w-0 items-center gap-2 rounded-(--sh-radius-card) border border-(--sh-user-card-border) bg-(--sh-user-card) p-1.5 shadow-[0_1px_2px_rgb(0_0_0/0.15)] outline-none transition-[height,padding] duration-200 hover:bg-(--sh-hover) focus-visible:ring-2 focus-visible:ring-ring group-data-[rail=true]:aspect-square group-data-[rail=true]:h-auto group-data-[rail=true]:justify-center group-data-[rail=true]:p-[2px]"
+              className="flex h-[38px] w-full min-w-0 items-center gap-2 rounded-(--sh-radius-card) border border-(--sh-user-card-border) bg-(--sh-user-card) p-1.5 shadow-[0_1px_2px_rgb(0_0_0/0.06)] dark:shadow-[0_1px_2px_rgb(0_0_0/0.15)] outline-none transition-[height,padding] duration-200 focus-visible:ring-2 focus-visible:ring-ring group-data-[rail=true]:aspect-square group-data-[rail=true]:h-auto group-data-[rail=true]:justify-center group-data-[rail=true]:p-[2px]"
             >
               <Avatar className="size-6 rounded-(--sh-radius-tile) after:hidden">
                 <AvatarFallback className="rounded-(--sh-radius-tile) bg-(--sh-tile) text-[10px] font-semibold text-(--sh-tile-ink)">

@@ -126,27 +126,22 @@ Hurufnya Inter.
 
 ### Tema terang
 
-| Wilayah pada thumbnail 1080×720 | Gelap (kontrol) | Terang |
+Pratinjau publik ikut skema warna sistem, jadi tema terang diukur langsung terhadapnya, dengan cara yang sama seperti tema gelap. Angka lama yang berasal dari thumbnail tidak dipakai lagi.
+
+| Seluruh gambar | Terang | Gelap |
 | --- | ---: | ---: |
-| Seluruh gambar | 1.325 | 0.596 |
-| Judul 250,36,310,40 | 2.652 | 1.456 |
-| Back to profile 722,42,108,26 | 3.486 | 3.144 |
-| Peringatan 250,102,330,66 | 2.389 | 2.247 |
-| Add company card 706,122,114,26 | 4.728 | 4.770 |
-| Ubin ikon 266,260,40,36 | 2.304 | 2.183 |
-| Growth 312,260,290,80 | 2.056 | 1.505 |
-| Kaki kartu 252,386,576,36 | 1.521 | 1.255 |
-| Pemakaian 252,436,576,92 | 1.261 | 0.996 |
+| 1440×1000 | 0.143 | 0.148 |
+| 1024×1000 | 0.201 | 0.208 |
+| 768×1000 | 0.268 | 0.277 |
+| 390×1000 | 0.158 | 0.170 |
 
-| Warna bidang | Thumbnail | Build |
-| --- | --- | --- |
-| Halaman | #ffffff | #ffffff |
-| Peringatan | #fef5f6 | #fef5f5 |
-| Add company card | #191715 | #171717 |
-| Ubin ikon | #f3f3f3 | #f5f5f5 |
-| Kaki kartu | #fafafa | #fafafa |
+Selisih kedua tema hampir sama karena asalnya sama: huruf dan isi yang sengaja diganti.
 
-Sorotan dan tooltip di tema terang tidak punya referensi.
+Pointer di atas tiap kontrol dan klik pada kontrol yang berbeda menghasilkan 12 keadaan terang di 1440×1000. Dinilai sebagai perubahan terhadap halaman diam, kotak 24 px terburuk bernilai 0.0 dan tidak ada yang melewati batas 8. Enam langkah Tab pertama juga dibandingkan, dan warna cincin fokusnya sama.
+
+Yang dibetulkan setelah diukur langsung: tepi putih 2 px dan bayangan ubin ikon, ikon di dalamnya `#171717`, dan garis tepi lencana 15%.
+
+Untuk mengulang, ikuti [langkah 7 QA visual](../README.md#qa-visual) dan tunggu 4,5 detik sebelum mengambil gambar.
 
 ### Mengulang pengukuran
 
@@ -174,14 +169,11 @@ Pusat kontrol di 1440×1720: Back to profile 1034,73; Add company card 1016,180;
 
 Dev dan build paling banyak berbeda 33 piksel sebesar 4 tingkat (di 1440); di empat dari enam ukuran tidak berbeda satu piksel pun.
 
-Thumbnail diambil pada 1440×960 skala 2, lalu dikecilkan dengan `tools/shrink.mjs` ke 1080x720.
-
 ## Keterbatasan blok ini
 
 - **Nama contoh diganti dengan sengaja.** Perusahaannya menjadi Solarport Studio dan pemilik tagihannya Maya Meyer. Keduanya selebar aslinya, jadi tata letak tidak bergeser.
 - **Nilai yang terpotong** di lebar 480 sampai 540 mulai sepersekian piksel di samping referensi.
 - **Kartu kredit tanpa garis kecil.** Ikon Lucide versi sekarang punya satu garis kecil di kiri bawah, referensi tidak, jadi garis itu disembunyikan.
-- **Tema terang** hanya dicocokkan dengan thumbnail.
 
 ## Memakai BillingSettings sebagai komponen
 

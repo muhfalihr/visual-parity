@@ -106,23 +106,22 @@ Ukuran referensi pecahan dan tidak berubah menurut lebar jendela (390 sampai 192
 
 ### Tema terang
 
-Tema terang tidak punya tangkapan berukuran penuh, hanya thumbnail publik 1080×720, yaitu tangkapan 1440×960 pada skala 2 yang diperkecil. `tools/shrink.mjs` mengulang pengecilannya, dan replika tema gelap yang diperkecil bernilai 0.641 terhadap thumbnail gelap: itulah biaya pengecilannya sendiri.
+Pratinjau publik ikut skema warna sistem, jadi tema terang diukur langsung terhadapnya, dengan cara yang sama seperti tema gelap. Angka lama yang berasal dari thumbnail tidak dipakai lagi.
 
-| Wilayah thumbnail | Replika gelap terhadap thumbnail gelap | Replika terang terhadap thumbnail terang |
-| --- | --- | --- |
-| Seluruh gambar | 0.641 | 0.578 |
-| Kartu | 2.579 | 2.382 |
-| Ring kartu, sisi atas | 1.237 | 0.872 |
-| Ring kartu, sisi kiri | 0.875 | 1.125 |
-| Garis atas tombol penyedia | 0.920 | 1.407 |
-| Pemisah | 1.590 | 1.567 |
-| Garis atas kolom email | 2.410 | 0.694 |
-| Bidang tombol primer | 5.819 | 6.582 |
-| Petak logo | 23.999 | 25.204 |
+| Seluruh gambar | Terang | Gelap |
+| --- | ---: | ---: |
+| 1440×1000 | 0.506 | 0.524 |
+| 1024×1000 | 0.712 | 0.737 |
+| 768×1000 | 0.949 | 0.983 |
+| 390×1000 | 1.784 | 1.829 |
 
-Tema terang sama dekatnya dengan thumbnailnya seperti tema gelap dengan thumbnailnya. Di kolom yang menembus kartu, tiap garisannya (`#eeeeee` terhadap `#efefef` pada ring kartu dan garis kolom, pemisah `#f1f1f1` di keduanya) selisihnya 1–2 tingkat luma. Petak logo dan nama merek adalah isi yang diganti. Warnanya adalah netral terang bawaan pustaka: halaman dan kartu putih, primer `#171717`, teks redup `#737373`, garis `#e5e5e5`.
+Selisih kedua tema hampir sama karena asalnya sama: huruf dan isi yang sengaja diganti.
 
-Thumbnail memperlihatkan versi blok yang lebih lama: deskripsinya patah setelah `receive a`, bukan setelah `secure`. Karena itu teksnya tidak dibandingkan, hanya garis dan bidangnya.
+Pointer di atas tiap kontrol dan klik pada kontrol yang berbeda menghasilkan 14 keadaan terang di 1440×1000. Dinilai sebagai perubahan terhadap halaman diam, kotak 24 px terburuk bernilai 7.8 dan tidak ada yang melewati batas 8. Enam langkah Tab pertama juga dibandingkan, dan warna cincin fokusnya sama. Continue with email dengan kolom kosong memunculkan peringatan bawaan browser di referensi. Di replika pemeriksaan itu diserahkan ke aplikasi (7.8 per blok, keadaan tertinggi).
+
+Tidak ada warna yang perlu dibetulkan.
+
+Untuk mengulang, ikuti [langkah 7 QA visual](../README.md#qa-visual) dan tunggu 4,5 detik sebelum mengambil gambar.
 
 ### Mengulang pengukuran
 
@@ -169,25 +168,10 @@ await page.close();   // ulangi dengan type: "mousePressed" untuk ditahan, page.
 
 Pusat kontrol pada 1440×900: `Request invite` (1351, 41), tombol penyedia (719, 423) dan (719, 467), kolom email (719, 586), tombol kirim (719, 637), `Terms` (764, 721), `Privacy Policy` (850, 721). Tangkapannya dinilai sebagai perubahan terhadap tangkapan diam di kotak kontrolnya: `invite=1294,20,124,40`, `penyedia1=544,402,350,44`, `penyedia2=544,446,350,44`, `kolom=544,562,350,42`, `kirim=544,616,350,38`, `terms=740,704,52,32`, `privacy=796,704,104,32`; untuk dua yang terakhir kotak replika digeser 3px ke kanan.
 
-Tema terang:
-
-```bash
-node tools/read-image.mjs auth-19-light.webp thumbnail-terang.png   # thumbnail publik, diubah ke PNG
-node tools/read-image.mjs auth-19-dark.webp thumbnail-gelap.png     # pembandingnya
-node tools/shot.mjs "http://localhost:4173/?theme=light&bare=1#/auth-19" replika-terang@2x.png --size 1440x960 --scale 2
-node tools/shot.mjs "http://localhost:4173/?theme=dark&bare=1#/auth-19" replika-gelap@2x.png --size 1440x960 --scale 2
-node tools/shrink.mjs replika-terang@2x.png replika-terang-kecil.png 1080x720        # begitu juga yang gelap
-node tools/diff.mjs thumbnail-terang.png replika-terang-kecil.png seluruh=0,0,1080,720 kartu=383,210,315,328 \
-  ring-atas=383,206,315,8 ring-kiri=380,240,8,60 penyedia=411,325,258,9 pemisah=411,405,258,7 kolom=411,447,258,7 kirim=430,494,220,16 petak=28,16,28,30
-```
-
-Pembandingnya adalah perintah yang sama dengan `thumbnail-gelap.png` dan `replika-gelap-kecil.png`.
-
 ## Keterbatasan blok ini
 
 - **Sisa selisih teks adalah cara rasteriser menggambar glyph, bukan ukuran, bobot, atau posisinya** (lihat [Keterbatasan](../README.md#keterbatasan)). Kotak yang penuh huruf masih bernilai 3–8; kotak yang juga memuat bingkai atau bidang datar lebih rendah.
 - **Ada isi yang sengaja diganti.** Logo dan nama merek referensi tidak direplika: petak 32px memakai `BoltIcon` dan nama fiktif `Acme`, yang di header 44px lebar terhadap 33px. Logo Google dan GitHub diganti ikon netral Lucide (`Globe`, `CodeXml`) di kotak 16px yang sama. Nama di dalam kalimat catatan kaki juga `Acme`, sehingga kalimat itu 4px lebih lebar dan dibanding digeser.
-- **Tema terang terukur hanya sampai thumbnail**, dan thumbnailnya menampilkan versi blok yang lebih lama (letak patah baris deskripsinya berbeda). Garis dan bidangnya pas sampai 1–2 tingkat luma; teks dan warna hover tema terang tidak terbaca dari sana, jadi warna hover mengikuti varian tombolnya.
 - **Tidak ada keadaan setelah mengirim.** Pratinjau tidak menunjukkan perubahan apa pun setelah tombol kirim ditekan (tidak ada *spinner*, pesan, atau halaman lain), jadi replika hanya melaporkan lewat `onSignIn`. Keadaan *loading* atau pesan kesalahan adalah pilihan pemakai komponennya.
 - **`Request invite` dibuat tombol, bukan jangkar**, karena di pratinjau tidak terlihat ke mana ia menuju; dua tautan di catatan kaki adalah jangkar dengan `href` (bawaan `#terms` dan `#privacy`) yang kliknya dicegah dan dilaporkan lewat `onSignIn`.
 - **Fokus keyboard dan keadaan pointer hanya diukur pada 1440×900.**

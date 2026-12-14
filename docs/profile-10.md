@@ -139,27 +139,22 @@ Tanggal memakai angka selebar sama (`tabular-nums`), begitu juga +1.
 
 ### Tema terang
 
-| Wilayah pada thumbnail 1080×720 | Gelap (kontrol) | Terang |
+Pratinjau publik ikut skema warna sistem, jadi tema terang diukur langsung terhadapnya, dengan cara yang sama seperti tema gelap. Angka lama yang berasal dari thumbnail tidak dipakai lagi.
+
+| Seluruh gambar | Terang | Gelap |
 | --- | ---: | ---: |
-| Seluruh gambar | 2.174 | 1.597 |
-| Judul 480,36,120,24 | 4.165 | 2.386 |
-| Keterangan 400,64,280,16 | 3.642 | 2.412 |
-| New Key 500,92,80,24 | 7.908 | 7.909 |
-| Kepala tabel 205,141,670,26 | 1.091 | 0.953 |
-| Kolom nama 208,172,120,200 | 2.836 | 2.544 |
-| Badge 518,172,80,200 | 2.071 | 1.935 |
-| Tab 712,400,165,24 | 3.287 | 3.517 |
-| Garis antarbaris 600,208,100,8 | 1.085 | 1.000 |
+| 1440×1000 | 0.434 | 0.414 |
+| 1024×1000 | 0.611 | 0.581 |
+| 768×1000 | 0.641 | 0.585 |
+| 390×1000 | 0.527 | 0.528 |
 
-| Warna bidang | Thumbnail | Build |
-| --- | --- | --- |
-| Halaman | #ffffff | #ffffff |
-| New Key | #171717 | #171717 |
-| Badge Secret | #f8fce4 | #fdf7e5 |
-| Badge Publishable | #e8f9f3 | #e5f8f1 |
-| Tab aktif dan jalurnya | #ffffff dan #f6f6f6 | #ffffff dan #f5f5f5 |
+Selisih kedua tema hampir sama karena asalnya sama: huruf dan isi yang sengaja diganti.
 
-Huruf monospace di thumbnail bukan Consolas, jadi kolom kunci dan kode tidak bisa dinilai dari sana. Sorotan, dialog, dan pesan di tema terang tidak punya referensi.
+Pointer di atas tiap kontrol dan klik pada kontrol yang berbeda menghasilkan 28 keadaan terang di 1440×1000. Dinilai sebagai perubahan terhadap halaman diam, 27 keadaan ada di bawah batas 8 dan 1 melewatinya, dengan nilai tertinggi 9.3. New Key: kabur di balik dialog (lihat [Keterbatasan blok ini](#keterbatasan-blok-ini)). Enam langkah Tab pertama juga dibandingkan, dan warna cincin fokusnya sama. Nama kunci dan kepala tabel sedikit lebih tipis di referensi. Warnanya sama (`#0a0a0a`); yang berbeda penghalusan hurufnya.
+
+Yang dibetulkan setelah diukur langsung: garis tepi lencana 15% (dulu 10%).
+
+Untuk mengulang, ikuti [langkah 7 QA visual](../README.md#qa-visual) dan tunggu 4,5 detik sebelum mengambil gambar.
 
 ### Mengulang pengukuran
 
@@ -188,8 +183,6 @@ for (let node; (node = walker.nextNode()); )
 Pusat kontrol di 1440×1000: New Key 720,138; salin baris 1 652,254; +1 960,309; avatar baris 1 1026,254; titik tiga 1146,y dengan y = 254, 309, 364, 419, 474; butir menu baris 1 1080,286 dan 1080,322; tab 986, 1048, 1122 pada y 549; menu bahasa 1072,595 dengan butir di 1060,y dan y = 627, 655, 683, 711, 739; salin kode 1141,595; Cancel dan Revoke Key 660,550 dan 780,550; Undo 874,52. Keadaan diambil 400 ms setelah pointer tiba, 600–900 ms setelah popup dibuka, 1200 ms setelah +1 disentuh, dan 300 ms setelah tiap langkah keyboard.
 
 Dev dan build tidak berbeda satu piksel pun di 1440×1000. Di 390×1200 ada 9 piksel yang berbeda paling banyak 5 tingkat, di tepi satu huruf.
-
-Thumbnail diambil pada 1440×960 skala 2, lalu dikecilkan dengan `tools/shrink.mjs` ke 1080x720.
 
 ## Keterbatasan blok ini
 

@@ -14,12 +14,12 @@ export interface LiveRunFeedProps {
   initialCompleted?: number
 }
 
-const badge = "shrink-0 rounded-[6px] bg-(--feed-badge) px-1.5 text-[12px] leading-5 ring-1 ring-border ring-inset"
+const badge = "shrink-0 rounded-[6px] px-1.5 text-[12px] leading-5 ring-1 ring-inset"
 const colors = {
-  Working: "bg-violet-500/15 dark:bg-[#281f3a] dark:ring-[#412b6d] text-violet-500 ring-violet-500/25",
-  Done: "bg-emerald-500/15 dark:bg-[#132f26] dark:ring-[#0e523b] text-emerald-500 ring-emerald-500/25",
-  Paused: "text-foreground",
-  Stopped: "bg-red-400/15 dark:bg-[#392222] dark:ring-[#6b3233] text-red-400 ring-red-400/25",
+  Working: "bg-[#8e51ff]/10 text-violet-900 ring-[#8e51ff]/15 dark:bg-[#281f3a] dark:ring-[#412b6d] dark:text-violet-500",
+  Done: "bg-emerald-500/10 text-emerald-900 ring-emerald-500/15 dark:bg-[#132f26] dark:ring-[#0e523b] dark:text-emerald-500",
+  Paused: "bg-(--feed-badge) text-foreground ring-border",
+  Stopped: "bg-[#e7000b]/10 text-red-800 ring-[#e7000b]/15 dark:bg-[#392222] dark:ring-[#6b3233] dark:text-red-400",
 }
 const label = "shrink-0 text-[13.5px] leading-5 font-[410]"
 const button = "gap-1.5 text-[13.25px] leading-5 text-foreground"
@@ -40,13 +40,13 @@ function LogRow({ step, detailed, complete, current, paused, stopped, notify }: 
   const Icon = current && paused ? Pause : step.icon
   const cancelled = !complete && stopped
   return (
-    <li className={`group flex h-[34px] items-center gap-2 overflow-hidden px-3 ${current ? "border-y bg-(--feed-footer)" : ""}`}>
+    <li className={`group flex h-[34px] items-center gap-2 overflow-hidden px-3 ${current ? "border-y bg-(--feed-current)" : ""}`}>
       <Icon className={`size-4 shrink-0 ${complete || current ? "" : "opacity-40"}`} />
       {step.tag && <span className="run-detail rounded-[6px] border border-(--feed-tag-edge) bg-(--feed-tag) px-[5px] py-px text-foreground">{step.tag}</span>}
       <span className={`${label} max-w-[60%] truncate ${complete || current ? "text-foreground" : ""} ${!complete && !current ? "text-[13.625px]" : current && !paused ? "run-active text-[13.75px] font-normal" : ""} ${cancelled ? "line-through" : ""}`}>
         {complete ? step.label : step.pending ?? step.label}
       </span>
-      {cancelled && <span className={`${badge} font-normal`}>Cancelled</span>}
+      {cancelled && <span className={`${badge} ${colors.Paused} font-normal`}>Cancelled</span>}
       <code className={`run-detail min-w-0 truncate ${cancelled ? "line-through" : ""}`}>{step.detail}</code>
       {complete && <>
         <RowActions step={step} notify={notify} />

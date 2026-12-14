@@ -54,6 +54,27 @@ Tipografi yang terukur:
 
 Ukuran dan bobot dengan pecahan adalah angka yang paling pas dengan referensi, bukan nilai bulat.
 
+### Tema terang
+
+Pratinjau publik ikut skema warna sistem, jadi tema terang diukur langsung terhadapnya, dengan cara yang sama seperti tema gelap. Angka lama yang berasal dari thumbnail tidak dipakai lagi.
+
+| Seluruh gambar | Terang | Gelap |
+| --- | ---: | ---: |
+| 1440×1000 | 0.544 | 0.585 |
+| 1024×1000 | 0.765 | 0.822 |
+| 768×1000 | 1.371 | 1.530 |
+| 390×1000 | 0.371 | 0.419 |
+
+Selisih kedua tema hampir sama karena asalnya sama: huruf dan isi yang sengaja diganti.
+
+Pointer di atas tiap kontrol dan klik pada kontrol yang berbeda menghasilkan 39 keadaan terang di 1440×1000. Dinilai sebagai perubahan terhadap halaman diam, 32 keadaan ada di bawah batas 8 dan 7 melewatinya, dengan nilai tertinggi 12.2. Semuanya klik: baris yang diklik menjadi aktif di replika tetapi tidak di referensi, dan menu Create, menu akun, serta sidebar tertutup berbeda (lihat [Keterbatasan blok ini](#keterbatasan-blok-ini)). Enam langkah Tab pertama juga dibandingkan. Di referensi Tab pertama jatuh ke merek di kiri atas. Di replika merek itu bukan tautan, jadi urutannya terpaut satu langkah.
+
+Yang dibetulkan setelah diukur langsung: latar halaman `#ffffff` dengan kartu `#fbfbfb` (dulu keduanya `#fcfcfc`), semua garis `#e5e5e5`, label Beta dan Pro, cincin fokus, dan sorotan: `#f3f3f3` di sidebar, `#f5f5f5` di bar atas.
+
+Untuk mengulang, ikuti [langkah 7 QA visual](../README.md#qa-visual) dan tunggu 4,5 detik sebelum mengambil gambar.
+
+Warna sorotan ikut dibetulkan di tema gelap: `#151515` di sidebar, `#181818` di bar atas, dan `#1c1c1c` di Manage Feeds.
+
 ### Mengulang pengukuran
 
 Tangkapan layar referensi tidak disertakan di repositori (lihat [Batas pengerjaan](../README.md#batas-pengerjaan-clean-room)). Ambil sendiri dari pratinjau publik `reui.io/preview/base/app-shell-13`, tema gelap, pada keempat ukuran di atas, lalu:
@@ -76,9 +97,9 @@ Setiap wilayah ditulis `x,y,lebar,tinggi` dan mengikuti kotak elemennya; wilayah
 
 - **Sisa selisih teks adalah cara rasteriser menggambar glyph, bukan ukuran, bobot, atau posisinya.** Referensi digambar dengan hinting: batang glyph lebih tebal dan garis datar lebih tipis daripada yang dihasilkan Edge di Windows tanpa hinting. Ukuran, posisi setiap kata, warna, dan jumlah tinta sama (seluruh teks dalam 0,5%; per baris 0,89–1,05); yang berbeda hanya sebaran *anti-aliasing*, 3–11 tingkat luma di dalam kotak teks. Teks gelap di atas terang (angka counter) dan ikon vektor cocok sampai 0,001–0,002.
 - **Di top bar, referensi menganti-alias dalam abu-abu**, tanpa garis warna ClearType seperti di sidebar dan halaman. Itu direproduksi dengan `backdrop-filter` pada bar, yang membuat teks dan ikonnya digambar di lapisan tersendiri (ikon 0,001, tombol pengalih 0,002).
-- **Tema terang tidak terukur.** Referensinya hanya thumbnail publik 1080×720, sebuah tangkapan yang diperkecil (0,75×), dan garisnya belum dipasang dengan cara yang ditulis di README. Beberapa warna berhasil dibaca darinya: latar baris aktif `#f3f3f3`, warna chip Beta dan Pro, label grup, titik hijau. Sisanya perkiraan, dan tidak ada angka untuk tema terang.
+- **Menu dan sidebar tertutup belum sesuai referensi**, di kedua tema. Menu akun di referensi berisi Profile, Preferences, Inbox, pilihan tema, dan Sign Out, dengan pintasan keyboard dan avatar di kepalanya; replika hanya berisi Profile, Settings, dan Sign out. Saat sidebar ditutup, referensi menyisakan deretan ikon di tepi kiri; di replika sidebar hilang seluruhnya.
 - **Skor top bar pada 390×844 (3,781) tinggi karena dua hal yang sengaja diganti**: tile merek dan foto avatar. Tombol-tombolnya sendiri bernilai 0,001–0,002.
-- **Keadaan tanpa referensi**: sidebar tersembunyi, menu `Create` dan menu akun, kursor di atas baris, cincin fokus, drawer di layar sempit, dan lebar antara 768 dan 1440px hanya diperiksa benar secara fungsi lewat tangkapan layar.
+- **Keadaan tanpa referensi**: menu `Create`, drawer di layar sempit, dan lebar antara 768 dan 1440px hanya diperiksa benar secara fungsi lewat tangkapan layar.
 - **Ada isi yang sengaja diganti**: logo dan wordmark (nama fiktif "Acme", ikon RSS), foto avatar (inisial), serta teks yang menyebut merek ("About Acme", "Search Acme"). Kartu feed dibiarkan kosong seperti di referensi.
 
 ## Memakai shell sebagai komponen

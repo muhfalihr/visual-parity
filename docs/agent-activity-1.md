@@ -1,4 +1,4 @@
-Approval Run Console menampilkan riwayat agen yang berhenti untuk meminta jawaban dan keputusan. Replika ini dibuat hanya dari tangkapan layar [pratinjau publik](https://reui.io/preview/base/agent-activity-1), termasuk bingkai rekaman interaksi dan gambar mini publik. Semua pengukuran replika memakai build produksi.
+Approval Run Console menampilkan riwayat agen yang berhenti untuk meminta jawaban dan keputusan. Replika ini dibuat hanya dari tangkapan layar [pratinjau publik](https://reui.io/preview/base/agent-activity-1), termasuk bingkai rekaman interaksi. Semua pengukuran replika memakai build produksi.
 
 ## Hasil pengukuran
 
@@ -201,21 +201,22 @@ Durasi diambil dari baris yang tampak saat pertanyaan, persetujuan dan hasil akh
 
 ### Tema terang
 
-Kedua gambar mini publik diukur pada 1080 × 720. Replika dirender pada 1440 × 960 dengan skala 2 lalu diperkecil.
+Pratinjau publik ikut skema warna sistem, jadi tema terang diukur langsung terhadapnya, dengan cara yang sama seperti tema gelap. Angka lama yang berasal dari thumbnail tidak dipakai lagi.
 
-| Kotak | Gelap (kontrol) | Terang |
+| Seluruh gambar | Terang | Gelap |
 | --- | ---: | ---: |
-| Seluruh gambar | 1.888 | 1.052 |
-| Kartu 324,48,432,374 | 5.250 | 5.034 |
-| Isian 355,256,388,24 | 6.386 | 7.831 |
+| 1440×1000 | 0.591 | 0.591 |
+| 1024×1000 | 0.831 | 0.830 |
+| 768×1000 | 1.108 | 1.107 |
+| 390×1000 | 2.132 | 2.117 |
 
-| Titik | Gelap acuan / build | Terang acuan / build |
-| --- | --- | --- |
-| Halaman 50,50 | #111111 / #121212 | #ffffff / #ffffff |
-| Kepala 330,60 | #1c1c1c / #1c1c1c | #f9f9f9 / #fafafa |
-| Panel 330,100 | #171717 / #171717 | #ffffff / #ffffff |
-| Baris aktif 330,222 | #1d1d1d / #1e1e1e | #fafafa / #fafafa |
-| Isian 600,270 | #282828 / #272727 | #fafafa / #fafafa |
+Selisih kedua tema hampir sama karena asalnya sama: huruf dan isi yang sengaja diganti.
+
+Pointer di atas tiap kontrol dan klik pada kontrol yang berbeda menghasilkan 19 keadaan terang di 1440×1000. Dinilai sebagai perubahan terhadap halaman diam, kotak 24 px terburuk bernilai 4.2 dan tidak ada yang melewati batas 8. Enam langkah Tab pertama juga dibandingkan, dan warna cincin fokusnya sama. Setelah Send ditekan saat isian kosong, referensi tetap menyorot isiannya; replika melepas fokusnya.
+
+Yang dibetulkan setelah diukur langsung: teks lencana (`yellow-900`, `red-800`, `emerald-900`, `violet-900`), isi lencana 10% dengan garis tepi 15%, garis kartu `#e5e5e5`, label layanan `#e7e7e7`, dan jalur progres `#e5e5e5`.
+
+Untuk mengulang, ikuti [langkah 7 QA visual](../README.md#qa-visual) dan tunggu 20 detik sebelum mengambil gambar.
 
 ### Mengulang pengukuran
 
@@ -231,9 +232,6 @@ b="http://localhost:4173/?theme=dark&bare=1#/$id"
 d="${b/4173/5173}"
 npm run build
 node $s-sizes.mjs "$u" "$r"
-for theme in light dark; do
-  node tools/read-image.mjs "$id-$theme.webp" "$r-$theme-thumb.png"
-done
 bash $s-extra.sh "$u" "$r"
 bash $s-keys.sh "$u" "$r"
 bash $s-approvalKeys.sh "$u" "$r"
@@ -258,14 +256,6 @@ node tools/diff.mjs "$r-1440x900.png" "$q-1440x900.png" \
 node tools/diff.mjs "$r-decide/approval.png" "$q-decide/approval.png" \
   prompt=433,370,574,104 top=433,370,574,6 left=433,370,6,104 \
   approve=473,435,74,28 revise=555,435,62,28 deny=625,435,54,28
-for theme in light dark; do
-  node tools/shot.mjs "${b/dark/$theme}" "$q-$theme-b2.png" --size 1440x960 --scale 2 --wait 8500
-  node tools/shrink.mjs "$q-$theme-b2.png" "$q-$theme-thumb.png" 1080x720
-  node tools/diff.mjs "$r-$theme-thumb.png" "$q-$theme-thumb.png" seluruh=0,0,1080,720 kartu=324,48,432,374 isian=355,256,388,24
-  for p in "$r" "$q"; do
-    node tools/png.mjs sample "$p-$theme-thumb.png" 50,50 330,60 330,100 330,222 600,270
-  done
-done
 bash $s-film.sh "$u" "$r"
 bash $s-more.sh "$u" "$r"
 bash $s-film.sh "$b" "$q"
@@ -306,7 +296,6 @@ Pusat Approve, Revise dan Deny masing-masing (510,449), (586,449), (652,449). Ke
 - Label layanan diganti dengan `ops` dan `issues`. Lebarnya setelah pembulatan 32 dan 52 px. Tag pertama bernilai 20.699. Tiket memakai kode fiktif LAB-482. Ikon Lucide menggantikan aset asli. Teks yang disalin dan tujuan eksternal tidak dapat dibaca dari piksel. Tombol buka menampilkan pemberitahuan lokal.
 - Kotak Copy value berada di (696,84) dan berukuran 88 × 28 pada keduanya. Strip kirinya masih bernilai 3.052 di sudut lengkung. Pada urutan persetujuan, tooltip Copy link, Open file dan Copy path bergeser 1 px ke kiri. Lebar Open link berbeda 2 px dan Open console berbeda 1 px. Letak tombol mengikuti lebar teks di depannya.
 - Pada empat langkah setelah mengetik Both, kotak perubahan build lebih tinggi 101 px. Ada 9 piksel di tepi huruf di bawah isian yang berubah saat fokus berpindah. Bila dihitung hanya pada y < 384, keempat kotak fokus sama dengan acuan.
-- Gambar mini menampilkan cincin fokus, sedangkan tangkapan build dengan penunjuk diam tidak menampilkannya. Skor isian 7.831 pada tema terang dan 6.386 pada kontrol gelap turut dipengaruhi perbedaan ini. Warna dan interaksi tema terang hanya diperiksa sejauh yang tersedia di gambar mini.
 - Selisih waktu tampak paling besar saat restart dengan jeda manual (50 ms). Awal dan akhir langkah ditandai bingkai pertama yang menunjukkan perubahan tata letak. Langkah kedua berbeda 17 ms. Pesan masuk berbeda 33 ms dan keluar 17 ms pada titik sampel. Hasil bisa berubah mengikuti waktu pengiriman bingkai.
 - Kilau teks aktif di build lebih kuat. Pada area (456,217,164,16), perubahan maksimum jumlah luma per kolom sebesar 619 di build dan 38 pada acuan. Durasi rekaman sampel terlalu pendek untuk menentukan periode kilau acuan secara andal. Kurva setiap tombol belum diukur terpisah. Tidak ada pengujian pembaca layar, operasi penyedia layanan atau isi papan klip acuan.
 

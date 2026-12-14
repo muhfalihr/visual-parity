@@ -470,8 +470,8 @@ export function VoiceCallsDashboard({
         </TabsList>
 
         {/* the inset colour shows one pixel on each side of the outline and two below it, as in the reference */}
-        <div className="rounded-[11px] bg-(--d4-inset) px-px pb-0.5">
-          <div className="relative rounded-[10px] border border-border p-4">
+        <div className="rounded-[11px] bg-(--d4-gap) px-px pb-0.5">
+          <div className="relative rounded-[10px] border border-border bg-(--d4-inset-fill) p-4 shadow-(--d4-inset-shadow)">
             {chartOptions.minMax && <ChartLegend kpi={kpi} />}
             <CallsChart points={kpi.series} name={kpi.label} format={kpi.format} smooth={chartOptions.smooth} area={chartOptions.area} />
             <Button
@@ -513,10 +513,10 @@ export function VoiceCallsDashboard({
               </SelectContent>
             </Select>
           </CardHeader>
-          <div className="mx-0.5 rounded-[11px] bg-(--d4-inset) px-px pb-0.5">
+          <div className="mx-0.5 rounded-[11px] bg-(--d4-gap) px-px pb-0.5">
             {/* under the agents the list ends sixteen pixels below the last bar; beside the
              * integrations it reaches further down, as in the reference */}
-            <ul className="rounded-[10px] border border-border pt-[10px] pr-[15px] pb-2.5 pl-4 lg:pb-4">
+            <ul className="rounded-[10px] border border-border bg-(--d4-inset-fill) shadow-(--d4-inset-shadow) pt-[10px] pr-[15px] pb-2.5 pl-4 lg:pb-4">
               {view.agents.map((agent) => (
                 <li key={agent.name} className="flex h-11 items-center gap-3.5">
                   <div className="relative h-8 flex-1 overflow-hidden rounded-full bg-(--d4-track)">
@@ -554,10 +554,10 @@ export function VoiceCallsDashboard({
               <SquareArrowOutUpRightIcon className="mt-px size-3.5 text-muted-foreground" />
             </Button>
           </CardHeader>
-          <div className="mx-0.5 rounded-[11px] bg-(--d4-inset) px-px pb-0.5 lg:min-h-0 lg:flex-1">
+          <div className="mx-0.5 rounded-[11px] bg-(--d4-gap) px-px pb-0.5 lg:min-h-0 lg:flex-1">
             {/* beside the agents the panel takes the height of the card, and the last connection is
              * cut off by its outline, as in the reference; under the agents it is as tall as its rows */}
-            <ul className="overflow-hidden rounded-[10px] border border-border lg:h-0 lg:min-h-full">
+            <ul className="overflow-hidden rounded-[10px] border border-border bg-(--d4-inset-fill) shadow-(--d4-inset-shadow) lg:h-0 lg:min-h-full">
               {integrations.map((integration, index) => (
                 <IntegrationRow
                   key={integration.name}

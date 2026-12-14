@@ -90,16 +90,22 @@ Hurufnya Inter. Dengan ukuran dan bobot ini kotak teksnya bernilai 0.000 sampai 
 
 ### Tema terang
 
-| Wilayah pada thumbnail 1080×720 | Gelap (kontrol) | Terang |
-| --- | ---: | ---: |
-| Seluruh gambar | 1.375 | 0.552 |
-| Judul 202,36,100,16 | 5.757 | 4.031 |
-| Keterangan 202,54,402,16 | 4.213 | 2.977 |
-| Build Connector 785,48,92,22 | 4.490 | 5.178 |
-| Kartu 254,80,618,338 | 1.712 | 1.256 |
-| Garis antarbaris 700,118,80,24 | 0.333 | 0.167 |
+Pratinjau publik ikut skema warna sistem, jadi tema terang diukur langsung terhadapnya, dengan cara yang sama seperti tema gelap. Angka lama yang berasal dari thumbnail tidak dipakai lagi.
 
-Warna dasar halaman dan daftar sama, #ffffff. Bingkai kartu terbaca #f7f7f7 di thumbnail dan #f5f5f5 di build: sela 3 piksel itu bercampur dengan garisnya saat gambar dikecilkan. Sorotan di tema terang tidak punya referensi.
+| Seluruh gambar | Terang | Gelap |
+| --- | ---: | ---: |
+| 1440×1000 | 0.129 | 0.115 |
+| 1024×1000 | 0.182 | 0.162 |
+| 768×1000 | 0.242 | 0.216 |
+| 390×1000 | 0.477 | 0.424 |
+
+Selisih kedua tema hampir sama karena asalnya sama: huruf dan isi yang sengaja diganti.
+
+Pointer di atas tiap kontrol dan klik pada kontrol yang berbeda menghasilkan 16 keadaan terang di 1440×1000. Dinilai sebagai perubahan terhadap halaman diam, kotak 24 px terburuk bernilai 1.0 dan tidak ada yang melewati batas 8. Enam langkah Tab pertama juga dibandingkan, dan warna cincin fokusnya sama.
+
+Yang dibetulkan setelah diukur langsung: ubin ikon `#f9f9f9` dengan tepi putih 2 px dan bayangannya, dan garis tepi lencana 15%.
+
+Untuk mengulang, ikuti [langkah 7 QA visual](../README.md#qa-visual) dan tunggu 4,5 detik sebelum mengambil gambar.
 
 ### Mengulang pengukuran
 
@@ -118,8 +124,6 @@ node tools/diff.mjs r1440x900.png b1440x900.png judul=268,48,130,20 tanpaikon=34
 ```
 
 Pusat tombol di 1440×900: Build Connector 1108,78; Configure baris 1 1104,141; Install baris 4 1117,333. Sorotan diambil 450 ms setelah pointer tiba, tekanan setelah 80 dan 600 ms, langkah keyboard setelah 250 ms. Dev dan build tidak berbeda satu piksel pun di 1440×900 dan 390×1100.
-
-Thumbnail diambil pada 1440×960 skala 2, lalu dikecilkan dengan `tools/shrink.mjs` ke 1080x720.
 
 ## Keterbatasan blok ini
 

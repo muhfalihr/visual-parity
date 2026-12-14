@@ -11,7 +11,7 @@ html[data-block="settings-4"] {
   --muted-foreground: #737373;
   --border: #e5e5e5;
   --connections-shell: #fafafa;
-  --connections-edge: #ededed;
+  --connections-edge: #e5e5e5;
 }
 
 html.dark[data-block="settings-4"] {

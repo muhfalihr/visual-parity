@@ -1,8 +1,8 @@
 /*
  * Design tokens for the app shell replica.
  *
- * Every value was estimated by sampling the public reference screenshots (light and dark) with
- * tools/png.mjs. They are scoped to this block through html[data-block], so portal content
+ * Every value was read on the public preview with tools/png.mjs, in the dark and in the light
+ * colour scheme. They are scoped to this block through html[data-block], so portal content
  * (menus, tooltips) inherits them too and nothing leaks into other blocks.
  */
 
@@ -23,13 +23,13 @@ html[data-block="app-shell-1"] {
   --accent-foreground: #171717;
   --border: #e6e6e6;
   --input: #e6e6e6;
-  --ring: #a3a3a3;
-  --sidebar: #ffffff;
+  --ring: #a1a1a1;
+  --sidebar: #fcfcfc;
   --sidebar-foreground: #171717;
   --sidebar-accent: #f0f0f0;
   --sidebar-accent-foreground: #171717;
-  --sidebar-border: #e6e6e6;
-  --sidebar-ring: #a3a3a3;
+  --sidebar-border: #e5e5e5;
+  --sidebar-ring: #a1a1a1;
 
   /* geometry */
   --sh-rail: 48px;
@@ -40,25 +40,25 @@ html[data-block="app-shell-1"] {
   --sh-radius-panel: 10px;
 
   /* surfaces that are not part of the shared token set */
-  --sh-panel: #ffffff;
+  --sh-panel: #fdfdfd;
   --sh-panel-border: #e0e0e0;
-  --sh-hover: #f5f5f5;
+  --sh-hover: #f0f0f0;
   --sh-active: #f0f0f0;
   --sh-active-ink: #262626;
   /* --sh-quiet is the muted text colour; --sh-label the sidebar's group labels */
   --sh-quiet: #737373;
   --sh-label: #5d5d5d;
-  --sh-handle: #a3a3a3;
+  --sh-handle: #9d9d9d;
   --sh-tile: #171717;
   --sh-tile-ink: #fafafa;
   --sh-user-card: #ffffff;
-  --sh-user-card-border: #e6e6e6;
-  --sh-tag-bg: #f5f5f5;
-  --sh-tag-border: #e2e2e2;
+  --sh-user-card-border: #e5e5e5;
+  --sh-tag-bg: transparent;
+  --sh-tag-border: #e5e5e5;
   --sh-tag-text: #171717;
-  --sh-ok-bg: #e3f7f0;
-  --sh-ok-border: #bfe9db;
-  --sh-ok-text: #059669;
+  --sh-ok-bg: rgb(0 188 125 / 10%);
+  --sh-ok-border: rgb(0 188 125 / 15%);
+  --sh-ok-text: #004f3b;
 
   /* service status colours */
   --sh-green: #00bc7d;
@@ -95,7 +95,7 @@ html.dark[data-block="app-shell-1"] {
 
   --sh-panel: #101010;
   --sh-panel-border: #202020;
-  --sh-hover: #1b1b1b;
+  --sh-hover: #1f1f1f;
   --sh-active: #1f1f1f;
   --sh-active-ink: #e5e5e5;
   --sh-quiet: #a3a3a3;

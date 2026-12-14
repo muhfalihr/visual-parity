@@ -32,7 +32,7 @@ export const BRAND = "Acme"
 
 const QUIET_ICON = "text-(--fd-quiet) hover:text-foreground"
 const GHOST =
-  "outline-none transition-colors hover:bg-(--fd-hover) focus-visible:ring-2 focus-visible:ring-ring aria-expanded:bg-(--fd-hover)"
+  "outline-none transition-colors hover:bg-(--fd-hover) dark:hover:bg-(--fd-hover) focus-visible:ring-2 focus-visible:ring-ring aria-expanded:bg-(--fd-hover)"
 
 /** "AB" from a person's name. */
 function initialsOf(name: string) {
@@ -85,7 +85,7 @@ function AccountMenu({ user }: { user: FeedUser }) {
           <button
             type="button"
             aria-label="Account menu"
-            className={`${GHOST} ml-2 inline-flex size-8 shrink-0 items-center justify-center rounded-lg`}
+            className={`ml-2 outline-none focus-visible:ring-2 focus-visible:ring-ring inline-flex size-8 shrink-0 items-center justify-center rounded-lg`}
           >
             <span className="relative size-7">
               <Avatar className="size-7 after:hidden">
@@ -154,7 +154,7 @@ export function FeedHeader({
           aria-label="Toggle navigation"
           aria-expanded={sidebarOpen}
           onClick={onToggleSidebar}
-          className="text-foreground hover:bg-transparent aria-expanded:bg-transparent aria-expanded:text-foreground md:text-(--fd-quiet) md:aria-expanded:text-(--fd-quiet)"
+          className="text-foreground hover:bg-(--fd-hover) aria-expanded:bg-transparent aria-expanded:hover:bg-(--fd-hover) dark:hover:bg-(--fd-hover) aria-expanded:text-foreground md:text-(--fd-quiet) md:aria-expanded:text-(--fd-quiet)"
         >
           <PanelLeftIcon />
         </Button>

@@ -1,6 +1,6 @@
 # App Connections
 
-Daftar integrasi per kategori dengan status dan tindakan untuk setiap aplikasi. Replika ini dibuat hanya dari tangkapan layar dan rekaman piksel [pratinjau publik](https://reui.io/preview/base/settings-4) serta dua thumbnail publik. Interaksi acuan dilakukan dengan pointer dan keyboard.
+Daftar integrasi per kategori dengan status dan tindakan untuk setiap aplikasi. Replika ini dibuat hanya dari tangkapan layar dan rekaman piksel [pratinjau publik](https://reui.io/preview/base/settings-4). Interaksi acuan dilakukan dengan pointer dan keyboard.
 
 ## Hasil pengukuran
 
@@ -129,20 +129,22 @@ Inter Variable pada build. Ukuran dan tinggi baris dalam px.
 
 ### Tema terang
 
-Thumbnail publik dibandingkan dengan build 1440×960 pada skala 2 yang diperkecil ke 1080×720. Tema gelap menjadi kontrol.
+Pratinjau publik ikut skema warna sistem, jadi tema terang diukur langsung terhadapnya, dengan cara yang sama seperti tema gelap. Angka lama yang berasal dari thumbnail tidak dipakai lagi.
 
-| Tema | Seluruh | Kartu 252,36,576,684 | Panel 255,84,570,217 |
-|---|---:|---:|---:|
-| Terang | 0,638 | 1,245 | 1,060 |
-| Gelap | 1,206 | 1,404 | 1,239 |
+| Seluruh gambar | Terang | Gelap |
+| --- | ---: | ---: |
+| 1440×1000 | 0.144 | 0.122 |
+| 1024×1000 | 0.202 | 0.171 |
+| 768×1000 | 0.269 | 0.228 |
+| 390×1000 | 0.452 | 0.406 |
 
-| Titik | Terang acuan / build | Gelap acuan / build |
-|---|---|---|
-| Latar 15,15 | #ffffff / #ffffff | #111111 / #121212 |
-| Kartu 260,50 | #fafafa / #fafafa | #1b1b1b / #1c1c1c |
-| Panel 500,150 | #ffffff / #ffffff | #171717 / #171717 |
-| Tombol 698,61 | #171717 / #171717 | #e7e7e7 / #e5e5e5 |
-| Wadah ikon 278,150 | #f9f9f9 / #fafafa | #1f1f1f / #202020 |
+Selisih kedua tema hampir sama karena asalnya sama: huruf dan isi yang sengaja diganti.
+
+Pointer di atas tiap kontrol dan klik pada kontrol yang berbeda menghasilkan 19 keadaan terang di 1440×1000. Dinilai sebagai perubahan terhadap halaman diam, kotak 24 px terburuk bernilai 0.1 dan tidak ada yang melewati batas 8. Enam langkah Tab pertama juga dibandingkan, dan warna cincin fokusnya sama.
+
+Yang dibetulkan setelah diukur langsung: garis kartu `#e5e5e5` (dulu `#ededed`) dan ubin ikon `#f9f9f9` dengan tepi putih 2 px dan bayangannya.
+
+Untuk mengulang, ikuti [langkah 7 QA visual](../README.md#qa-visual) dan tunggu 4,5 detik sebelum mengambil gambar.
 
 ### Mengulang pengukuran
 
@@ -181,11 +183,6 @@ python $k-timing.py $q/{ref,build}-frames.txt
 for f in $q/{ref,build}-frames.txt; do
   node $s/d4-ease.mjs 933 925 "$(awk '$1=="button" && $2>0 && $2<240 {print $2":"$6}' "$f" | paste -sd,)"
 done
-for theme in light dark; do
-  curl -fsSL "https://reui.io/thumbnails/blocks/settings-4-$theme.webp" -o "$r-$theme.webp"
-  node tools/read-image.mjs "$r-$theme.webp" "$r-$theme-thumb.png"
-done
-bash $k-thumb.sh
 ```
 
 `check.sh` memanggil `regions.sh` untuk kotak di tabel, lalu membandingkan dev dengan build pada toleransi 0 dan 3. `residual.py` melewati kotak ikon 16×16 dan nama 85×20 di baris keenam. `frames.py` mencatat kotak perubahan seluruh layar dan sampel per bingkai. Gunakan waktu pertama dan terakhir kotak yang terkait aksi di `marks.txt`. Untuk pembukaan menu sertakan bingkai awal sebelum 520 ms bila ada, misalnya 519–602 dan 518–618 ms di build. Untuk titik warna gunakan selisih lebih dari 0 lalu toleransi 1.
@@ -213,7 +210,7 @@ Pusat tombol baru (1004,81), pemicu (1071,211), (1071,280) dan (1071,933). Sorot
 - Logo layanan diganti ikon Lucide dan satu nama contoh diganti SkillPath. Contoh selisihnya 39,827 dan 39,549. Posisi kontrol tidak bergeser. Di luar pengganti, rata-rata tertinggi 0,00613 pada layar sempit.
 - Kotak Slack masih 0,015. Selisih lokal terbesar di luar pengganti 33,5 tingkat pada (443,203) di ujung huruf. Penyebab tepatnya belum dipastikan. Bentuk sudut dan tepi antialias lencana serta pemicu menyisakan 0,085–0,125, bergantung kotak dan keadaan.
 - Perbedaan waktu pengambilan bingkai terlihat saat menekan tombol (0,34 per blok) dan saat pointer meninggalkan pemicu pertama (selisih 34 ms). Waktu fokus setelah Escape di acuan tidak tersedia. Indikator pemuatan situs tidak disalin.
-- Tema terang hanya bisa diuji lewat thumbnail terkompresi. Selisih warna pada lima titik hingga 2 tingkat di kontrol gelap. Interaksi terang tidak terukur pada acuan. Tidak ada koneksi ke layanan nyata.
+- Tidak ada koneksi ke layanan nyata.
 
 ## Memakai AppConnections sebagai komponen
 

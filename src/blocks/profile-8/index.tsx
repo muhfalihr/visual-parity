@@ -18,11 +18,11 @@ import {
 
 import "./billing.css"
 
-const AMBER = "bg-yellow-500/10 text-yellow-900 border-yellow-500/10 dark:bg-yellow-500/15 dark:text-yellow-500 dark:border-yellow-500/25"
-const GREEN = "bg-emerald-500/10 text-emerald-900 border-emerald-500/10 dark:bg-emerald-500/15 dark:text-emerald-500 dark:border-emerald-500/25"
+const AMBER = "bg-yellow-500/10 text-yellow-900 border-yellow-500/15 dark:bg-yellow-500/15 dark:text-yellow-500 dark:border-yellow-500/25"
+const GREEN = "bg-emerald-500/10 text-emerald-900 border-emerald-500/15 dark:bg-emerald-500/15 dark:text-emerald-500 dark:border-emerald-500/25"
 const BADGE = "inline-flex h-5 shrink-0 items-center rounded-[6px] border px-[5px] text-xs font-medium"
 const CARD = "overflow-hidden rounded-xl bg-card text-foreground ring-1 ring-foreground/10"
-const TILE = "flex shrink-0 items-center justify-center border border-(--billing-deep) bg-muted shadow-sm"
+const TILE = "flex shrink-0 items-center justify-center border border-(--billing-deep) bg-muted text-(--billing-tile-ink) shadow-[inset_0_0_0_1px_#fff,0_1px_3px_rgb(0_0_0/0.12),0_1px_3px_-1px_rgb(0_0_0/0.05)] dark:shadow-sm"
 
 const STATUS: Record<Invoice["status"], { label: string; className: string }> = {
   credited: { label: "Credited", className: AMBER },

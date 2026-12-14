@@ -165,20 +165,22 @@ Summary menghilangkan durasi namun tetap menampilkan detail. Raw juga memperliha
 
 ### Tema terang
 
-| Wilayah pada thumbnail | Gelap | Terang |
-| --- | ---: | ---: |
-| Seluruh 1080×720 | 1.913 | 1.021 |
-| Kartu 323,47,434,343 | 5.738 | 5.291 |
-| Atas 338,45,400,6 | 2.254 | 0.831 |
-| Isi 635,106,75,35 | 0.000 | 0.000 |
-| Kaki 550,354,120,28 | 0.000 | 0.000 |
+Pratinjau publik ikut skema warna sistem, jadi tema terang diukur langsung terhadapnya, dengan cara yang sama seperti tema gelap. Angka lama yang berasal dari thumbnail tidak dipakai lagi.
 
-| Sampel | Gelap publik / build | Terang publik / build |
-| --- | --- | --- |
-| Halaman 5,5 | #111111 / #121212 | #ffffff / #ffffff |
-| Kartu 646,116 | #171717 / #171717 | #ffffff / #ffffff |
-| Kaki 610,375 | #1e1e1e / #1e1e1e | #fafafa / #fafafa |
-| Atas 580,48 | #1b1b1b / #191919 | #fefefe / #fdfdfd |
+| Seluruh gambar | Terang | Gelap |
+| --- | ---: | ---: |
+| 1440×1000 | 0.756 | 0.762 |
+| 1024×1000 | 1.063 | 1.072 |
+| 768×1000 | 1.417 | 1.429 |
+| 390×1000 | 2.143 | 2.151 |
+
+Selisih kedua tema hampir sama karena asalnya sama: huruf dan isi yang sengaja diganti.
+
+Pointer di atas tiap kontrol dan klik pada kontrol yang berbeda menghasilkan 25 keadaan terang di 1440×1000. Dinilai sebagai perubahan terhadap halaman diam, kotak 24 px terburuk bernilai 5.3 dan tidak ada yang melewati batas 8. Enam langkah Tab pertama juga dibandingkan, dan warna cincin fokusnya sama.
+
+Yang dibetulkan setelah diukur langsung: latar baris yang berjalan `#f5f5f5` (dulu `#fafafa`), lencana status dengan teks gelap, garis kartu `#e6e6e6`, dan label layanan `#e7e7e7`.
+
+Untuk mengulang, ikuti [langkah 7 QA visual](../README.md#qa-visual) dan tunggu 20 detik sebelum mengambil gambar.
 
 ### Mengulang pengukuran
 
@@ -273,24 +275,12 @@ def skor(R, B, R0, B0):
 
 Untuk waktu, rekam `Page.startScreencast` dalam PNG dengan `everyNthFrame: 1`. Simpan waktu tiap aksi dan frame. Baca perubahan seluruh gambar lalu piksel pada tabel. Abaikan frame salah ukuran dan ulangi rekaman yang rusak. Gunakan koordinat pointer di atas dikurangi 17 pada x untuk lebar 1406. Rekam muat dan Rerun sampai Done, menu buka dan tutup, klik salin dan buka, Pause, Resume, Stop dan notifikasi sampai menghilang. Untuk indikator, ambil frame 250–1300 ms sejak Rerun. Hitung sudut momen pertama luma setelah mengurangi latar 30 terhadap pusat kotak. Buka lilitan sudut lalu bagi 2π dengan kemiringan regresi linear terhadap waktu.
 
-```bash
-for t in dark light
-do
-  curl -fsSL "https://reui.io/thumbnails/blocks/$id-$t.webp" -o "$id-$t.webp"
-  node tools/read-image.mjs "$id-$t.webp" r-$t.png
-  node tools/shot.mjs "http://localhost:4173/?theme=$t&bare=1#/$id" large-$t.png --size 1440x960 --scale 2 --wait 10500
-  node tools/shrink.mjs large-$t.png b-$t.png 1080x720
-  node tools/diff.mjs r-$t.png b-$t.png seluruh=0,0,1080,720 kartu=323,47,434,343 atas=338,45,400,6 bidang=635,106,75,35 kaki=550,354,120,28
-  node tools/png.mjs sample b-$t.png 5,5 646,116 610,375 580,48
-done
-```
-
 ## Keterbatasan blok ini
 
 - Foto diganti MW dan nama menjadi Marina Weiss. Lebar nama memungkinkan Started tetap di x=577 pada keduanya. Label layanan menjadi `issues` dan tiket menjadi `LAB-482`. Detail terakhir mulai di x=644 pada keduanya. Ikon memakai Lucide. Sisa bentuk huruf dan posisi subpiksel terlihat pada skor judul dan daftar. Sudut kartu 0.105 adalah hasil terendah dari uji radius, pada 14 px.
 - Pergeseran terbesar pada keyboard ada di Tab keenam. Tepi kiri Copy query bergeser 3 px, lebarnya berkurang 1 px. Tooltip mengikuti posisi akhir detail. Pada Pause 80 ms dan pesan buka berkas, lihat kedua skor di bagian keadaan.
 - Notifikasi Rerun mencapai warna akhir 34 ms lebih awal dan kembali ke latar 83 ms lebih lambat pada titik sampel. Siklus kilau teks aktif dan kurva tiap ikon belum diukur terpisah. Ikon sementara berbentuk kotak selama aset publik dimuat tidak ditiru.
-- Interaksi diuji pada desktop gelap. Tema terang hanya diukur terhadap thumbnail. Warna hover terang, hasil clipboard, isi berkas yang diunduh dari referensi dan tujuan eksternal tidak diperiksa. Tidak ada pekerjaan sungguhan yang dibatalkan atau dijalankan.
+- Waktu animasi diukur pada desktop gelap. Hasil clipboard, isi berkas yang diunduh dari referensi dan tujuan eksternal tidak diperiksa. Tidak ada pekerjaan sungguhan yang dibatalkan atau dijalankan.
 
 ## Memakai LiveRunFeed sebagai komponen
 

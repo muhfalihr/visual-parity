@@ -8,13 +8,13 @@ const STATUS: Record<AppStatus, { label: string; className: string }> = {
   connected: {
     label: "Connected",
     className:
-      "bg-emerald-500/10 text-emerald-900 border-emerald-500/10 dark:bg-emerald-500/15 dark:text-emerald-500 dark:border-emerald-500/25",
+      "bg-emerald-500/10 text-emerald-900 border-emerald-500/15 dark:bg-emerald-500/15 dark:text-emerald-500 dark:border-emerald-500/25",
   },
   available: { label: "Available", className: "bg-secondary text-secondary-foreground border-transparent" },
   preview: {
     label: "Preview",
     className:
-      "bg-violet-500/10 text-violet-900 border-violet-500/10 dark:bg-violet-500/15 dark:text-violet-500 dark:border-violet-500/25",
+      "bg-violet-500/10 text-violet-900 border-violet-500/15 dark:bg-violet-500/15 dark:text-violet-500 dark:border-violet-500/25",
   },
 }
 
@@ -53,7 +53,7 @@ export function ConnectedApps({
           <ul className="divide-y divide-border rounded-[10px] border border-border bg-card shadow-xs">
             {apps.map((app) => (
               <li key={app.id} className="flex items-center gap-2.5 px-[15px] py-[11px] sm:px-[17px]">
-                <span className="flex size-10 shrink-0 items-center justify-center rounded-[10px] border border-(--apps-tile-edge) bg-(--apps-tile) shadow-sm">
+                <span className="flex size-10 shrink-0 items-center justify-center rounded-[10px] border border-(--apps-tile-edge) bg-(--apps-tile) shadow-[inset_0_0_0_1px_#fff,0_1px_3px_rgb(0_0_0/0.12),0_1px_3px_-1px_rgb(0_0_0/0.05)] dark:shadow-sm">
                   <app.icon aria-hidden className={`size-5 ${app.iconClassName ?? ""}`} />
                 </span>
                 <div className="min-w-0 flex-1">

@@ -52,10 +52,10 @@ const TOAST_TIME = 4000
 const TOAST_EXIT = 200
 
 const TONES = {
-  green: "bg-emerald-500/10 text-emerald-900 ring-emerald-500/10 dark:bg-emerald-500/15 dark:text-emerald-500 dark:ring-emerald-500/25",
-  red: "bg-destructive/10 text-red-900 ring-destructive/10 dark:bg-destructive/15 dark:text-destructive dark:ring-destructive/25",
-  amber: "bg-yellow-500/10 text-yellow-900 ring-yellow-500/10 dark:bg-yellow-500/15 dark:text-yellow-500 dark:ring-yellow-500/25",
-  violet: "bg-violet-500/10 text-violet-900 ring-violet-500/10 dark:bg-violet-500/15 dark:text-violet-500 dark:ring-violet-500/25",
+  green: "bg-emerald-500/10 text-emerald-900 ring-emerald-500/15 dark:bg-emerald-500/15 dark:text-emerald-500 dark:ring-emerald-500/25",
+  red: "bg-destructive/10 text-red-900 ring-destructive/15 dark:bg-destructive/15 dark:text-destructive dark:ring-destructive/25",
+  amber: "bg-yellow-500/10 text-yellow-900 ring-yellow-500/15 dark:bg-yellow-500/15 dark:text-yellow-500 dark:ring-yellow-500/25",
+  violet: "bg-[#8e51ff]/10 text-violet-900 ring-[#8e51ff]/15 dark:bg-violet-500/15 dark:text-violet-500 dark:ring-violet-500/25",
   neutral: "bg-(--rr-neutral) text-(--rr-strong) ring-border",
 }
 type Tone = keyof typeof TONES

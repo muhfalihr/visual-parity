@@ -1,0 +1,42 @@
+@import "@fontsource-variable/inter";
+
+html[data-block="settings-9"] {
+  --font-sans: "Inter Variable", sans-serif;
+  font-family: var(--font-sans);
+  --radius: 10px;
+  --background: #fff;
+  --foreground: #000;
+  --card: #fff;
+  --popover: #fff;
+  --popover-foreground: #0a0a0a;
+  --accent: #f5f5f5;
+  --accent-foreground: #171717;
+  --primary: #171717;
+  --primary-foreground: #fafafa;
+  --muted-foreground: #737373;
+  --border: #e5e5e5;
+  --input: #e5e5e5;
+  --ring: #a1a1a1;
+  --prefs-header: #fafafa;
+  --prefs-edge: #e5e5e5;
+  --prefs-focus: #d0d0d0;
+}
+
+html.dark[data-block="settings-9"] {
+  --background: #121212;
+  --foreground: #fff;
+  --card: #171717;
+  --popover: #171717;
+  --popover-foreground: #fafafa;
+  --accent: #262626;
+  --accent-foreground: #fafafa;
+  --primary: #e5e5e5;
+  --primary-foreground: #171717;
+  --muted-foreground: #a1a1a1;
+  --border: rgb(255 255 255 / 10%);
+  --input: rgb(255 255 255 / 15%);
+  --ring: #737373;
+  --prefs-header: #1c1c1c;
+  --prefs-edge: rgb(240 255 255 / 6.3%);
+  --prefs-focus: #424242;
+}

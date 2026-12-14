@@ -4,6 +4,7 @@ import { ApprovalRunConsole } from "@/blocks/agent-activity-1"
 import { LiveRunFeed } from "@/blocks/agent-activity-2"
 import { RunOutcomeReport } from "@/blocks/agent-activity-5"
 import { AppConnections } from "@/blocks/settings-4"
+import { WorkspacePreferences } from "@/blocks/settings-9"
 import { AppShell } from "@/blocks/app-shell-1"
 import { AgentsConsole } from "@/blocks/app-shell-10"
 import { FeedShell } from "@/blocks/app-shell-13"
@@ -124,6 +125,12 @@ export const blocks: BlockEntry[] = [
     title: "App Connections",
     summary: "Daftar integrasi per kategori dengan status koneksi dan menu tindakan tiap aplikasi.",
     Component: AppConnections,
+  },
+  {
+    id: "settings-9",
+    title: "General & Display",
+    summary: "Preferensi ruang kerja untuk tata letak, tanggal, penyuntingan, tema dan aksesibilitas.",
+    Component: WorkspacePreferences,
   },
   {
     id: "settings-16",

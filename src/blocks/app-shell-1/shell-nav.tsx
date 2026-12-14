@@ -1,191 +1,176 @@
-import * as React from "react"
+import type { ReactElement, ReactNode } from "react"
 import { cn } from "cn"
-import { ChevronDownIcon } from "lucide-react"
+import { ChevronDownIcon, CopyIcon, EllipsisIcon, ExternalLinkIcon, StarIcon, Trash2Icon } from "lucide-react"
 
-import { Collapsible, CollapsibleContent } from "@/components/ui/collapsible"
-import { Popover, PopoverContent, PopoverTrigger } from "@/components/ui/popover"
+import { Collapsible, CollapsibleContent, CollapsibleTrigger } from "@/components/ui/collapsible"
+import {
+  DropdownMenu,
+  DropdownMenuContent,
+  DropdownMenuGroup,
+  DropdownMenuItem,
+  DropdownMenuLabel,
+  DropdownMenuSeparator,
+  DropdownMenuTrigger,
+} from "@/components/ui/dropdown-menu"
 import { Tooltip, TooltipContent, TooltipTrigger } from "@/components/ui/tooltip"
 
-import { useRail, useShell } from "./shell-context"
-import type { ShellChild, ShellEntry, ShellGroup, ShellLink, ShellTone } from "./shell-model"
+import { useShell } from "./shell-context"
+import type { ShellEntry, ShellGroup, ShellLink, ShellTone } from "./shell-model"
 
-/** A 32px navigation row. */
-const ROW =
-  "flex h-8 w-full min-w-0 items-center gap-2 overflow-hidden rounded-(--sh-radius-item) px-2 text-sm font-[430] tracking-[0.15px] text-sidebar-foreground outline-none transition-colors hover:bg-(--sh-hover) focus-visible:ring-2 focus-visible:ring-ring data-active:bg-(--sh-active) data-active:font-medium data-active:tracking-[0.4px] data-active:text-(--sh-active-ink)"
-/** The 16px slot at the start of a row; holds an icon or a status dot. */
-const SLOT = "flex size-4 shrink-0 items-center justify-center [&>svg]:size-4"
-/** Row text. Fades out when the sidebar folds into the icon rail. */
-const LABEL =
-  "min-w-0 truncate text-left transition-opacity duration-200 group-data-[rail=true]:opacity-0"
-/** Adornments after the label: tag, counter, chevron. */
-const END =
-  "ml-auto flex shrink-0 items-center transition-opacity duration-200 group-data-[rail=true]:opacity-0"
-/** A tag chip. Its 11px line box drops the text a pixel below where `leading-none` puts it, as in the reference. */
+const RING = "outline-none focus-visible:ring-2 focus-visible:ring-sidebar-ring"
+/** A navigation row: 32px high, and a 32px square in the rail. */
+const ROW = `flex h-8 w-full min-w-0 items-center gap-2 overflow-hidden rounded-lg p-2 text-left text-sm text-sidebar-foreground transition-[width,height,padding] hover:bg-(--sh-active) hover:text-(--sh-active-ink) data-active:bg-(--sh-active) data-active:font-medium data-active:text-(--sh-active-ink) group-data-[rail=true]:size-8 [&_svg]:size-4 [&_svg]:shrink-0 ${RING}`
+const SUB_ROW = `flex h-7 w-full min-w-0 items-center overflow-hidden rounded-lg px-2 text-left text-sm text-sidebar-foreground hover:bg-(--sh-active) hover:text-(--sh-active-ink) data-active:bg-(--sh-active) data-active:text-(--sh-active-ink) ${RING}`
+const LINK_ROW = `flex h-7 w-full min-w-0 items-center gap-2 overflow-hidden rounded-lg p-2 text-left text-xs text-sidebar-foreground transition-[width,height,padding] hover:bg-(--sh-active) hover:text-(--sh-active-ink) group-data-[rail=true]:size-8 [&_svg]:size-3.5 [&_svg]:shrink-0 ${RING}`
+/** The label above a group; it folds away into the rail. */
+const LABEL = `flex h-8 w-full shrink-0 items-center rounded-lg px-2 text-xs font-medium text-sidebar-foreground/70 transition-[margin,opacity] duration-200 ease-linear group-data-[rail=true]:-mt-8 group-data-[rail=true]:opacity-0 ${RING}`
 const TAG =
-  "inline-flex h-[18px] shrink-0 items-center rounded-(--sh-radius-chip) border border-(--sh-tag-border) bg-(--sh-tag-bg) px-1 text-[10px] leading-[11px] font-medium text-(--sh-tag-text) transition-opacity duration-200 group-data-[rail=true]:opacity-0"
+  "inline-flex h-[18px] shrink-0 items-center rounded-(--sh-radius-chip) border border-(--sh-tag-border) bg-(--sh-tag-bg) px-1 text-[10px] leading-none font-medium"
 const COUNT =
-  "inline-flex h-[18px] min-w-[23px] items-center justify-center rounded-(--sh-radius-chip) border border-(--sh-ok-border) bg-(--sh-ok-bg) px-1 text-[11px] leading-none font-normal tracking-normal tabular-nums text-(--sh-ok-text)"
-const CHEVRON = "size-4 text-sidebar-foreground/60 transition-transform duration-200"
+  "ml-auto inline-flex h-[18px] min-w-[23px] shrink-0 items-center justify-center rounded-(--sh-radius-chip) border border-(--sh-ok-border) bg-(--sh-ok-bg) px-1 text-[10px] leading-none font-medium tabular-nums text-(--sh-ok-text)"
+const CHEVRON = "ml-auto size-4 shrink-0 opacity-60 transition-transform"
 
-/** Section label above a group of rows. Folds away in the rail. */
-const LABEL_ROW =
-  "flex h-8 w-full items-center px-2 text-[13px] font-[565] tracking-[-0.045em] text-(--sh-label) outline-none transition-[margin,opacity] duration-200 group-data-[rail=true]:pointer-events-none group-data-[rail=true]:-mt-8 group-data-[rail=true]:opacity-0 focus-visible:ring-2 focus-visible:ring-ring"
-
-/** A nested row: 28px, and its ink dims like the top-level rows when active. */
-const SUB_ROW =
-  "flex h-7 w-full min-w-0 items-center overflow-hidden rounded-(--sh-radius-item) px-2 text-sm font-[430] tracking-[0.15px] text-sidebar-foreground outline-none transition-colors hover:bg-(--sh-hover) focus-visible:ring-2 focus-visible:ring-ring data-active:bg-(--sh-active) data-active:text-(--sh-active-ink)"
-
-const LINK_ROW =
-  "flex h-7 w-full min-w-0 items-center gap-2 overflow-hidden rounded-(--sh-radius-item) px-2 text-xs font-normal tracking-[0.02em] text-sidebar-foreground outline-none transition-colors hover:bg-(--sh-hover) focus-visible:ring-2 focus-visible:ring-ring"
-
-/** Collapsible panel that animates its height from 0. */
-const PANEL =
-  "h-(--collapsible-panel-height) overflow-hidden transition-[height] duration-200 ease-out data-starting-style:h-0 data-ending-style:h-0"
-
-function StatusDot({ tone }: { tone?: ShellTone }) {
-  if (!tone) return null
-  // The reference draws the dot one pixel right of the icon slot's centre.
-  return <span data-tone={tone} className="vp-sh-dot translate-x-px" />
-}
-
-/** Shows a tooltip while the sidebar is an icon rail; renders nothing extra otherwise. */
-export function RailTooltip({
-  label,
-  side = "right",
-  hidden,
-  children,
-}: {
-  label: string
-  side?: "right" | "top"
-  hidden?: boolean
-  children: React.ReactElement
-}) {
-  const rail = useRail()
-  if (!rail) return children
+/** Names a row while only its icon is shown. */
+function RailTooltip({ label, children }: { label: string; children: ReactElement }) {
+  const { rail } = useShell()
   return (
-    <Tooltip>
+    <Tooltip disabled={!rail}>
       <TooltipTrigger render={children} />
-      <TooltipContent side={side} hidden={hidden}>
-        {label}
-      </TooltipContent>
+      <TooltipContent side="right">{label}</TooltipContent>
     </Tooltip>
   )
 }
 
-function EntryRow({ entry }: { entry: ShellEntry }) {
-  const shell = useShell()
-  const Icon = entry.icon
-  const hasChildren = !!entry.children?.length
-  const open = shell.expanded[entry.id] ?? false
-  const isActive = shell.active.includes(entry.id)
+function StatusDot({ tone }: { tone?: ShellTone }) {
+  return (
+    <span className="flex size-4 shrink-0 items-center justify-center">
+      <span data-tone={tone} className="vp-sh-dot translate-x-px" />
+    </span>
+  )
+}
 
-  const row = (
-    <button
-      type="button"
-      data-active={isActive || undefined}
-      aria-current={isActive ? "page" : undefined}
-      aria-expanded={hasChildren ? open : undefined}
-      onClick={() => {
-        if (hasChildren) shell.setExpanded(entry.id, !open)
-        else shell.activate(entry.id)
-      }}
-      className={ROW}
-    >
-      <span className={SLOT}>{Icon ? <Icon /> : <StatusDot tone={entry.tone} />}</span>
-      <span className={LABEL}>{entry.label}</span>
+function RowContent({ entry }: { entry: ShellEntry }) {
+  const Icon = entry.icon
+  return (
+    <>
+      {Icon ? <Icon /> : <StatusDot tone={entry.tone} />}
+      <span className="truncate">{entry.label}</span>
       {entry.tag && <span className={TAG}>{entry.tag}</span>}
-      {(entry.badge || hasChildren) && (
-        <span className={END}>
-          {entry.badge && <span className={COUNT}>{entry.badge}</span>}
-          {hasChildren && (
-            <ChevronDownIcon className={cn(CHEVRON, !open && "-rotate-90")} />
-          )}
-        </span>
-      )}
-    </button>
-  )
-
-  return <RailTooltip label={entry.label}>{row}</RailTooltip>
-}
-
-/** In the rail a parent row opens its children in a flyout next to the icon. */
-function RailFlyout({ entry, items }: { entry: ShellEntry; items: ShellChild[] }) {
-  const shell = useShell()
-  const [open, setOpen] = React.useState(false)
-  const Icon = entry.icon
-
-  return (
-    <Popover open={open} onOpenChange={setOpen}>
-      <Tooltip>
-        <PopoverTrigger
-          render={
-            <TooltipTrigger
-              render={
-                <button
-                  type="button"
-                  aria-label={entry.label}
-                  aria-expanded={open}
-                  className={ROW}
-                >
-                  <span className={SLOT}>
-                    {Icon ? <Icon /> : <StatusDot tone={entry.tone} />}
-                  </span>
-                  <span className={LABEL}>{entry.label}</span>
-                </button>
-              }
-            />
-          }
-        />
-        <TooltipContent side="right" hidden={open}>
-          {entry.label}
-        </TooltipContent>
-      </Tooltip>
-      <PopoverContent side="right" align="start" sideOffset={8} className="w-52 gap-1 p-1">
-        <div className="px-2 py-1.5 text-xs font-medium text-(--sh-quiet)">{entry.label}</div>
-        <ul>
-          {items.map((item) => (
-            <li key={item.id}>
-              <button
-                type="button"
-                data-active={shell.active.includes(item.id) || undefined}
-                onClick={() => {
-                  shell.activate(item.id)
-                  setOpen(false)
-                }}
-                className={SUB_ROW}
-              >
-                {item.label}
-              </button>
-            </li>
-          ))}
-        </ul>
-      </PopoverContent>
-    </Popover>
+      {entry.badge && <span className={COUNT}>{entry.badge}</span>}
+    </>
   )
 }
 
-function SubList({ id, items }: { id: string; items: ShellChild[] }) {
-  const shell = useShell()
-  if (!items.length) return null
+/** The three dots at the end of a row and the actions behind them. */
+function RowActions({ entry }: { entry: ShellEntry }) {
+  const { isMobile, run } = useShell()
   return (
-    <Collapsible
-      open={shell.expanded[id] ?? false}
-      onOpenChange={(open) => shell.setExpanded(id, open)}
-    >
-      <CollapsibleContent className={PANEL}>
-        <ul className="mr-6 ml-[25px] flex flex-col gap-1 py-0.5">
-          {items.map((item) => {
-            const isActive = shell.active.includes(item.id)
+    <DropdownMenu>
+      <DropdownMenuTrigger
+        aria-label={`Actions for ${entry.label}`}
+        className={`absolute top-1.5 right-1 flex size-5 items-center justify-center rounded-lg text-sidebar-foreground hover:bg-(--sh-active) hover:text-(--sh-active-ink) max-md:opacity-100 md:opacity-0 md:group-focus-within/row:opacity-100 md:group-hover/row:opacity-100 [&_svg]:size-4 ${RING}`}
+      >
+        <EllipsisIcon />
+      </DropdownMenuTrigger>
+      <DropdownMenuContent
+        side={isMobile ? "left" : "right"}
+        align="start"
+        className="w-40"
+      >
+        <DropdownMenuGroup>
+          <DropdownMenuLabel>Actions</DropdownMenuLabel>
+          <DropdownMenuItem onClick={() => run(`details:${entry.id}`)}>
+            <ExternalLinkIcon className="size-3.5 text-muted-foreground" />
+            Details
+          </DropdownMenuItem>
+          <DropdownMenuItem onClick={() => run(`copy-link:${entry.id}`)}>
+            <CopyIcon className="size-3.5 text-muted-foreground" />
+            Copy Link
+          </DropdownMenuItem>
+          <DropdownMenuItem onClick={() => run(`pin:${entry.id}`)}>
+            <StarIcon className="size-3.5 text-muted-foreground" />
+            Pin to Favorites
+          </DropdownMenuItem>
+        </DropdownMenuGroup>
+        <DropdownMenuSeparator />
+        <DropdownMenuItem variant="destructive" onClick={() => run(`remove:${entry.id}`)}>
+          <Trash2Icon className="size-3.5 opacity-60" />
+          Remove
+        </DropdownMenuItem>
+      </DropdownMenuContent>
+    </DropdownMenu>
+  )
+}
+
+function LeafRow({ entry }: { entry: ShellEntry }) {
+  const { active, activate } = useShell()
+  const isActive = active.includes(entry.id)
+  return (
+    <li className="group/row relative">
+      <RailTooltip label={entry.label}>
+        <button
+          type="button"
+          data-active={isActive || undefined}
+          aria-current={isActive ? "page" : undefined}
+          onClick={() => activate(entry.id)}
+          className={ROW}
+        >
+          <RowContent entry={entry} />
+        </button>
+      </RailTooltip>
+      {entry.actions && <RowActions entry={entry} />}
+    </li>
+  )
+}
+
+/** A row with children: they unfold under it, or in a menu beside its icon in the rail. */
+function ParentRow({ entry }: { entry: ShellEntry }) {
+  const { rail, active, activate, expanded, setExpanded } = useShell()
+  const open = expanded[entry.id] ?? false
+
+  if (rail)
+    return (
+      <li>
+        <DropdownMenu>
+          <RailTooltip label={entry.label}>
+            <DropdownMenuTrigger className={ROW}>
+              <RowContent entry={entry} />
+            </DropdownMenuTrigger>
+          </RailTooltip>
+          <DropdownMenuContent side="right" align="start" sideOffset={8} className="w-48">
+            <DropdownMenuGroup>
+              <DropdownMenuLabel>{entry.label}</DropdownMenuLabel>
+              {entry.children?.map((item) => (
+                <DropdownMenuItem key={item.id} onClick={() => activate(item.id)}>
+                  {item.label}
+                </DropdownMenuItem>
+              ))}
+            </DropdownMenuGroup>
+          </DropdownMenuContent>
+        </DropdownMenu>
+      </li>
+    )
+
+  return (
+    <Collapsible render={<li />} open={open} onOpenChange={(next) => setExpanded(entry.id, next)}>
+      <CollapsibleTrigger className={ROW}>
+        <RowContent entry={entry} />
+        <ChevronDownIcon className={cn(CHEVRON, !open && "-rotate-90")} />
+      </CollapsibleTrigger>
+      <CollapsibleContent>
+        <ul className="mr-6 ml-[15px] flex flex-col gap-1 border-l border-(--sh-nest) py-0.5 pl-[9px]">
+          {entry.children?.map((item) => {
+            const isActive = active.includes(item.id)
             return (
               <li key={item.id}>
                 <button
                   type="button"
                   data-active={isActive || undefined}
                   aria-current={isActive ? "page" : undefined}
-                  onClick={() => shell.activate(item.id)}
+                  onClick={() => activate(item.id)}
                   className={SUB_ROW}
                 >
-                  {item.label}
+                  <span className="truncate">{item.label}</span>
                 </button>
               </li>
             )
@@ -196,59 +181,43 @@ function SubList({ id, items }: { id: string; items: ShellChild[] }) {
   )
 }
 
-function NavEntry({ entry }: { entry: ShellEntry }) {
-  const rail = useRail()
-  const items = entry.children ?? []
-  const flyout = rail && items.length > 0
-
-  return (
-    <li>
-      {flyout ? <RailFlyout entry={entry} items={items} /> : <EntryRow entry={entry} />}
-      {!rail && <SubList id={entry.id} items={items} />}
-    </li>
-  )
-}
-
 function NavGroup({ group }: { group: ShellGroup }) {
-  const shell = useShell()
-  const open = shell.expanded[group.id] ?? true
-  // A "tight" group stacks its rows with 1px between them instead of the usual 4px.
-  const list = (
+  const { expanded, setExpanded } = useShell()
+  const frame = cn("p-2", group.railHidden && "group-data-[rail=true]:hidden")
+  const list: ReactNode = (
     <ul className={cn("flex flex-col", group.tight ? "gap-px" : "gap-1")}>
-      {group.entries.map((entry) => (
-        <NavEntry key={entry.id} entry={entry} />
-      ))}
+      {group.entries.map((entry) =>
+        entry.children?.length ? (
+          <ParentRow key={entry.id} entry={entry} />
+        ) : (
+          <LeafRow key={entry.id} entry={entry} />
+        )
+      )}
     </ul>
   )
 
+  if (!group.collapsible)
+    return (
+      <section className={frame}>
+        <div className={LABEL}>{group.label}</div>
+        {list}
+      </section>
+    )
+
+  const open = expanded[group.id] ?? true
   return (
-    <section className="p-2">
-      {group.collapsible ? (
-        <button
-          type="button"
-          aria-expanded={open}
-          onClick={() => shell.setExpanded(group.id, !open)}
-          className={cn(LABEL_ROW, "cursor-pointer hover:text-sidebar-foreground")}
-        >
-          {group.label}
-          <ChevronDownIcon
-            className={cn(CHEVRON, "ml-auto text-(--sh-label)/60", !open && "-rotate-90")}
-          />
-        </button>
-      ) : (
-        <div className={LABEL_ROW}>{group.label}</div>
-      )}
-      {group.collapsible ? (
-        <Collapsible
-          open={open}
-          onOpenChange={(next) => shell.setExpanded(group.id, next)}
-        >
-          <CollapsibleContent className={PANEL}>{list}</CollapsibleContent>
-        </Collapsible>
-      ) : (
-        list
-      )}
-    </section>
+    <Collapsible
+      render={<section />}
+      open={open}
+      onOpenChange={(next) => setExpanded(group.id, next)}
+      className={frame}
+    >
+      <CollapsibleTrigger className={LABEL}>
+        {group.label}
+        <ChevronDownIcon className={cn(CHEVRON, !open && "-rotate-90")} />
+      </CollapsibleTrigger>
+      <CollapsibleContent>{list}</CollapsibleContent>
+    </Collapsible>
   )
 }
 
@@ -267,22 +236,19 @@ export function ShellNav({ groups }: { groups: ShellGroup[] }) {
 
 /** Secondary links pinned to the bottom of the sidebar. */
 export function ShellLinks({ links }: { links: ShellLink[] }) {
+  const { run } = useShell()
   return (
     <ul className="flex flex-col p-2">
-      {links.map((link) => {
-        const Icon = link.icon
-        const row = (
-          <button type="button" className={LINK_ROW}>
-            <Icon className="size-3.5 shrink-0" />
-            <span className={LABEL}>{link.label}</span>
-          </button>
-        )
-        return (
-          <li key={link.id}>
-            <RailTooltip label={link.label}>{row}</RailTooltip>
-          </li>
-        )
-      })}
+      {links.map(({ id, label, icon: Icon }) => (
+        <li key={id}>
+          <RailTooltip label={label}>
+            <button type="button" onClick={() => run(id)} className={LINK_ROW}>
+              <Icon />
+              <span className="truncate">{label}</span>
+            </button>
+          </RailTooltip>
+        </li>
+      ))}
     </ul>
   )
 }

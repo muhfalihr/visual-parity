@@ -8,7 +8,7 @@ Replika visual blok antarmuka dari katalog ReUI, ditulis ulang dari nol dengan k
 
 | Prioritas | Blok | Id | Status | Dokumen |
 | --- | --- | --- | --- | --- |
-| #1 | App Shell — Icon Rail Dashboard | `app-shell-1` | halaman diam dan warna sorotan kedua tema terukur; **isi menu belum sesuai referensi** (lihat [Keterbatasan](#keterbatasan)) | [app-shell-1.md](docs/app-shell-1.md) |
+| #1 | App Shell — Icon Rail Dashboard | `app-shell-1` | selesai, kedua tema terukur, termasuk menu dan sidebar terlipat | [app-shell-1.md](docs/app-shell-1.md) |
 | #2 | App Shell — Community Feed App | `app-shell-13` | selesai, kedua tema terukur, termasuk menu dan sidebar tertutup | [app-shell-13.md](docs/app-shell-13.md) |
 | #3 | Navbar — Editor Action Bar | `navbar-13` | selesai, tema gelap dan keadaan pointer/fokus terukur | [navbar-13.md](docs/navbar-13.md) |
 | #4 | Navbar — Marketing Mega Menu | `navbar-12` | selesai, tema gelap, keadaan pointer/fokus/keyboard dan animasi terukur | [navbar-12.md](docs/navbar-12.md) |
@@ -158,10 +158,7 @@ Materi riset (tangkapan layar referensi, gambar pemasaran, unduhan font) disimpa
 
 ## Keterbatasan
 
-- **Menu `app-shell-1` belum sesuai referensi.** Halaman diamnya cocok, tetapi isi yang muncul setelah diklik berbeda, di kedua tema. Cocokkan dulu bagian ini sebelum memakainya sebagai kerangka dan menulis logikanya:
-  - `app-shell-1`, tombol titik tiga di atas sidebar: di referensi seluruh baris nama workspace adalah satu tombol, dan titik tiganya membuka daftar workspace yang sama. Di replika titik tiga adalah tombol terpisah dengan menu lain (Rename workspace, Workspace settings, Invite members, Collapse sidebar).
-  - `app-shell-1`, daftar workspace: butir terakhirnya di referensi `New Workspace` dengan keterangan di bawahnya, di replika `Create workspace` tanpa keterangan.
-- **Blok lama masih memakai huruf yang belum tentu benar.** Dengan jenis huruf, ukuran, bobot, dan posisi yang tepat, kotak teks bernilai 0.000–0.01: begitu hasilnya di `navbar-12`, `settings-16`, dan `dialog-6`, yang memakai Inter. `navbar-12` semula memakai Geist dengan ukuran pecahan dan panelnya berhenti di 4.163; dengan Inter 14px dan 12px nilainya 0.000. Blok yang masih memakai Geist (`app-shell-1`, `navbar-13`, `auth-19`, `dashboard-4`, `agent-activity-1`, `agent-activity-2`) belum diuji ulang dengan Inter, jadi selisih teks di dokumennya mungkin berasal dari jenis hurufnya, bukan dari cara peramban menggambar huruf.
+- **Blok lama masih memakai huruf yang belum tentu benar.** Dengan jenis huruf, ukuran, bobot, dan posisi yang tepat, kotak teks bernilai 0.000–0.01: begitu hasilnya di `navbar-12`, `settings-16`, dan `dialog-6`, yang memakai Inter. `navbar-12` semula memakai Geist dengan ukuran pecahan dan panelnya berhenti di 4.163; dengan Inter 14px dan 12px nilainya 0.000. Blok yang masih memakai Geist (`navbar-13`, `auth-19`, `dashboard-4`, `agent-activity-1`, `agent-activity-2`) belum diuji ulang dengan Inter, jadi selisih teks di dokumennya mungkin berasal dari jenis hurufnya, bukan dari cara peramban menggambar huruf.
 - **Referensi hanya ada untuk keadaan yang bisa dicapai dengan pointer dan keyboard.** Pratinjau publik dibaca sebagai piksel saja: tangkapan layar pada beberapa ukuran, lalu dengan pointer di atas tiap kontrol, sesudah ditekan, dengan fokus keyboard, dan dengan tombol yang ditekan di dalamnya, dengan mengirim event mouse dan tombol dan tidak membaca apa pun dari halamannya. Pratinjau ikut skema warna sistem, jadi tema terang diukur dengan cara yang sama setelah browser diminta melaporkan skema terang. Keadaan yang tidak bisa dicapai begitu diperiksa benar secara fungsi dan tidak diberi angka.
 - **Angka teks berlaku untuk mesin pengukurnya.** Rasteriser tiap sistem berbeda: halaman yang sama bernilai 0,650 di Windows dan 0,672 di Chromium Linux. Tata letak dan wilayah tanpa teks tidak terpengaruh.
 - **Referensi tidak disertakan.** Tangkapan layar referensi tidak di-commit, jadi angka di `docs/` baru bisa diulang setelah tangkapan layar itu diambil sendiri dari pratinjau publik; caranya ditulis di dokumen tiap blok.

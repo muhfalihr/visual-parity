@@ -18,7 +18,7 @@ import { useShell } from "./shell-context"
 import { demoData } from "./shell-model"
 import type { ShellData } from "./shell-model"
 import { ShellProvider } from "./shell-provider"
-import { ShellResizeHandle } from "./shell-resize-handle"
+import { ShellHandle } from "./shell-handle"
 import { SidebarBody } from "./shell-sidebar"
 
 export interface AppShellProps {
@@ -28,6 +28,8 @@ export interface AppShellProps {
   headerEnd?: React.ReactNode
   /** Navigation, footer links, workspaces and the signed-in user. Defaults to sample data. */
   data?: ShellData
+  /** Called with the id of the command that was chosen: "sign-out", "settings", "remove:database", … */
+  onAction?: (id: string) => void
 }
 
 interface Crumb {
@@ -72,12 +74,12 @@ function PlaceholderPanel({ name, className }: { name: string; className?: strin
 export function ShellPlaceholders() {
   return (
     <>
-      <div className="grid grid-cols-1 gap-4 md:grid-cols-3">
-        <PlaceholderPanel name="Summary" className="h-40 md:h-[210px]" />
-        <PlaceholderPanel name="Activity" className="h-40 md:h-[210px]" />
-        <PlaceholderPanel name="Queue" className="h-40 md:h-[210px]" />
+      <div className="grid shrink-0 gap-4 md:grid-cols-3">
+        <PlaceholderPanel name="Summary" className="aspect-video" />
+        <PlaceholderPanel name="Activity" className="aspect-video" />
+        <PlaceholderPanel name="Queue" className="aspect-video" />
       </div>
-      <PlaceholderPanel name="Workspace" className="min-h-64 flex-1 md:min-h-0" />
+      <PlaceholderPanel name="Workspace" className="min-h-svh flex-1 md:min-h-0" />
     </>
   )
 }
@@ -109,13 +111,11 @@ function ShellFrame({
   return (
     <div
       data-rail={shell.rail}
-      data-resizing={shell.resizing}
       className="group flex h-svh overflow-hidden bg-background text-foreground"
     >
       <aside
         aria-label="Sidebar"
-        style={{ "--sh-width": `${shell.width}px` } as React.CSSProperties}
-        className="hidden w-(--sh-width) shrink-0 flex-col border-r border-sidebar-border bg-sidebar transition-[width] duration-200 ease-linear group-data-[rail=true]:w-(--sh-rail) group-data-[resizing=true]:transition-none md:flex"
+        className="hidden w-64 shrink-0 flex-col overflow-hidden border-r border-sidebar-border bg-sidebar transition-[width] duration-200 ease-linear group-data-[rail=true]:w-(--sh-rail) md:flex"
       >
         <SidebarBody data={data} />
       </aside>
@@ -124,23 +124,24 @@ function ShellFrame({
         <SheetContent
           side="left"
           showCloseButton={false}
-          className="gap-0 border-r border-sidebar-border bg-sidebar p-0 text-sidebar-foreground"
+          className="vp-shell-drawer gap-0 p-0 data-[side=left]:w-72"
         >
           <SheetHeader className="sr-only">
             <SheetTitle>Navigation</SheetTitle>
           </SheetHeader>
           <SidebarBody data={data} />
+          <ShellHandle className="left-[calc(100%+2px)]" />
         </SheetContent>
       </Sheet>
 
       <div className="relative flex min-w-0 flex-1 flex-col">
-        {!isMobile && <ShellResizeHandle />}
+        {!isMobile && <ShellHandle className="left-px" />}
         <header className="flex h-12 shrink-0 items-center gap-2 px-4">
           {isMobile && (
             <Button
               variant="ghost"
               size="icon-sm"
-              className="-ml-2"
+              className="-ml-1"
               aria-label="Open navigation"
               onClick={() => shell.setMobileOpen(true)}
             >
@@ -148,27 +149,24 @@ function ShellFrame({
             </Button>
           )}
           <Breadcrumb>
-            <BreadcrumbList className="gap-1.5 text-(--sh-quiet)">
+            <BreadcrumbList className="gap-1.5">
               {crumbs.map((crumb, index) =>
                 index === crumbs.length - 1 ? (
                   <BreadcrumbItem key={crumb.id}>
-                    <BreadcrumbPage className="font-[450] tracking-[0.3px] text-sidebar-foreground">
-                      {crumb.label}
-                    </BreadcrumbPage>
+                    <BreadcrumbPage>{crumb.label}</BreadcrumbPage>
                   </BreadcrumbItem>
                 ) : (
                   <React.Fragment key={crumb.id}>
-                    <BreadcrumbItem>
+                    <BreadcrumbItem className="max-md:hidden">
                       <BreadcrumbLink
                         render={
                           <button type="button" onClick={() => shell.activate(crumb.id)} />
                         }
-                        className="tracking-[0.3px] hover:text-sidebar-foreground"
                       >
                         {crumb.label}
                       </BreadcrumbLink>
                     </BreadcrumbItem>
-                    <BreadcrumbSeparator className="text-foreground/60" />
+                    <BreadcrumbSeparator className="max-md:hidden" />
                   </React.Fragment>
                 )
               )}
@@ -185,13 +183,12 @@ function ShellFrame({
 }
 
 /**
- * Dashboard app shell: a sidebar that folds into an icon rail and can be dragged wider, a
- * workspace switcher, nested navigation with counters and status rows, a user menu and a
- * breadcrumb header. Below 768px the sidebar becomes a drawer.
+ * Dashboard app shell: a sidebar that folds into an icon rail, a workspace switcher, nested
+ * navigation with counters, status rows and their actions, a user menu and a breadcrumb header. Below 768px the sidebar becomes a drawer.
  */
-export function AppShell({ children, headerEnd, data = demoData }: AppShellProps) {
+export function AppShell({ children, headerEnd, data = demoData, onAction }: AppShellProps) {
   return (
-    <ShellProvider data={data}>
+    <ShellProvider data={data} onAction={onAction}>
       <ShellFrame data={data} headerEnd={headerEnd}>
         {children}
       </ShellFrame>

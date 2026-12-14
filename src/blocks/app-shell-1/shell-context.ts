@@ -1,9 +1,5 @@
 import { createContext, useContext } from "react"
 
-export const MIN_WIDTH = 200
-export const MAX_WIDTH = 384
-export const DEFAULT_WIDTH = 256
-
 type ExpandedMap = Readonly<Record<string, boolean>>
 
 export interface ShellState {
@@ -13,14 +9,8 @@ export interface ShellState {
   setMobileOpen: (open: boolean) => void
   /** True when the desktop sidebar is folded into the icon rail. */
   rail: boolean
-  setRail: (rail: boolean) => void
+  /** Folds or unfolds the sidebar; in the drawer it closes it. */
   toggleRail: () => void
-  /** Expanded width in px. Persisted. */
-  width: number
-  setWidth: (width: number) => void
-  /** True while the resize handle is being dragged; disables the width transition. */
-  resizing: boolean
-  setResizing: (resizing: boolean) => void
   /** Ids of the rows shown as active. */
   active: readonly string[]
   /** Makes one row (and only that row) active. */
@@ -30,6 +20,8 @@ export interface ShellState {
   setExpanded: (id: string, open: boolean) => void
   workspaceId: string
   chooseWorkspace: (id: string) => void
+  /** Reports a command that was chosen, e.g. "sign-out" or "remove:database". */
+  run: (id: string) => void
 }
 
 export const ShellContext = createContext<ShellState | null>(null)
@@ -39,9 +31,4 @@ export function useShell(): ShellState {
   const shell = useContext(ShellContext)
   if (!shell) throw new Error("useShell must be used inside <AppShell>.")
   return shell
-}
-
-/** True while the desktop sidebar is folded into the icon rail. */
-export function useRail(): boolean {
-  return useShell().rail
 }

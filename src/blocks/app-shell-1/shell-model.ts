@@ -1,7 +1,6 @@
 import type { LucideIcon } from "lucide-react"
 import {
   ActivityIcon,
-  BookOpenIcon,
   HouseIcon,
   LayersIcon,
   SettingsIcon,
@@ -9,7 +8,7 @@ import {
   UsersIcon,
 } from "lucide-react"
 
-import { BoltIcon } from "@/components/icons"
+import { BookOpenIcon, ZapIcon } from "@/components/icons"
 
 /** Colour of the status dot shown in place of an icon. */
 export type ShellTone = "green" | "violet" | "blue" | "amber" | "rose"
@@ -33,6 +32,8 @@ export interface ShellEntry {
   children?: ShellChild[]
   /** Whether the children are expanded initially. */
   open?: boolean
+  /** Shows three dots at the end of the row under the pointer, which open its actions. */
+  actions?: boolean
 }
 
 export interface ShellGroup {
@@ -40,8 +41,10 @@ export interface ShellGroup {
   label: string
   /** Lets the whole group be folded from its label. */
   collapsible?: boolean
-  /** Stacks the rows without the usual gap between them. */
+  /** Stacks the rows with 1px between them instead of 4px. */
   tight?: boolean
+  /** Leaves the group out of the icon rail. */
+  railHidden?: boolean
   entries: ShellEntry[]
 }
 
@@ -54,6 +57,8 @@ export interface ShellLink {
 export interface ShellWorkspace {
   id: string
   name: string
+  /** Colour of the tile with its initial; neutral when omitted. */
+  tone?: "blue" | "red"
 }
 
 export interface ShellUser {
@@ -79,7 +84,7 @@ export const demoData: ShellData = {
         {
           id: "pipelines",
           label: "Pipelines",
-          icon: BoltIcon,
+          icon: ZapIcon,
           open: true,
           children: [
             { id: "build-runs", label: "Build Runs" },
@@ -93,8 +98,8 @@ export const demoData: ShellData = {
           icon: LayersIcon,
           children: [
             { id: "clusters", label: "Clusters" },
-            { id: "environments", label: "Environments" },
-            { id: "networking", label: "Networking" },
+            { id: "namespaces", label: "Namespaces" },
+            { id: "storage-volumes", label: "Storage Volumes" },
           ],
         },
         { id: "observability", label: "Observability", icon: ActivityIcon, badge: "14" },
@@ -106,12 +111,13 @@ export const demoData: ShellData = {
       label: "Resources",
       collapsible: true,
       tight: true,
+      railHidden: true,
       entries: [
-        { id: "api-gateway", label: "API Gateway", tone: "green", tag: "Prod" },
-        { id: "ml-pipeline", label: "ML Pipeline", tone: "violet" },
-        { id: "database", label: "Database", tone: "blue", tag: "US-East" },
-        { id: "cdn", label: "CDN", tone: "amber" },
-        { id: "authentication", label: "Authentication", tone: "rose" },
+        { id: "api-gateway", label: "API Gateway", tone: "green", tag: "Prod", actions: true },
+        { id: "ml-pipeline", label: "ML Pipeline", tone: "violet", actions: true },
+        { id: "database", label: "Database", tone: "blue", tag: "US-East", actions: true },
+        { id: "cdn", label: "CDN", tone: "amber", actions: true },
+        { id: "authentication", label: "Authentication", tone: "rose", actions: true },
       ],
     },
   ],
@@ -122,19 +128,11 @@ export const demoData: ShellData = {
   ],
   workspaces: [
     { id: "acme", name: "Acme" },
-    { id: "sandbox", name: "Sandbox" },
-    { id: "northwind", name: "Northwind" },
+    { id: "sandbox", name: "Sandbox", tone: "blue" },
+    { id: "northwind", name: "Northwind", tone: "red" },
   ],
   user: { name: "Nina Bayu", email: "nina@acme.example" },
 }
 
 /** Rows highlighted on first load, as in the reference screenshot. */
 export const DEFAULT_ACTIVE = ["overview", "deployments"]
-
-/** Layout preferences this block keeps in localStorage. Navigation state is not persisted. */
-const KEY = {
-  rail: "vp.app-shell-1.rail",
-  width: "vp.app-shell-1.width",
-} as const
-
-export { KEY }

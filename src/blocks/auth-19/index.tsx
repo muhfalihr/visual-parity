@@ -59,15 +59,6 @@ const PROVIDERS: SignInProvider[] = [
   { id: "github", label: "Continue with GitHub", icon: CodeXmlIcon },
 ]
 
-/* Type sizes, each fitted against the reference on the extent and the ink of its words: the title
- * is 24.6px at weight 550 with 0.6px of tracking taken out, the running text 14.66px, the labels
- * of the controls 14.25px medium, the word on the divider 12.375px, and the note under the card
- * 12.625px at a lighter weight. Line boxes are 32px for the title and 20px for the rest; the label
- * of the field keeps the 14px line box it inherits, which is where the reference puts its baseline.
- * Below 768px the text of the field is a step larger, as the input of the library is. */
-const TEXT = "text-[14.66px] leading-5"
-const NOTE = "text-[12.625px] leading-5 font-[375]"
-
 /** The text of a link that does something on this page. It is a button, so that it is reached by the
  * keyboard; the transparent border is there at rest, so that the ring of the keyboard focus, which
  * paints it in the ring colour, does not move the text. */
@@ -87,9 +78,8 @@ function TextLink({ className, onClick, children }: {
   );
 }
 
-/** A link inside a sentence, as the two in the note under the card. Its box is one line of 15px
- * around the words; the outline of the keyboard focus runs 2px outside that box and takes the
- * place of the underline, as in the reference. */
+/** A link inside a sentence, as the two in the note under the card; its words stay together when the
+ * sentence wraps. The outline of the keyboard focus takes the place of the underline. */
 function NoteLink({ href, onClick, children }: {
   href: string
   onClick: () => void
@@ -98,7 +88,7 @@ function NoteLink({ href, onClick, children }: {
   return (
     <a
       href={href}
-      className="inline-block rounded-xs leading-[15px] text-foreground underline underline-offset-4 hover:text-primary focus-visible:no-underline focus-visible:outline-solid focus-visible:outline-2 focus-visible:outline-offset-0 focus-visible:outline-ring/50"
+      className="rounded-xs whitespace-nowrap text-foreground underline underline-offset-4 hover:text-primary focus-visible:no-underline focus-visible:outline-solid focus-visible:outline-2 focus-visible:outline-offset-0 focus-visible:outline-ring/50"
       onClick={(event) => { event.preventDefault(); onClick(); }}
     >
       {children}
@@ -139,12 +129,12 @@ export function WorkspaceSignIn({
           <span className="flex size-8 shrink-0 items-center justify-center rounded-[10px] bg-primary text-primary-foreground">
             <BoltIcon className="size-4" />
           </span>
-          <span className="text-base leading-5 font-semibold">{brand}</span>
+          <span className="text-[15px] leading-5 font-medium">{brand}</span>
         </div>
-        <p className={TEXT}>
-          <span className="hidden font-[375] text-muted-foreground sm:inline">{invitePrompt}</span>
+        <p className="text-sm">
+          <span className="hidden text-muted-foreground sm:inline">{invitePrompt}</span>
           <TextLink
-            className="ml-0 text-[14.25px] leading-5 font-medium text-primary underline-offset-4 hover:underline sm:ml-2"
+            className="ml-0 text-sm font-medium text-primary underline-offset-4 hover:underline sm:ml-2"
             onClick={() => onSignIn?.({ kind: "invite" })}
           >
             {inviteAction}
@@ -154,12 +144,12 @@ export function WorkspaceSignIn({
 
       <main className="flex flex-1 flex-col items-center justify-center gap-6 px-5">
         <Card className="w-full max-w-[416px] gap-0 px-7 pt-8 pb-7 sm:px-9 sm:pt-9 sm:pb-8">
-          <h1 className="text-[24.6px] leading-8 font-[550] tracking-[-0.6px]">{title}</h1>
-          <p className={`${TEXT} mt-[5px] font-[385] text-muted-foreground`}>{description}</p>
+          <h1 className="mt-px text-2xl font-semibold tracking-tight">{title}</h1>
+          <p className="mt-1 text-sm text-muted-foreground">{description}</p>
 
           <div className="mt-10 flex flex-col gap-3 sm:mt-11">
             {providers.map((provider) => (
-              <Button key={provider.id} variant="outline" className="w-full text-[14.25px] leading-5" onClick={() => onSignIn?.({ kind: "provider", provider: provider.id })}>
+              <Button key={provider.id} variant="outline" className="w-full" onClick={() => onSignIn?.({ kind: "provider", provider: provider.id })}>
                 <provider.icon />
                 {provider.label}
               </Button>
@@ -170,13 +160,13 @@ export function WorkspaceSignIn({
             <Separator />
             {/* The word sits on the line's middle, half a pixel lower: that is where the reference
              * puts its base line */}
-            <span className="absolute top-[calc(50%+0.5px)] right-auto left-1/2 -translate-x-1/2 -translate-y-1/2 bg-card px-3 text-[12.375px] leading-4 whitespace-nowrap text-muted-foreground">
+            <span className="absolute top-[calc(50%+0.5px)] right-auto left-1/2 -translate-x-1/2 -translate-y-1/2 bg-card px-3 text-xs whitespace-nowrap text-muted-foreground">
               {dividerLabel}
             </span>
           </div>
 
           <form onSubmit={(event) => { event.preventDefault(); onSignIn?.({ kind: "email", email }) }}>
-            <Label htmlFor="sign-in-email" className="mt-8 text-[14.25px] leading-[14px]">
+            <Label htmlFor="sign-in-email" className="mt-8">
               {emailLabel}
             </Label>
             <InputGroup className="mt-2">
@@ -186,21 +176,22 @@ export function WorkspaceSignIn({
               <InputGroupInput
                 id="sign-in-email"
                 type="email"
+                required
                 placeholder={emailPlaceholder}
-                className="text-[16.75px] md:text-[14.66px]"
                 value={email}
                 onChange={(event) => setEmail(event.target.value)}
               />
             </InputGroup>
-            <Button type="submit" className="mt-5 w-full text-[14.25px] leading-5">
+            <Button type="submit" className="mt-5 w-full">
               {submitLabel}
               <ArrowRightIcon data-icon="inline-end" />
             </Button>
           </form>
         </Card>
 
-        <p className={`${NOTE} text-muted-foreground`}>
-          By continuing, you agree to {brand}&rsquo;s{" "}
+        {/* The margins let the sentence, 2px too wide with this brand, stay on one line at 390px */}
+        <p className="-mx-1 text-center text-xs leading-5 text-muted-foreground">
+          By continuing, you agree to {brand}&apos;s{" "}
           <NoteLink href={termsHref} onClick={() => onSignIn?.({ kind: "terms" })}>
             {termsLabel}
           </NoteLink>{" "}

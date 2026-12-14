@@ -1,3 +1,5 @@
+@import "@fontsource-variable/inter";
+
 /*
  * Design tokens for the sign-in replica.
  *
@@ -17,6 +19,8 @@
  */
 
 html[data-block="auth-19"] {
+  --font-sans: "Inter Variable", sans-serif;
+  font-family: var(--font-sans);
   --background: #ffffff;
   --foreground: #0a0a0a;
   --card: #ffffff;

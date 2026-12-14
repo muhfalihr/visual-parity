@@ -16,7 +16,7 @@ Replika visual blok antarmuka dari katalog ReUI, ditulis ulang dari nol dengan k
 | #5 (antrean lama) | Dashboard — Voice Agent Calls | `dashboard-4` | selesai, tema gelap dan terang, 144 keadaan pointer/keyboard dan waktu animasi terukur | [dashboard-4.md](docs/dashboard-4.md) |
 | #6 | AI Agents Console | `app-shell-10` | tema gelap dan terang, sidebar lipat, laci seluler, pencarian, notifikasi, keyboard dan animasi terukur | [app-shell-10.md](docs/app-shell-10.md) |
 | #7 | Live Run Feed | `agent-activity-2` | selesai, kedua tema terukur: 26 keadaan pointer, 19 langkah keyboard, dan gerak notifikasi | [agent-activity-2.md](docs/agent-activity-2.md) |
-| #8 | Approval Run Console | `agent-activity-1` | tema gelap dan terang, jawaban, tiga keputusan, percobaan ulang, keyboard dan animasi terukur | [agent-activity-1.md](docs/agent-activity-1.md) |
+| #8 | Approval Run Console | `agent-activity-1` | selesai, kedua tema terukur: 32 keadaan pointer, 16 langkah keyboard, dan gerak notifikasi | [agent-activity-1.md](docs/agent-activity-1.md) |
 | #9 | Run Outcome Report | `agent-activity-5` | selesai, tema gelap dan terang, 54 keadaan pointer, 35 langkah keyboard dan waktu animasi terukur | [agent-activity-5.md](docs/agent-activity-5.md) |
 | #10 | App Connections | `settings-4` | tema gelap dan terang, menu menurut status, keyboard dan waktu transisi terukur | [settings-4.md](docs/settings-4.md) |
 | #11 | Connected Apps | `settings-16` | selesai, tema gelap dan terang, 20 keadaan pointer, 17 langkah keyboard dan waktu transisi terukur | [settings-16.md](docs/settings-16.md) |
@@ -104,6 +104,13 @@ Setiap replika adalah komponen React yang diekspor dari `src/blocks/<id>/` dan m
 
 Syarat ini berlaku untuk semua blok, juga bila dokumen bloknya tidak menyebutnya.
 
+> [!NOTE]
+> **`agent-activity-1` masih memutar langkah contoh, jadi belum bisa menampilkan langkah agen sungguhan.** Daftar langkah, durasi, dan hasilnya tertanam di dalam komponen, lalu maju sendiri dengan pengatur waktu.
+>
+> - Dari luar hanya judul dan beberapa teks contoh yang bisa diganti, misalnya nama layanan atau nomor tiket.
+> - Hanya keputusan Approve, Revise, dan Deny yang dikirim ke kode pemakai, lewat `onDecision`. Pause, Resume, dan Restart belum memberi tahu kode pemakai.
+> - Menyambungkannya ke agen sungguhan berarti mengubah isi komponennya, supaya daftar langkah dan statusnya bisa diisi dari luar. Itu belum dikerjakan.
+
 ## Struktur
 
 ```
@@ -162,7 +169,7 @@ Materi riset (tangkapan layar referensi, gambar pemasaran, unduhan font) disimpa
 
 ## Keterbatasan
 
-- **Blok lama masih memakai huruf yang belum tentu benar.** Dengan jenis huruf, ukuran, bobot, dan posisi yang tepat, kotak teks bernilai 0.000–0.01: begitu hasilnya di `navbar-12`, `settings-16`, dan `dialog-6`, yang memakai Inter. `navbar-12` semula memakai Geist dengan ukuran pecahan dan panelnya berhenti di 4.163; dengan Inter 14px dan 12px nilainya 0.000. Blok yang masih memakai Geist (`dashboard-4`, `agent-activity-1`) belum diuji ulang dengan Inter, jadi selisih teks di dokumennya mungkin berasal dari jenis hurufnya, bukan dari cara peramban menggambar huruf.
+- **Blok lama masih memakai huruf yang belum tentu benar.** Dengan jenis huruf, ukuran, bobot, dan posisi yang tepat, kotak teks bernilai 0.000–0.01: begitu hasilnya di `navbar-12`, `settings-16`, dan `dialog-6`, yang memakai Inter. `navbar-12` semula memakai Geist dengan ukuran pecahan dan panelnya berhenti di 4.163; dengan Inter 14px dan 12px nilainya 0.000. `agent-activity-1` dan `agent-activity-2` juga sudah diganti ke Inter. Blok yang masih memakai Geist (`dashboard-4`) belum diuji ulang dengan Inter, jadi selisih teks di dokumennya mungkin berasal dari jenis hurufnya, bukan dari cara peramban menggambar huruf.
 - **Referensi hanya ada untuk keadaan yang bisa dicapai dengan pointer dan keyboard.** Pratinjau publik dibaca sebagai piksel saja: tangkapan layar pada beberapa ukuran, lalu dengan pointer di atas tiap kontrol, sesudah ditekan, dengan fokus keyboard, dan dengan tombol yang ditekan di dalamnya, dengan mengirim event mouse dan tombol dan tidak membaca apa pun dari halamannya. Pratinjau ikut skema warna sistem, jadi tema terang diukur dengan cara yang sama setelah browser diminta melaporkan skema terang. Keadaan yang tidak bisa dicapai begitu diperiksa benar secara fungsi dan tidak diberi angka.
 - **Angka teks berlaku untuk mesin pengukurnya.** Rasteriser tiap sistem berbeda: halaman yang sama bernilai 0,650 di Windows dan 0,672 di Chromium Linux. Tata letak dan wilayah tanpa teks tidak terpengaruh.
 - **Referensi tidak disertakan.** Tangkapan layar referensi tidak di-commit, jadi angka di `docs/` baru bisa diulang setelah tangkapan layar itu diambil sendiri dari pratinjau publik; caranya ditulis di dokumen tiap blok.

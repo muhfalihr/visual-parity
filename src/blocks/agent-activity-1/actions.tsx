@@ -32,8 +32,6 @@ function useCopy(text: string) {
   }] as const
 }
 
-const item = "text-[14.25px] leading-5 font-[475]"
-
 export function OptionsMenu({ options, change, restart, log }: {
   options: Options
   change: (options: Options) => void
@@ -43,7 +41,7 @@ export function OptionsMenu({ options, change, restart, log }: {
   const [copied, copy] = useCopy(log)
   function choice(label: string, key: keyof Options, value?: boolean) {
     return (
-      <DropdownMenuItem className={item + " justify-between pr-2"} closeOnClick={false}
+      <DropdownMenuItem className="justify-between pr-2" closeOnClick={false}
         onClick={() => change({ ...options, [key]: value ?? !options[key] })}>
         {label}{options[key] === (value ?? true) && <Check aria-label="Selected" />}
       </DropdownMenuItem>
@@ -51,7 +49,7 @@ export function OptionsMenu({ options, change, restart, log }: {
   }
   return (
     <DropdownMenu>
-      <DropdownMenuTrigger render={<Button className="text-foreground dark:aria-expanded:bg-muted/50" variant="ghost" size="icon-sm" aria-label="Run options" />}>
+      <DropdownMenuTrigger render={<Button className="text-foreground aria-expanded:not-hover:bg-transparent dark:aria-expanded:hover:bg-muted/50" variant="ghost" size="icon-sm" aria-label="Run options" />}>
         <Ellipsis />
       </DropdownMenuTrigger>
       <DropdownMenuContent align="end" sideOffset={8} className="w-56">
@@ -70,10 +68,10 @@ export function OptionsMenu({ options, change, restart, log }: {
         <DropdownMenuSeparator />
         <DropdownMenuGroup>
           <DropdownMenuLabel>Run</DropdownMenuLabel>
-          <DropdownMenuItem closeOnClick={false} className={item} onClick={copy}>
-            {copied ? <><Check />Copied</> : <><Copy />Copy Summary</>}
+          <DropdownMenuItem closeOnClick={false} onClick={copy}>
+            <Copy />{copied ? "Copied" : "Copy Summary"}
           </DropdownMenuItem>
-          <DropdownMenuItem variant="destructive" className={item} onClick={restart}>
+          <DropdownMenuItem variant="destructive" onClick={restart}>
             <RotateCw />Restart Run
           </DropdownMenuItem>
         </DropdownMenuGroup>
@@ -89,13 +87,13 @@ export function Actions({ step, notify }: { step: Step, notify: (text: string) =
     ...(step.open ? [{ label: "Open " + (step.open === "tool" ? "console" : step.open), Icon: ExternalLink, click: () => notify("Opening " + step.detail) }] : []),
   ]
   return (
-    <span className="flex shrink-0 gap-0.5 transition-opacity md:opacity-0 md:group-hover:opacity-100 md:has-focus-visible:opacity-100">
+    <span className="-my-0.5 flex shrink-0 gap-0.5 transition-opacity md:opacity-0 md:group-hover:opacity-100 md:has-focus-visible:opacity-100">
       {actions.map(({ label, Icon, click }) => (
         <Tooltip key={label}>
           <TooltipTrigger render={<Button variant="ghost" size="icon-xs" aria-label={label} onClick={click} />}>
             <Icon className="size-4" />
           </TooltipTrigger>
-          <TooltipContent className={step.open ? "text-[12.5px] leading-4" : "min-w-22 text-[12.625px] leading-4"}>
+          <TooltipContent >
             {label}
           </TooltipContent>
         </Tooltip>

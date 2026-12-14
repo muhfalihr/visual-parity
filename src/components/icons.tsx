@@ -69,6 +69,13 @@ export const BookOpenIcon: LucideIcon = React.forwardRef<SVGSVGElement, LucidePr
   }
 )
 
+/** "circle-check": with a smaller check. */
+export const CircleCheckIcon: LucideIcon = React.forwardRef<SVGSVGElement, LucideProps>(
+  function CircleCheckIcon(props, ref) {
+    return <Outline ref={ref} d="M2 12a10 10 0 1 0 20 0a10 10 0 1 0-20 0M9 12l2 2 4-4" {...props} />
+  }
+)
+
 /** "link": the two rings reach through each other. */
 export const LinkIcon: LucideIcon = React.forwardRef<SVGSVGElement, LucideProps>(
   function LinkIcon(props, ref) {

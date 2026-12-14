@@ -1,4 +1,5 @@
-import { Code, Database, FileText, Link, Pencil, Sparkles, type LucideIcon } from "lucide-react"
+import { Code, Database, FileText, Pencil, Sparkles, type LucideIcon } from "lucide-react"
+import { LinkIcon } from "@/components/icons"
 
 export interface RunStep {
   icon: LucideIcon
@@ -36,7 +37,7 @@ export const example: RunStep[] = [
     copy: "command", raw: "exec    pnpm test stripe-webhook.test.ts", result: "exit=0  12.4s" },
   { icon: Pencil, label: "+8 -1 in the worker", pending: "Editing events-worker.ts",
     detail: worker, durationMs: 6000, file: worker, copy: "path", open: "file", raw: "edit    " + worker, result: "+8 -1" },
-  { icon: Link, label: "Created LAB-482", pending: "create_issue", detail: "engineering backlog",
+  { icon: LinkIcon, label: "Created LAB-482", pending: "create_issue", detail: "engineering backlog",
     tag: "issues", durationMs: 2000, tool: true, copy: "name", open: "in tracker",
     raw: "mcp     issues.create_issue", result: "LAB-482" },
 ]

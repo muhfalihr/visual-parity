@@ -46,7 +46,7 @@ export function RunMenu({ detail, change, log, notify }: {
   }
   return (
     <DropdownMenu onOpenChange={open => { if (!open) setPointerSelection(false) }}>
-      <DropdownMenuTrigger render={<Button variant="ghost" size="icon-sm" aria-label="Run options" className={`text-foreground dark:aria-expanded:hover:bg-muted/50 ${pointerSelection ? "" : "aria-expanded:bg-transparent"}`} />}>
+      <DropdownMenuTrigger render={<Button variant="ghost" size="icon-sm" aria-label="Run options" className={`text-foreground aria-expanded:hover:bg-muted dark:aria-expanded:hover:bg-muted/50 ${pointerSelection ? "" : "aria-expanded:bg-transparent"}`} />}>
         <Ellipsis />
       </DropdownMenuTrigger>
       <DropdownMenuContent onPointerDown={() => setPointerSelection(true)} align="end" sideOffset={8} className="w-52">
@@ -54,7 +54,7 @@ export function RunMenu({ detail, change, log, notify }: {
           <DropdownMenuLabel>Detail</DropdownMenuLabel>
           {(["Summary", "Detailed", "Raw"] as const).map(value => (
             <DropdownMenuItem key={value} closeOnClick={false} onClick={() => change(value)}
-              className="justify-between pr-2 text-[14.25px] leading-5 font-medium">
+              className="justify-between pr-2">
               {value}{value === detail && <Check />}
             </DropdownMenuItem>
           ))}
@@ -62,10 +62,10 @@ export function RunMenu({ detail, change, log, notify }: {
         <DropdownMenuSeparator />
         <DropdownMenuGroup>
           <DropdownMenuLabel>Export</DropdownMenuLabel>
-          <DropdownMenuItem closeOnClick={false} className="text-[14.25px] leading-5 font-medium" onClick={() => copy(log)}>
+          <DropdownMenuItem closeOnClick={false} onClick={() => copy(log)}>
             {copied ? <><Check />Copied</> : <><Copy />Copy Transcript</>}
           </DropdownMenuItem>
-          <DropdownMenuItem className="text-[14.25px] leading-5 font-medium" onClick={download}>
+          <DropdownMenuItem onClick={download}>
             <Download />Download Log
           </DropdownMenuItem>
         </DropdownMenuGroup>
@@ -90,7 +90,7 @@ export function RowActions({ step, notify }: { step: RunStep, notify: (message: 
           <TooltipTrigger render={<Button variant="ghost" size="icon-xs" className="text-foreground" aria-label={title} onClick={click} />}>
             <Icon className="size-4" />
           </TooltipTrigger>
-          <TooltipContent className="text-[12.375px] leading-4">{title}</TooltipContent>
+          <TooltipContent>{title}</TooltipContent>
         </Tooltip>
       ))}
     </span>

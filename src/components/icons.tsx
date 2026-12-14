@@ -68,3 +68,10 @@ export const BookOpenIcon: LucideIcon = React.forwardRef<SVGSVGElement, LucidePr
     return <Outline ref={ref} d="M12 7v14M2 3h6a4 4 0 0 1 4 4 4 4 0 0 1 4-4h6v15h-7a3 3 0 0 0-3 3 3 3 0 0 0-3-3H2z" {...props} />
   }
 )
+
+/** "link": the two rings reach through each other. */
+export const LinkIcon: LucideIcon = React.forwardRef<SVGSVGElement, LucideProps>(
+  function LinkIcon(props, ref) {
+    return <Outline ref={ref} d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71" {...props} />
+  }
+)

@@ -1,4 +1,4 @@
-import { Fragment, useEffect, useState } from "react"
+import { Fragment, useEffect, useState, type CSSProperties } from "react"
 import { Check, LoaderCircle, Pause, Play, RotateCw, X } from "lucide-react"
 import { Button } from "@/components/ui/button"
 import { RowActions, RunMenu, type Detail } from "./actions"
@@ -14,15 +14,19 @@ export interface LiveRunFeedProps {
   initialCompleted?: number
 }
 
-const badge = "shrink-0 rounded-[6px] px-1.5 text-[12px] leading-5 ring-1 ring-inset"
+const badge = "shrink-0 rounded-[6px] border px-[5px] text-xs/[18px] font-normal"
 const colors = {
-  Working: "bg-[#8e51ff]/10 text-violet-900 ring-[#8e51ff]/15 dark:bg-[#281f3a] dark:ring-[#412b6d] dark:text-violet-500",
-  Done: "bg-emerald-500/10 text-emerald-900 ring-emerald-500/15 dark:bg-[#132f26] dark:ring-[#0e523b] dark:text-emerald-500",
-  Paused: "bg-(--feed-badge) text-foreground ring-border",
-  Stopped: "bg-[#e7000b]/10 text-red-800 ring-[#e7000b]/15 dark:bg-[#392222] dark:ring-[#6b3233] dark:text-red-400",
+  Working: "bg-[#8e51ff]/10 text-violet-900 border-[#8e51ff]/15 dark:bg-[#281f3a] dark:border-[#412b6d] dark:text-violet-500",
+  Done: "bg-emerald-500/10 text-emerald-900 border-emerald-500/15 dark:bg-[#132f26] dark:border-[#0e523b] dark:text-emerald-500",
+  Paused: "bg-(--feed-badge) border-border text-foreground",
+  Stopped: "bg-[#e7000b]/10 text-red-800 border-[#e7000b]/15 dark:bg-[#392222] dark:border-[#6b3233] dark:text-red-400",
 }
-const label = "shrink-0 text-[13.5px] leading-5 font-[410]"
-const button = "gap-1.5 text-[13.25px] leading-5 text-foreground"
+const label = "shrink-0 text-[13px] leading-5 normal-nums"
+const button = "gap-1.5 text-foreground"
+
+/** How long a notice stays before it leaves. */
+const NOTICE_MS = 4000
+interface Notice { message: string, at: number }
 
 function Dot() {
   return <span aria-hidden className="size-1 shrink-0 rounded-full bg-muted-foreground/40" />
@@ -41,13 +45,13 @@ function LogRow({ step, detailed, complete, current, paused, stopped, notify }: 
   const cancelled = !complete && stopped
   return (
     <li className={`group flex h-[34px] items-center gap-2 overflow-hidden px-3 ${current ? "border-y bg-(--feed-current)" : ""}`}>
-      <Icon className={`size-4 shrink-0 ${complete || current ? "" : "opacity-40"}`} />
-      {step.tag && <span className="run-detail rounded-[6px] border border-(--feed-tag-edge) bg-(--feed-tag) px-[5px] py-px text-foreground">{step.tag}</span>}
-      <span className={`${label} max-w-[60%] truncate ${complete || current ? "text-foreground" : ""} ${!complete && !current ? "text-[13.625px]" : current && !paused ? "run-active text-[13.75px] font-normal" : ""} ${cancelled ? "line-through" : ""}`}>
+      <Icon className={`size-4 shrink-0 ${cancelled ? "opacity-50" : complete || current ? "" : "opacity-40"}`} />
+      {step.tag && <span className="rounded-[6px] font-mono text-xs/4 border border-(--feed-tag-edge) bg-(--feed-tag) px-[5px] py-px text-foreground">{step.tag}</span>}
+      <span className={`${label} max-w-[60%] truncate ${complete || current ? "text-foreground" : ""} ${current && !paused ? "run-active" : ""} ${cancelled ? "line-through" : ""}`}>
         {complete ? step.label : step.pending ?? step.label}
       </span>
-      {cancelled && <span className={`${badge} ${colors.Paused} font-normal`}>Cancelled</span>}
-      <code className={`run-detail min-w-0 truncate ${cancelled ? "line-through" : ""}`}>{step.detail}</code>
+      {cancelled && <span className={`${badge} border-border bg-(--feed-badge)`}>Cancelled</span>}
+      <code className={`min-w-0 truncate font-mono text-xs/4 ${cancelled ? "line-through" : ""}`}>{step.detail}</code>
       {complete && <>
         <RowActions step={step} notify={notify} />
         {detailed && <span className="ml-auto w-12 shrink-0 text-right">{duration(step.durationMs)}</span>}
@@ -69,7 +73,7 @@ export function LiveRunFeed({
   const [cursor, setCursor] = useState(start)
   const [mode, setMode] = useState<"Working" | "Paused" | "Stopped">("Working")
   const [detail, setDetail] = useState<Detail>("Detailed")
-  const [notice, setNotice] = useState<{ message: string, stack: boolean }>()
+  const [notice, setNotice] = useState<Notice & { last?: Notice }>()
   const count = Math.min(cursor, steps.length)
   const status = count === steps.length ? "Done" : mode
   const paused = status === "Paused"
@@ -80,7 +84,7 @@ export function LiveRunFeed({
   const files = new Set(completed.flatMap(step => step.file ? [step.file] : [])).size
   const tools = completed.filter(step => step.tool).length
   const lines = logLines(steps, count, started, stopped)
-  const notify = (message: string) => setNotice({ message, stack: !!notice })
+  const notify = (message: string) => setNotice({ message, at: performance.now(), last: notice })
 
   // Playback advances at a fixed cadence, independent of the recorded durations.
   useEffect(() => {
@@ -91,12 +95,12 @@ export function LiveRunFeed({
 
   useEffect(() => {
     if (!notice) return
-    const timer = window.setTimeout(() => setNotice(undefined), 4350)
+    const timer = window.setTimeout(() => setNotice(undefined), NOTICE_MS + 200)
     return () => window.clearTimeout(timer)
   }, [notice])
 
   const divider = (
-    <li className={`flex ${detail === "Raw" ? "h-[37px]" : "h-[38px]"} items-center gap-3 px-3 before:flex-1 before:border-t before:border-border after:flex-1 after:border-t after:border-border`}>
+    <li className="flex h-[38px] items-center gap-3 px-3 before:flex-1 before:border-t before:border-border after:flex-1 after:border-t after:border-border">
       Paused here
     </li>
   )
@@ -112,14 +116,15 @@ export function LiveRunFeed({
 
   return (
     <main className="min-h-svh bg-background px-6 py-16 text-foreground">
-      <article className="mx-auto max-w-xl overflow-hidden rounded-[14px] bg-card text-[12.375px] leading-5 font-[375] text-muted-foreground ring-1 ring-(--feed-edge)">
+      {/* the filter changes no colour: it gives the card its grey text edges, as in the reference */}
+      <article className="mx-auto max-w-xl overflow-hidden brightness-100 rounded-[14px] bg-card text-xs/5 tabular-nums text-muted-foreground ring-1 ring-(--feed-edge)">
         <header className="flex h-[71px] items-center gap-2.5 border-b px-3">
           <span aria-hidden className="grid size-8 shrink-0 place-items-center rounded-full bg-muted font-medium ring-1 ring-border ring-inset">
             {author.split(/\s+/).slice(0, 2).map(part => part[0]).join("")}
           </span>
           <div className="min-w-0 flex-1">
             <div className="relative top-px flex items-center gap-2 font-medium">
-              <h1 className="truncate text-[14.25px] leading-5 text-foreground">{title}</h1>
+              <h1 className="truncate text-sm normal-nums text-foreground">{title}</h1>
               <span role="status" className={`${badge} ${colors[status]}`}>{status}</span>
             </div>
             <p className="relative top-px flex items-center gap-1.5 whitespace-nowrap"><span className="truncate">{author}</span><Dot />Started {started}</p>
@@ -127,12 +132,13 @@ export function LiveRunFeed({
           <RunMenu detail={detail} change={setDetail} log={lines.join("\n")} notify={notify} />
         </header>
         {detail === "Raw" ? (
-          <ol className={paused ? "py-3" : "py-2.5"}>
+          <ol className="py-3">
             {lines.map((line, i) => (
               <Fragment key={i}>
                 {paused && i === count && divider}
-                <li className={`run-detail flex h-[26px] items-center px-3 ${i === count ? "text-foreground" : i > count ? "line-through" : ""}`}>
-                  <span className={`truncate whitespace-pre ${i === count ? "font-medium" : ""}`}>{line}</span>
+                <li className={`truncate px-3 py-[3px] font-mono text-xs/[19.5px] whitespace-pre ${i === count ? "text-foreground" : ""}`}>
+                  {/* the line through a skipped step starts at its first word */}
+                  {i > count ? <>{line.match(/^ */)}<s>{line.trimStart()}</s></> : line}
                 </li>
               </Fragment>
             ))}
@@ -154,7 +160,7 @@ export function LiveRunFeed({
             {summary ?? <>{files} file{files === 1 ? "" : "s"} touched<Dot />{tools} tool{tools === 1 ? "" : "s"} called</>}
           </span>
           {/* one element for Rerun, Pause and Resume, so the focus stays on it when the run changes */}
-          <Button variant="outline" size="sm" className={`${button} transition-[color,background-color,border-color,box-shadow,translate] ${ended ? "w-[78px]" : paused ? "w-[91px]" : "w-20"}`} onClick={() => {
+          <Button variant="outline" size="sm" className={`${button} transition-[color,background-color,border-color,box-shadow,translate]`} onClick={() => {
             if (!ended) return setMode(paused ? "Working" : "Paused")
             setCursor(start)
             setMode("Working")
@@ -163,7 +169,7 @@ export function LiveRunFeed({
             {ended ? <><RotateCw />Rerun</> : paused ? <><Play />Resume</> : <><Pause />Pause</>}
           </Button>
           {!ended && (
-            <Button variant="outline" size="sm" className={`${button} w-[70px]`} onClick={(event) => {
+            <Button variant="outline" size="sm" className={button} onClick={(event) => {
               (event.currentTarget.previousElementSibling as HTMLElement).focus()
               setMode("Stopped")
               notify("Run stopped")
@@ -173,7 +179,16 @@ export function LiveRunFeed({
           )}
         </footer>
       </article>
-      {notice && <div key={notice.message} role="status" data-stack={notice.stack} className="run-notice fixed inset-x-4 top-6 mx-auto max-w-[356px] rounded-lg border bg-card px-3 pt-[9px] pb-[7px] text-[13.875px] leading-[19px] font-medium shadow-lg">{notice.message}</div>}
+      {notice && (
+        <Fragment key={notice.at}>
+          {notice.last && (
+            <p aria-hidden className="run-notice run-notice-back" style={{ "--left": `${NOTICE_MS - notice.at + notice.last.at}ms` } as CSSProperties}>
+              <span>{notice.last.message}</span>
+            </p>
+          )}
+          <p role="status" className="run-notice">{notice.message}</p>
+        </Fragment>
+      )}
     </main>
   )
 }

@@ -1,6 +1,8 @@
-@import "@fontsource-variable/geist-mono";
+@import "@fontsource-variable/inter";
 
 html[data-block="agent-activity-2"] {
+  --font-sans: "Inter Variable", sans-serif;
+  font-family: var(--font-sans);
   --background: #fff;
   --card: #fff;
   --foreground: #0a0a0a;
@@ -9,7 +11,7 @@ html[data-block="agent-activity-2"] {
   --feed-footer: #fafafa;
   --feed-current: #f5f5f5;
   --feed-edge: #e6e6e6;
-  --feed-badge: #f5f5f5;
+  --feed-badge: #fff;
   --feed-tag: #e7e7e7;
   --feed-tag-edge: #d1d1d1;
   --radius: 10px;
@@ -35,34 +37,43 @@ html.dark[data-block="agent-activity-2"] {
   --feed-tag-edge: #606060;
 }
 
-html[data-block="agent-activity-2"] .run-detail {
-  font: 400 11px/16px "Geist Mono Variable", monospace;
-}
-
 html[data-block="agent-activity-2"] .run-notice {
-  animation: run-slide 400ms ease both, run-slide 350ms ease 4s reverse forwards;
-}
-
-@keyframes run-slide {
-  from { opacity: 0; transform: translateY(calc(-100% - 24px)); }
-  to { opacity: 1; transform: translateY(0); }
-}
-
-
-html[data-block="agent-activity-2"] .run-notice[data-stack="true"]::after {
-  content: "";
-  position: absolute;
-  inset: 100% 8px auto;
-  height: 13px;
+  position: fixed;
+  inset: 24px 16px auto;
+  max-width: 356px;
+  margin-inline: auto;
+  padding: 8px 12px;
   border: 1px solid var(--border);
-  border-top: none;
-  border-radius: 0 0 10px 10px;
+  border-radius: 10px;
   background: var(--card);
-  opacity: .7;
-  animation: run-away 250ms ease 2s forwards;
+  box-shadow: 0 4px 12px #0000001a;
+  font: 500 14px/19px ui-sans-serif, system-ui, sans-serif;
+  /* the way out is cut short: the notice is removed 200ms after it starts */
+  animation: run-in 400ms ease, run-out 400ms ease 4s forwards;
 }
 
-@keyframes run-away {
+/* the notice before it steps back behind the new one, and leaves when its own time is up */
+html[data-block="agent-activity-2"] .run-notice-back {
+  animation: run-back 400ms ease forwards, run-fade 200ms ease var(--left) forwards;
+}
+
+html[data-block="agent-activity-2"] .run-notice-back span {
+  animation: run-fade 400ms ease forwards;
+}
+
+@keyframes run-in {
+  from { opacity: 0; transform: translateY(-100%); }
+}
+
+@keyframes run-out {
+  to { opacity: 0; transform: translateY(-100%); }
+}
+
+@keyframes run-back {
+  to { transform: translateY(14px) scale(.95); }
+}
+
+@keyframes run-fade {
   to { opacity: 0; }
 }
 

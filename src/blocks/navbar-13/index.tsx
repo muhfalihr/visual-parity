@@ -32,12 +32,6 @@ const LABELS: EditorActionBarLabels = {
 /** Text shown in the middle of the content area while it has no content. */
 export const EMPTY_CONTENT = "Content area"
 
-/* The texts of the bar share one size and weight, measured on the reference; it falls between the
- * usual steps. The actions keep the padding of the primitive, with the icon of the first one
- * sitting closer to the edge. */
-const LABEL = "text-[14.28125px] leading-5 font-medium"
-const ACTION = `${LABEL} text-(--ab-label)`
-
 /** The close control keeps its looks when pressed or expanded: only the pointer lights it up, with
  * the hover of its variant, the muted background and the dimmer ink of the page. */
 const QUIET = "aria-expanded:bg-transparent"
@@ -83,21 +77,21 @@ export function EditorActionBar({
 
   return (
     <div className="flex h-svh flex-col overflow-hidden bg-background text-foreground">
-      <header className="flex h-12 shrink-0 items-center justify-between gap-4 border-b border-(--ab-divider) pr-4 pl-2">
+      <header className="flex h-12 shrink-0 items-center justify-between gap-4 border-b pr-4 pl-2">
         <div className="flex min-w-0 items-center gap-2">
           {/* The close control is a square, with a tighter corner than the wide actions */}
           <Button variant="ghost" size="icon" aria-label={words.close} onClick={onClose} className={`${QUIET} rounded-[8px] text-(--ab-label)`}>
             <XIcon />
           </Button>
-          <Separator orientation="vertical" className="data-vertical:h-4 data-vertical:self-center bg-(--ab-divider)" />
-          <h1 className="ml-2 truncate text-[16.5px] leading-5 font-[475]">{title}</h1>
+          <Separator orientation="vertical" className="data-vertical:h-4 data-vertical:self-center" />
+          <h1 className="ml-2 truncate text-base leading-5 font-medium">{title}</h1>
         </div>
 
         <div className="flex shrink-0 items-center gap-2">
           <Button
             variant="ghost"
             onClick={onSendFeedback}
-            className={`${ACTION} ${QUIET} max-md:hidden`}
+            className={`${QUIET} text-(--ab-label) max-md:hidden`}
           >
             <MegaphoneIcon data-icon="inline-start" />
             {words.feedback}
@@ -111,7 +105,7 @@ export function EditorActionBar({
               setHidden(!previewHidden)
               onTogglePreview?.(!previewHidden)
             }}
-            className={`${ACTION} dark:focus-visible:border-input max-sm:hidden`}
+            className="text-(--ab-label) dark:focus-visible:border-input max-sm:hidden"
           >
             {previewHidden ? words.show : words.collapse}
           </Button>
@@ -122,7 +116,7 @@ export function EditorActionBar({
               setSentOff(true)
               onSubmit?.()
             }}
-            className={`${LABEL} disabled:pointer-events-auto disabled:opacity-100`}
+            className="disabled:pointer-events-auto disabled:opacity-100"
           >
             {sent ? words.sent : words.submit}
           </Button>
@@ -130,7 +124,7 @@ export function EditorActionBar({
       </header>
 
       <div className="min-h-0 flex-1 p-4">
-            <div className="flex h-full items-center justify-center overflow-hidden rounded-(--ab-card-radius) text-[14.1875px] leading-5 text-(--ab-quiet) ring-1 ring-(--ab-card-ring) bg-card">
+        <div className="flex h-full items-center justify-center overflow-hidden rounded-(--ab-card-radius) bg-card text-sm text-muted-foreground ring-1 ring-foreground/10">
           {children ?? <p className="px-4 text-center">{EMPTY_CONTENT}</p>}
         </div>
       </div>

@@ -77,15 +77,15 @@ Store everything in `_research/previews/`, named `<id>-…`, and check first whe
 
     node tools/shot.mjs "https://reui.io/preview/base/<id>" _research/qa/<id>-probe.png --size 1440x900 --wait 2500
 
-It must write a PNG that shows the block. If it fails, read "When a capture fails" below. Never build from the thumbnails alone.
+It must write a PNG that shows the block. If it fails, read "When a capture fails" below. Never build from the thumbnails.
 
-**The page at rest, dark theme.** Six widths: 1920, 1440, 1024, 768, 640, 390. The height follows the content (example, `dashboard-4`: 1140, 1140, 1140, 1640, 1640, 1970). If the layout breaks between 640 and 768, also capture 639 and 700.
+**The page at rest, in both themes** (§5 says how to get the light one). Six widths: 1920, 1440, 1024, 768, 640, 390. The height follows the content (example, `dashboard-4`: 1140, 1140, 1140, 1640, 1640, 1970). If the layout breaks between 640 and 768, also capture 639 and 700.
 
     node tools/shot.mjs "<url>" _research/previews/<id>-<WxH>.png --size <WxH> [--wait 3500]
 
 Use `--wait 3500` for a page that animates when it loads. The default wait of 400 ms can catch the animation halfway.
 
-**Thumbnails.** `node tools/read-image.mjs <id>-light.webp _research/previews/<id>-light-thumb.png`, and the same for `-dark.webp`.
+**Thumbnails** (only for a first impression, never for colours). `node tools/read-image.mjs <id>-light.webp _research/previews/<id>-light-thumb.png`, and the same for `-dark.webp`.
 
 **States.** One fresh page per state, opened with `openPage(url, { width, height, wait: 1500 })`, then events only:
 
@@ -189,13 +189,15 @@ The second way is mandatory. The reference's state captures come from compressed
 
 The reference page answers from far away (tens of milliseconds), so compare durations and paths, not start times, and record again when a result is doubtful. The replica's recordings are taken from the build: on the dev server, popups and dialogs paint tens of milliseconds later.
 
-**The light theme.** The reference exists only as its public thumbnail, 1080×720. Capture the replica the same way, on the build:
+**The light theme.** The preview follows the system's colour scheme, so it shows its light theme when the browser reports a light one. Measure light exactly like dark: the same sizes, regions, states, keyboard walk and whole boxes, each against the live preview. Emulate the scheme on the page:
 
-    node tools/shot.mjs "http://localhost:4173/?theme=light&bare=1#/<id>" _research/qa/<id>/light-b2.png --size 1440x960 --scale 2 --wait 3500
-    node tools/shrink.mjs _research/qa/<id>/light-b2.png _research/qa/<id>/light-thumb.png 1080x720
-    node tools/diff.mjs _research/previews/<id>-light-thumb.png _research/qa/<id>/light-thumb.png seluruh=0,0,1080,720 …
+    const page = await openPage("https://reui.io/preview/base/<id>", { width: 1440, height: 900, wait: 800 });
+    await page.send("Emulation.setEmulatedMedia", { features: [{ name: "prefers-color-scheme", value: "light" }] });
+    await page.wait(3500);                     // the page repaints and its transitions end
 
-The dark thumbnail against the dark replica, captured the same way, is the control: its score is what the WebP compression and the shrinking alone cost. From a thumbnail take flat colours only (WebP moves them by 1–3 levels), never text or hover colours. A thumbnail can show an older version of the block.
+Use `?theme=light` for the replica. Some versions of `tools/cdp.mjs` also take `scheme: "light"` or the variable `VP_SCHEME=light`; check that yours does (`grep -n scheme tools/cdp.mjs`) before you rely on it, because a version without it silently captures the dark page. `_research/scripts/lt-states.mjs <id>` runs the pointer over every control, clicks it, and captures both pages in light; `lt-score.mjs` lists what differs.
+
+Do not take colours from the public thumbnails (`<id>-light.webp`). They are shrunk and compressed, they show no pointer, focus or open menu, and they can show an older version of the block. Fifteen blocks were first fitted to them; measured directly on 2026-12-14, most of those had wrong outlines, badge inks, hover fills or focus rings.
 
 **Build against dev server.** `mm-countdiff.mjs <a> <b> 0` and `3`: count the pixels that differ, and do not average. A few hundred pixels may differ by one luma level. None may differ by more than three.
 
@@ -243,7 +245,7 @@ The parts of the file, in this order:
 5. Keyboard behaviour: the order of `Tab`, and the two walks, step by step.
 6. Typography: a table of text, size, weight, and line height. It is the section `### Tipografi` (auth-19).
 7. `### Model datanya` (when there is one): where each series was read from, and which views were never shown in the reference.
-8. `### Tema terang` (light theme): a table against the dark control, and a table of flat colours.
+8. `### Tema terang` (light theme): the scores of the sizes and states against the live preview in light, next to the dark ones, and a table of flat colours.
 9. `### Mengulang pengukuran` (repeating the measurements): the `diff.mjs` commands with their regions, how states are captured (an `openPage` example), the control centres, the boxes that are judged, the keyboard walks, how animation is read, and the light theme.
 10. `## Keterbatasan blok ini` (the limits of this block): every remaining difference with its number and cause, what was replaced on purpose, and what was not measured.
 11. `## Memakai <nama> sebagai komponen` (using it as a component): a `tsx` example, and a table of props.

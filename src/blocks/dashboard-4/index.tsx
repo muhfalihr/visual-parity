@@ -54,6 +54,8 @@ import {
   DropdownMenuContent,
   DropdownMenuGroup,
   DropdownMenuLabel,
+  DropdownMenuRadioGroup,
+  DropdownMenuRadioItem,
   DropdownMenuSeparator,
   DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu"
@@ -143,7 +145,7 @@ const STATUS_CLASS: Record<IntegrationStatus, string> = {
   off: "border-(--d4-off-line) bg-(--d4-off) text-(--d4-off-ink)",
 }
 
-/** The options that stand for "no filter": switching another one on switches these off. */
+/** The options that stand for "no filter" in their group. */
 const isDefaultFilter = (value: string) => value.startsWith("all-")
 
 export type VoiceCallsDashboardProps = {
@@ -345,7 +347,7 @@ export function VoiceCallsDashboard({
                   variant={filterCount > 0 ? "secondary" : "outline"}
                   className={`gap-1.5 px-2.5 ${trigger} ${
                     filterCount > 0
-                      ? "bg-(--d4-filter-on) hover:bg-(--d4-filter-hover) aria-expanded:bg-(--d4-filter-on) aria-expanded:hover:bg-(--d4-filter-hover)"
+                      ? "bg-(--d4-filter-on) hover:bg-(--d4-filter-hover) aria-expanded:bg-(--d4-filter-on)"
                       : triggerPaint
                   }`}
                 >
@@ -356,31 +358,29 @@ export function VoiceCallsDashboard({
             />
             <DropdownMenuContent align="start" sideOffset={4} className="w-auto min-w-0">
               {FILTER_GROUPS.map((group, index) => {
-                // the option a group stands on: the one that is switched on, or else its "all"
-                // option, which carries the tick whenever nothing else of the group does
+                // the one option a group stands on: the filter that is switched on, or else its
+                // "all" option, which is no filter and never enters `active`
                 const chosen = group.options.find((option) => filters.active.includes(option.value))
                 const standing = chosen?.value ?? group.options.find((option) => isDefaultFilter(option.value))?.value
+                const others = filters.active.filter((value) => value !== chosen?.value)
                 return (
                   <React.Fragment key={group.label}>
                     {index > 0 && <DropdownMenuSeparator />}
                     <DropdownMenuGroup>
                       <DropdownMenuLabel>{group.label}</DropdownMenuLabel>
-                      {group.options.map((option) => (
-                        <DropdownMenuCheckboxItem
-                          key={option.value}
-                          checked={standing === option.value}
-                          onCheckedChange={() =>
-                            changeFilters({
-                              active: filters.active.includes(option.value)
-                                ? filters.active.filter((value) => value !== option.value)
-                                : [...filters.active.filter((value) => !isDefaultFilter(value)), option.value],
-                            })
-                          }
-                        >
-                          <option.icon />
-                          {option.label}
-                        </DropdownMenuCheckboxItem>
-                      ))}
+                      <DropdownMenuRadioGroup
+                        value={standing}
+                        onValueChange={(value: string) => {
+                          if (value !== standing) changeFilters({ active: isDefaultFilter(value) ? others : [...others, value] })
+                        }}
+                      >
+                        {group.options.map((option) => (
+                          <DropdownMenuRadioItem key={option.value} value={option.value}>
+                            <option.icon />
+                            {option.label}
+                          </DropdownMenuRadioItem>
+                        ))}
+                      </DropdownMenuRadioGroup>
                     </DropdownMenuGroup>
                   </React.Fragment>
                 )

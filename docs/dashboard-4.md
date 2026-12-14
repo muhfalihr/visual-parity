@@ -70,7 +70,7 @@ Pada 1440×1140, 59 keadaan pointer dan klik serta 54 langkah keyboard per tema 
 Yang melewati batas hanya dua macam:
 
 - **`Min and Max` dimatikan** (10.7 / 10.9, dua kotak di kedua tema). Baris `Min` dan `Max` hilang sehingga kartu di bawahnya naik, dan logo yang sengaja diganti ikut bergeser.
-- **Menu `Configure` sesudah sebuah pilihan diklik, hanya di tema terang** (8.8, empat kotak di tombolnya). Di referensi tombol itu putih selama menunya baru dibuka, lalu menjadi abu-abu `#f5f5f5` sesudah sebuah pilihan diklik. Replika memakai putih di keduanya.
+- **Menu `Configure` sesudah sebuah pilihan diklik, hanya di tema terang** (8.8, empat kotak di tombolnya). Di referensi tombol itu putih selama menunya baru dibuka, lalu menjadi abu-abu `#f5f5f5` sesudah sebuah pilihan diklik. Replika memakai putih di keduanya. Tombol `Add Filter` sama: berbeda 7.3 bila `All Hours` atau `All Days` diklik saat tidak ada filter yang tersisa.
 
 Nilai 3–5 yang berulang pada keadaan dengan kotak pilihan atau menu berasal dari nama agen: selama ada yang terbuka, referensi menggambar nama itu tanpa pinggiran warna. Bentuk dan letaknya sama.
 
@@ -169,7 +169,7 @@ Tema terang diukur dengan cara yang sama, terhadap pratinjau publik dengan skema
 | Lencana `Live`: isi, garis, teks | `#132f26`, `#0e523b`, `#00bc7d` | `#e5f8f1`, `#c3efe0`, `#004f3b` |
 | Lencana `Syncing` | `#281f3a`, `#412b6d`, `#8e51ff` | `#f3edff`, `#e4d6ff`, `#4d179a` |
 | Lencana `Expired` | `#372e13`, `#654e0e`, `#f0b100` | `#fdf7e5`, `#fbedc3`, `#733e0a` |
-| Tombol `1 Filter`, diam / disorot | `#262626` / `#2f2f2f` | `#f5f5f5` / `#e6e6e6` |
+| Tombol `1 Filter`, diam atau menunya terbuka / disorot | `#262626` / `#2f2f2f` | `#f5f5f5` / `#e7e7e7` |
 
 ### Mengulang pengukuran
 
@@ -204,7 +204,7 @@ Waktu animasi dibaca dari *frame* `Page.screencastFrame`: satu event dikirim, la
 - **Fokus kembali ke tombol `1 Filter` sesudah menunya ditutup dengan `Escape`**, lengkap dengan cincinnya. Di referensi cincin itu tidak muncul. Perbedaan ini dibiarkan, sebab pemakai keyboard jadi tahu posisinya.
 - **Ikon kalender dan ikon `Manage` belum persis** (0.824 / 0.925 dan 0.957 / 0.516): letak dan ukurannya sama, goresannya sedikit berbeda.
 - **Beberapa tampilan dihitung dari pangsa** dan angkanya sedikit berbeda (lihat [Model datanya](#model-datanya)). Kombinasi tim dengan filter tidak dibandingkan.
-- **`Weekly` dimatikan**, seperti di referensi. Item menu `Add Filter` berperilaku seperti kotak centang, dan menunya tetap terbuka sesudah sebuah item dipilih.
+- **`Weekly` dimatikan**, seperti di referensi. Tiap kelompok di menu `Add Filter` hanya punya satu pilihan: memilih `After Hours` menggantikan `Business Hours`, dan `All Hours` mengosongkan kelompok jam saja. Menunya tetap terbuka sesudah sebuah item dipilih.
 - **Yang tidak terukur:** nama untuk pembaca layar dan keadaan `aria` (pratinjau hanya dibaca sebagai piksel), lebar di atas 1920px, gerak di tema terang, dan `Connect` pada koneksi yang statusnya `Off`.
 
 ## Memakai dasbor sebagai komponen
@@ -253,7 +253,7 @@ const [items, setItems] = useState(connections)
 
 - **Dengan `onFiltersChange`, data contoh tidak dipakai lagi.** Blok ini hanya memberi tahu pilihan barunya dan terus menampilkan data lama sampai prop diganti. Callback tidak dipanggil untuk tampilan awal, yang memakai `DEFAULT_FILTERS`. Bila pemakai mengganti pilihan dengan cepat, abaikan jawaban dari permintaan yang lebih lama.
 - **Agen cukup berisi `name`, `calls`, dan `tone`** (`AgentRow`), dan urutannya mengikuti urutan dari kode Anda.
-- **`filters.active`** berisi filter yang menyala: `business`, `after`, `weekdays`, `weekends`. Nilai `all-hours` dan `all-days` berarti tanpa batasan.
+- **`filters.active`** berisi paling banyak satu filter jam (`business` atau `after`) dan satu filter hari (`weekdays` atau `weekends`). `All Hours` dan `All Days` berarti tanpa batasan dan tidak masuk ke daftar ini.
 - **Dengan `onIntegrationStatusChange`, status baru tampil sesudah `integrations` diganti.** Bila permintaan Anda gagal, biarkan propnya: koneksinya tetap seperti semula. Toast-nya tetap muncul seketika, jadi kegagalan perlu Anda beri tahu sendiri.
 - **Deret yang kosong boleh**: grafiknya kosong dan `Min`/`Max` hilang.
 - **`+ Add`, `View more`, dan `Manage` belum punya callback**; ketiganya hanya menampilkan toast.

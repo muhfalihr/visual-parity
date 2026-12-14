@@ -84,7 +84,7 @@ html[data-block="dashboard-4"] {
   /* the same control with a filter switched on: a shade of grey that it keeps while the filter
    * stands, a step darker under the pointer */
   --d4-filter-on: #f5f5f5;
-  --d4-filter-hover: #e6e6e6;
+  --d4-filter-hover: #e7e7e7;
 
   --d4-calls: #155dfc;
   --d4-ok: #00bc7d;

@@ -94,7 +94,7 @@ export interface SelectOption {
   icon?: LucideIcon
 }
 
-/** A group of the filter menu: a title and options that can be switched on together. */
+/** A group of the filter menu: a title and its options, of which one holds at a time. */
 export interface FilterGroup {
   label: string
   options: { value: string; label: string; icon: LucideIcon }[]
@@ -105,7 +105,7 @@ export interface CallFilters {
   range: string
   interval: string
   agents: string
-  /** The values of the filter options that are switched on, e.g. ["business"]. */
+  /** The filters that are switched on, at most one of each group, e.g. ["business", "weekdays"]. */
   active: string[]
 }
 

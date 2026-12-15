@@ -1,0 +1,186 @@
+@import "@fontsource-variable/inter";
+
+html[data-block="app-shell-11"] {
+  --font-sans: "Inter Variable", sans-serif;
+  font-family: var(--font-sans);
+  --background: #ffffff;
+  --foreground: #0a0a0a;
+  --popover: #ffffff;
+  --popover-foreground: #0a0a0a;
+  --primary: #171717;
+  --primary-foreground: #fafafa;
+  --muted: #f5f5f5;
+  --muted-foreground: #737373;
+  --accent: #f5f5f5;
+  --accent-foreground: #171717;
+  --destructive: #e7000b;
+  --border: #e5e5e5;
+  --input: #e5e5e5;
+  --ring: #a1a1a1;
+  --radius: 0.625rem;
+
+  --rail: #fcfcfc;
+  --rail-solid: #fafafa;
+  --rail-hover: rgb(0 0 0 / 4.8%);
+  --rail-search: rgb(0 0 0 / 3.2%);
+  --rail-dot: #171717;
+  --draft-top: rgb(0 0 0 / 2.8%);
+  --draft-card: #ffffff;
+  --rail-grip: #9d9d9d;
+  --kbd-line: #ebebeb;
+  --hatch: #dcdcdc;
+  --hatch-fill: #fafafa;
+  --face: #f5f5f5;
+  --swatch-ring: 0 0 0 1px #fff, 0 0 0 3px var(--ring);
+  --tone-amber: #f0b100;
+  --tone-violet: #7f22fe;
+  --tone-green: #009966;
+  --tone-red: #e7000b;
+  --dash: #efefef;
+  --block-fill: #fafafa;
+  --card-fill: transparent;
+  --scroll-thumb: #e5e5e5;
+
+  --count-fill: #ffffff;
+  --count-line: #e5e5e5;
+  --count-ink: #858585;
+  --tab-ink: rgb(10 10 10 / 60%);
+  --amber-fill: #fdf7e5;
+  --amber-line: #fcefca;
+  --amber-ink: #733e0a;
+  --violet-fill: #f3edff;
+  --violet-line: #e7db00;
+  --violet-ink: #4d179a;
+  --red-fill: #fce5e6;
+  --red-line: #fac3c6;
+  --red-ink: #9f0712;
+}
+
+html.dark[data-block="app-shell-11"] {
+  --background: #0a0a0a;
+  --foreground: #fafafa;
+  --popover: #171717;
+  --popover-foreground: #fafafa;
+  --primary: #e5e5e5;
+  --primary-foreground: #171717;
+  --muted: #262626;
+  --muted-foreground: #a1a1a1;
+  --accent: #262626;
+  --accent-foreground: #fafafa;
+  --destructive: #ff6467;
+  --border: rgb(255 255 255 / 10%);
+  --input: rgb(255 255 255 / 15%);
+  --ring: #737373;
+
+  --rail: #151515;
+  --rail-solid: #171717;
+  --rail-hover: rgb(255 255 255 / 4.3%);
+  --rail-search: rgb(255 255 255 / 3%);
+  --rail-dot: #1447e6;
+  --draft-top: rgb(255 255 255 / 2.6%);
+  --draft-card: #171717;
+  --rail-grip: #6a6a6a;
+  --kbd-line: #222222;
+  --hatch: #333333;
+  --hatch-fill: #1f1f1f;
+  --face: #262626;
+  --tone-amber: #f0b100;
+  --tone-violet: #8e51ff;
+  --tone-green: #00bc7d;
+  --tone-red: #ff6467;
+  --dash: #171717;
+  --block-fill: #191919;
+  --scroll-thumb: rgb(255 255 255 / 10%);
+
+  --count-fill: rgb(255 255 255 / 4.5%);
+  --count-line: rgb(255 255 255 / 10%);
+  --count-ink: #a1a1a1;
+  --tab-ink: #a1a1a1;
+  --amber-fill: #2c2308;
+  --amber-line: #584206;
+  --amber-ink: #f0b100;
+  --violet-fill: #1d142f;
+  --violet-line: #362160;
+  --violet-ink: #8e51ff;
+  --red-fill: #2e1717;
+  --red-line: #5e2829;
+  --red-ink: #ff6467;
+}
+
+/* On the grey surface of the dialog the cards have a fill of their own. */
+html.dark[data-block="app-shell-11"] .bench-dialog {
+  --card-fill: #0f0f0f;
+  --block-fill: #1b1b1b;
+}
+
+/* The scroll bars of the panels sit 2 px in from the edge. */
+html[data-block="app-shell-11"] main section [data-slot="scroll-area-scrollbar"] {
+  margin-right: 2px;
+}
+html[data-block="app-shell-11"] [data-slot="scroll-area-thumb"] {
+  background: var(--scroll-thumb);
+}
+
+/* Its own layer gives the text of the rail and of the calendar the grey anti-aliasing of the reference. */
+html[data-block="app-shell-11"] aside [data-slot="scroll-area-viewport"] {
+  will-change: transform;
+}
+
+html[data-block="app-shell-11"] main section [data-slot="scroll-area-viewport"]:focus-visible {
+  outline: 0;
+  box-shadow: inset -2px 0 var(--ring);
+}
+
+/* One pixel of line, a wider grip around it (::before), and a small thumb in its middle (::after). */
+.bench-handle {
+  position: relative;
+  z-index: 10;
+  flex-shrink: 0;
+  background: var(--border);
+  touch-action: none;
+  outline: none;
+}
+.bench-handle:focus-visible {
+  box-shadow: 0 0 0 1px var(--ring);
+}
+.bench-handle:hover,
+.bench-handle[data-dragging],
+.bench-handle:hover::after,
+.bench-handle[data-dragging]::after {
+  background: var(--primary);
+}
+.bench-handle::before,
+.bench-handle::after {
+  content: "";
+  position: absolute;
+}
+.bench-handle::after {
+  border-radius: 4px;
+  background: var(--border);
+}
+.bench-handle[data-axis="x"] {
+  width: 1px;
+  cursor: col-resize;
+}
+.bench-handle[data-axis="x"]::before {
+  inset: 0 -4px;
+}
+.bench-handle[data-axis="x"]::after {
+  top: calc(50% - 12px);
+  left: -1.5px;
+  width: 4px;
+  height: 24px;
+}
+.bench-handle[data-axis="y"] {
+  height: 1px;
+  cursor: row-resize;
+}
+.bench-handle[data-axis="y"]::before {
+  inset: -4px 0;
+}
+.bench-handle[data-axis="y"]::after {
+  top: -1.5px;
+  left: calc(50% - 12px);
+  width: 24px;
+  height: 4px;
+}

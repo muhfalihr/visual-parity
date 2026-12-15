@@ -30,6 +30,7 @@ Replika visual blok antarmuka dari katalog ReUI, ditulis ulang dari nol dengan k
 | #19 | Drive Explorer | `solution-files-1` | Pohon folder, daftar, kisi, menu berkas dan panel berbagi. Kedua tema diuji langsung. | [solution-files-1.md](docs/solution-files-1.md) |
 | #20 | Workflow Editor | `navbar-5` | Bilah alur kerja, sakelar status, Test Run dan menu tindakan. Kedua tema diuji langsung. | [navbar-5.md](docs/navbar-5.md) |
 | #21 | Keyboard Shortcuts | `sheet-3` | Panel pintasan dengan pencarian perintah, kelompok dan tombol. Kedua tema diuji langsung. | [sheet-3.md](docs/sheet-3.md) |
+| #22 | Operations Workbench | `app-shell-11` | selesai, kedua tema diukur langsung: 10 lebar dan 337 keadaan; 90 langkah `Tab` dan waktu transisi terukur di tema gelap | [app-shell-11.md](docs/app-shell-11.md) |
 | #23 | Project Timeline | `gantt-1` | selesai, kedua tema diukur langsung: 6 ukuran dan 79 keadaan; 61 langkah `Tab` dan waktu transisi terukur di tema gelap | [gantt-1.md](docs/gantt-1.md) |
 
 README ini memuat hal yang berlaku untuk seluruh proyek. Hasil pengukuran, tipografi, cara memakai, dan keterbatasan tiap replika ditulis di [`docs/`](docs/), satu berkas per replika.
@@ -59,7 +60,7 @@ Sejak #5 blok dipilih dari yang akan dipakai di proyek dashboard yang dibangun u
 | #19 | Drive Explorer | [`solution-files-1`](https://reui.io/preview/base/solution-files-1) | Inbox, Activity, pustaka |
 | #20 | Workflow Editor | [`navbar-5`](https://reui.io/preview/base/navbar-5) | |
 | #21 | Keyboard Shortcuts | [`sheet-3`](https://reui.io/preview/base/sheet-3) | |
-| #22 | Operations Workbench | [`app-shell-11`](https://reui.io/preview/base/app-shell-11) | |
+| #22 | Operations Workbench | [`app-shell-11`](https://reui.io/preview/base/app-shell-11) | (selesai) |
 | #23 | Project Timeline | [`gantt-1`](https://reui.io/preview/base/gantt-1) | Studio (selesai) |
 
 Kolom terakhir hanya diisi untuk halaman yang pemetaannya sudah putus. Cadangan bila suatu halaman butuh variasi: [`auth-16`](https://reui.io/preview/base/auth-16), [`app-shell-23`](https://reui.io/preview/base/app-shell-23), [`app-shell-36`](https://reui.io/preview/base/app-shell-36), [`solution-agents-3`](https://reui.io/preview/base/solution-agents-3), [`flow-3`](https://reui.io/preview/base/flow-3), [`chart-34`](https://reui.io/preview/base/chart-34), [`chart-46`](https://reui.io/preview/base/chart-46), [`dialog-14`](https://reui.io/preview/base/dialog-14), [`form-8`](https://reui.io/preview/base/form-8), [`settings-14`](https://reui.io/preview/base/settings-14), [`solution-billing-4`](https://reui.io/preview/base/solution-billing-4), [`solution-ai-ops-8`](https://reui.io/preview/base/solution-ai-ops-8), [`onboarding-6`](https://reui.io/preview/base/onboarding-6).
@@ -91,7 +92,7 @@ npm run preview    # menyajikan dist/ di http://localhost:4173
 npm run lint       # oxlint
 ```
 
-Rute ditulis di hash: `#/` adalah galeri, `#/<id>` menampilkan satu replika (`#/app-shell-1`, `#/app-shell-13`, `#/app-shell-10`, `#/navbar-13`, `#/navbar-12`, `#/auth-19`, `#/dashboard-4`, `#/agent-activity-2`, `#/agent-activity-1`, `#/agent-activity-5`, `#/settings-4`, `#/settings-16`, `#/dialog-6`, `#/profile-10`, `#/profile-8`, `#/stats-11`, `#/settings-9`, `#/sheet-7`, `#/timeline-4`, `#/solution-files-1`, `#/navbar-5`, `#/sheet-3`, `#/gantt-1`). `?theme=dark` atau `?theme=light` memaksakan tema; `?bare` menyembunyikan toolbar melayang agar tangkapan layar hanya berisi replika.
+Rute ditulis di hash: `#/` adalah galeri, `#/<id>` menampilkan satu replika (`#/app-shell-1`, `#/app-shell-13`, `#/app-shell-10`, `#/navbar-13`, `#/navbar-12`, `#/auth-19`, `#/dashboard-4`, `#/agent-activity-2`, `#/agent-activity-1`, `#/agent-activity-5`, `#/settings-4`, `#/settings-16`, `#/dialog-6`, `#/profile-10`, `#/profile-8`, `#/stats-11`, `#/settings-9`, `#/sheet-7`, `#/timeline-4`, `#/solution-files-1`, `#/navbar-5`, `#/sheet-3`, `#/app-shell-11`, `#/gantt-1`). `?theme=dark` atau `?theme=light` memaksakan tema; `?bare` menyembunyikan toolbar melayang agar tangkapan layar hanya berisi replika.
 
 Setiap replika adalah komponen React yang diekspor dari `src/blocks/<id>/` dan menerima data sendiri. Contoh pemakaiannya dan apa yang bisa dicoba ada di dokumen blok masing-masing.
 
@@ -122,6 +123,14 @@ Syarat ini berlaku untuk semua blok, juga bila dokumen bloknya tidak menyebutnya
 > - Tombol `+ Add`, `View more`, dan `Manage` belum memberi tahu kode pemakai; ketiganya hanya menampilkan pesan.
 > - Contohnya ada di [docs/dashboard-4.md](docs/dashboard-4.md#memakai-data-sendiri).
 
+> [!NOTE]
+> **Bagian atas `app-shell-11` bertumpuk di lebar tablet, sama seperti acuannya.** Di 768 px sidebar kiri dan kalender kanan sama-sama terbuka, jadi ruang di tengah tinggal sekitar 240 px.
+>
+> - Nama proyek dan nama organisasi tertimpa tombol. Dua dari lima tombol pengatur panel terpotong dan tidak terlihat.
+> - Ini sengaja disamakan dengan acuan. Di 700 px ke bawah dan di 1024 px ke atas hal itu tidak terjadi.
+> - Menutup kalender dengan tombol di kanan atas memberi ruang tengah 279 px lebih lebar.
+> - Bila dashboard Anda akan dibuka di tablet, buat kalendernya tertutup sejak awal di lebar itu: ubah nilai awal `calendar` pada `shown` di [`index.tsx`](src/blocks/app-shell-11/index.tsx). Tampilannya lalu tidak sama lagi dengan acuan.
+
 ## Struktur
 
 ```
@@ -148,6 +157,7 @@ src/
   blocks/solution-files-1/ replika Prioritas #19   (docs/solution-files-1.md)
   blocks/navbar-5/ replika Prioritas #20   (docs/navbar-5.md)
   blocks/sheet-3/ replika Prioritas #21   (docs/sheet-3.md)
+  blocks/app-shell-11/ replika Prioritas #22   (docs/app-shell-11.md)
   blocks/gantt-1/ replika Prioritas #23   (docs/gantt-1.md)
     *.css                 token blok untuk kedua tema, terbatas pada html[data-block="<id>"]
     index.tsx             komponen replika
@@ -267,6 +277,7 @@ Data skill tidak disertakan di repositori ini.
 - Saat grafik Recharts mendapat fokus dari keyboard, tooltip-nya ditaruh di tengah kotaknya sendiri, yang mencakup label sumbu. Referensi menaruhnya 201px di bawah tepi atas bidang grafik dan menjaga baris itu saat tombol panah memindahkan hari; di `dashboard-4` tooltip dinaikkan 18px selama fokus keyboard (`:focus-visible`) berada di dalam grafik dan pointer tidak di atasnya. Perhentian `Tab` grafik adalah `<svg>` permukaannya, bukan pembungkusnya.
 - Peristiwa dari isi portal (menu, dialog) naik lewat pohon React, bukan pohon DOM. Kanvas `gantt-1` yang menangkap pointer di `onPointerDown` ikut menelan klik pada menunya sendiri; jaga dengan `event.currentTarget.contains(event.target)`.
 - Animasi CSS yang namanya tetap tidak mulai ulang, juga bila arahnya dibalik (`reverse`). Keluar dan masuk butuh `@keyframes` dengan nama berbeda.
+- Wadah `overflow-hidden` tetap bisa tergulir saat fokus keyboard masuk ke isi yang sedikit lebih besar darinya; di `app-shell-11` seluruh panel ikut naik 1px. `overflow-clip` memotong tanpa bisa digulir.
 
 ## Lisensi
 

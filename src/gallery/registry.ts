@@ -22,6 +22,7 @@ import { ActivityTimeline } from "@/blocks/timeline-4"
 import { DriveExplorer } from "@/blocks/solution-files-1"
 import { WorkflowEditor } from "@/blocks/navbar-5"
 import { KeyboardShortcuts } from "@/blocks/sheet-3"
+import { OperationsWorkbench } from "@/blocks/app-shell-11"
 import { ProjectTimeline } from "@/blocks/gantt-1"
 
 export interface BlockEntry {
@@ -198,6 +199,12 @@ export const blocks: BlockEntry[] = [
     title: "Keyboard Shortcuts",
     summary: "Panel pintasan keyboard dengan pencarian menurut kelompok, perintah dan tombol.",
     Component: KeyboardShortcuts,
+  },
+  {
+    id: "app-shell-11",
+    title: "Operations Workbench",
+    summary: "Ruang kerja operasi dengan navigasi, kalender, panel detail dan meja kerja.",
+    Component: OperationsWorkbench,
   },
   {
     id: "gantt-1",

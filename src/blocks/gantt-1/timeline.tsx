@@ -171,6 +171,7 @@ export function TimelineBody({
         tabIndex={0}
         role="region"
         aria-label="Timeline"
+        data-timeline=""
         onScroll={timeline.onScroll}
         className="peer no-scrollbar h-full overflow-x-auto overflow-y-hidden outline-none"
       >
@@ -280,11 +281,11 @@ export function TimelineBody({
                       <TooltipTrigger
                         tabIndex={-1}
                         render={<span />}
-                        className={`absolute -inset-y-px w-0.5 ${dragged.mode === "start" ? "left-0" : "right-px"}`}
+                        className={`absolute -inset-y-px w-0.5 ${dragged.mode === "start" ? "-left-px" : "right-px"}`}
                         style={{ background: colorOf(task.color) }}
                       />
                     </span>
-                    <TooltipContent sideOffset={6} className="px-2 py-1 font-medium">
+                    <TooltipContent sideOffset={6} className="px-2 py-1 font-medium will-change-transform">
                       {spanLabel(placed.start, placed.due)}
                       <span className="size-1 rounded-full bg-background/50" />
                       {daysOf(placed.start, placed.due)} {daysOf(placed.start, placed.due) === 1 ? "day" : "days"}
@@ -295,7 +296,7 @@ export function TimelineBody({
                   className="pointer-events-none absolute flex items-center text-xs font-medium whitespace-nowrap text-foreground"
                   style={{
                     top,
-                    left: (dragged?.mode === "move" ? stretch({ start: task.start!, due: task.due! }).to + dragged.dx : to) + (linked.has(task.id) && !dragged ? 16 : 8),
+                    left: (dragged?.mode === "move" ? stretch({ start: task.start!, due: task.due! }).to + dragged.dx : to) + (dragged ? 7 : linked.has(task.id) ? 16 : 8),
                     height: ROW_HEIGHT - 1,
                   }}
                 >
@@ -308,7 +309,6 @@ export function TimelineBody({
           {nowAt >= 0 && nowAt <= total && <span className="pointer-events-none absolute inset-y-0 w-px bg-(--g1-now)/73" style={{ left: nowAt }} />}
         </div>
       </div>
-      <span className="pointer-events-none absolute inset-0 z-10 inset-ring-ring/50 peer-focus-visible:inset-ring-2" />
 
       {/* a task that lies outside the view has a button at the edge it lies behind */}
       {bars.map(({ row, index, from, to, placed }) => {
@@ -470,10 +470,10 @@ function Bar({
   )
 }
 
-/** The two buttons over the corner of the timeline. On a narrow page they leave the edge to the markers of the bottom rows. */
-export function ZoomControl({ timeline }: { timeline: Timeline }) {
+/** The two buttons over the corner of the timeline. They step aside when a marker at the right edge is level with them. */
+export function ZoomControl({ timeline, aside }: { timeline: Timeline; aside: boolean }) {
   return (
-    <div className="g1-float absolute right-[41px] bottom-1 sm:right-3 z-10 flex w-[22px] flex-col rounded-md bg-background text-muted-foreground">
+    <div className={`g1-float absolute bottom-1 z-10 ${aside ? "right-10" : "right-3"} flex w-[22px] flex-col rounded-md bg-background text-muted-foreground`}>
       <Tooltip>
         <TooltipTrigger
           aria-label="Zoom in"

@@ -272,6 +272,15 @@ export function ProjectTimeline({
   const removed = removal.target
   const removedCount = removed && "list" in removed ? tasks.filter((task) => task.listId === removed.list.id).length : 0
 
+  // the zoom buttons (40px high, 4px above the bottom) give way to a marker at the right edge that is level with them
+  const edge = timeline.left + timeline.width
+  const zoomAside = rows.some((row, index) => {
+    const span = row.kind === "list" || row.parent ? row.summary : row.task.start ? row.task : undefined
+    const from = span?.start ? timeline.xOf(parseISO(span.start)) : -1
+    const top = index * ROW_HEIGHT + 10 - body.top
+    return from >= edge && from < timeline.total && top < body.height - 4 && top + 20 > body.height - 44
+  })
+
   return (
     <TooltipProvider delay={600}>
       <main className="flex h-dvh min-h-96 bg-background p-4 text-foreground" style={{ "--pane": `min(${pane}px, 100% - 201px)` } as React.CSSProperties}>
@@ -345,7 +354,9 @@ export function ProjectTimeline({
             </div>
           </div>
 
-          <div className="relative flex min-h-0 flex-1 flex-col">
+          <div className="group/area relative flex min-h-0 flex-1 flex-col">
+            {/* the focus of the timeline: a strip along its left edge, under the rows and the opaque header */}
+            <span className="pointer-events-none absolute inset-y-0 left-(--pane) -z-10 -ml-0.5 hidden w-[3px] bg-ring/50 group-has-[[data-timeline]:focus-visible]/area:block" />
             <div className="flex h-[65px] shrink-0">
               <div className="w-(--pane) shrink-0">
                 <TableHeader scroller={tableHeader} columns={columns} sortable={hidden.size === 0} onColumnsChange={setColumns} />
@@ -378,6 +389,9 @@ export function ProjectTimeline({
                       actions={rowActions}
                     />
                   </div>
+                  {/* the splitter and the zoom come before the timeline in the order of Tab, as in the reference */}
+                  <Splitter value={pane} onChange={setPane} />
+                  <ZoomControl timeline={timeline} aside={zoomAside} />
                   <span className="w-px shrink-0" />
                   <TimelineBody
                     timeline={timeline}
@@ -392,8 +406,7 @@ export function ProjectTimeline({
                   />
                 </div>
               </div>
-              <Scrollbar target={body.ref} axis="y" size={body.height} content={body.contentHeight} offset={body.top} className="absolute inset-y-px right-px z-20 w-2" />
-              <ZoomControl timeline={timeline} />
+              <Scrollbar target={body.ref} axis="y" size={body.height} content={body.contentHeight} offset={body.top} className="absolute inset-y-px right-px z-20 w-[7px]" />
               <div className="pointer-events-none absolute -top-1 right-0 left-(--pane) ml-px h-1.5 overflow-hidden">
                 <span className="absolute size-1.5 rounded-full bg-(--g1-now)" style={{ left: timeline.xOf(now) - timeline.left - 3 }} />
               </div>
@@ -408,8 +421,9 @@ export function ProjectTimeline({
                 <Scrollbar target={timeline.view} axis="x" size={timeline.width} content={timeline.total} offset={timeline.left} className="h-[7px]" />
               </div>
             </div>
+            {/* the same strip shows over the footer */}
+            <span className="pointer-events-none absolute bottom-0 left-(--pane) -ml-0.5 hidden h-4 w-0.5 bg-ring/50 group-has-[[data-timeline]:focus-visible]/area:block" />
 
-            <Splitter value={pane} onChange={setPane} />
           </div>
         </div>
 
@@ -545,7 +559,7 @@ function Splitter({ value, onChange }: { value: number; onChange: (value: number
       aria-valuemax={PANE.max}
       aria-valuenow={value}
       tabIndex={0}
-      className="group/split absolute inset-y-0 left-(--pane) z-20 -ml-[3px] w-[7px] cursor-col-resize touch-none outline-none"
+      className="group/split absolute -top-[65px] -bottom-4 left-(--pane) z-20 -ml-[3px] w-[7px] cursor-col-resize touch-none outline-none"
       onKeyDown={(event) => {
         if (event.key === "ArrowLeft") set(value - PANE.step)
         if (event.key === "ArrowRight") set(value + PANE.step)

@@ -15,7 +15,7 @@ Angka di bawah adalah selisih luma rata-rata pada skala 0–255; nol berarti lum
 | 1024×900 | 0.393 | 0.395 |
 | 768×1000 | 0.493 | 0.498 |
 | 640×1000 | 0.593 | 0.596 |
-| 390×844 | 0.354 | 0.390 |
+| 390×844 | 0.303 | 0.327 |
 
 Hampir semua selisih itu berasal dari foto orang yang diganti inisial. Angkanya naik di jendela kecil karena foto mengisi bagian gambar yang lebih besar.
 
@@ -37,6 +37,8 @@ Hampir semua selisih itu berasal dari foto orang yang diganti inisial. Angkanya 
 
 Kartu mulai 16 piksel dari tepi jendela. Bilah atas setinggi 48, kepala tabel 65, tiap baris 40, kaki 16. Tabel selebar 520 dan bisa ditarik antara 180 dan 640. Kolomnya: nama 216, status 96, orang 72, tanggal 72, prioritas 96, diperbarui 84, dan tombol baris 64. Batang setinggi 20 dengan radius 6. Warnanya 20% untuk sisa pekerjaan dan 40% lagi untuk yang sudah selesai.
 
+Tombol zoom berada 12 piksel dari tepi kanan linimasa. Bila penanda bulat di tepi kanan sejajar dengan tombol itu, tombolnya bergeser 28 piksel ke kiri, dan kembali setelah baris penanda itu tergulir menjauh. Ini diukur di referensi pada 1440×700, 768×700, 640×700, dan 390×844, saat diam dan setelah digulir 10, 30, dan 300 piksel.
+
 Satu hari selebar 1920 piksel di skala Day, 160 di Week, 64 di Month, 128/7 di Quarter, dan 1920/365 di Year. Zoom berjalan dari 75% sampai 300%, 25% tiap langkah.
 
 ### Keadaan
@@ -46,13 +48,13 @@ Satu hari selebar 1920 piksel di skala Day, 160 di Week, 64 di Month, 128/7 di Q
 | | Gelap | Terang |
 | --- | ---: | ---: |
 | Dalam batas 8 | 69 dari 79 | 69 dari 79 |
-| Dalam batas 6 | 48 dari 79 | 50 dari 79 |
+| Dalam batas 6 | 52 dari 79 | 50 dari 79 |
 
 Yang di luar batas 8:
 
 | Keadaan | Gelap / terang | Sebab |
 | --- | ---: | --- |
-| Kolom ditambah atau dilepas, lalu Escape | 23.4 / 23.0 | Replika mengembalikan fokus ke tombol `+`, dengan cincin dan tooltip-nya. Referensi kehilangan fokusnya |
+| Kolom ditambah atau dilepas, lalu Escape | 23.4 / 23.0 | Replika mengembalikan fokus ke tombol `+`, dengan cincin dan tooltip-nya. Referensi kehilangan fokusnya: `Tab` berikutnya mulai lagi dari Today. Bila menu ditutup tanpa mengubah kolom, kedua halaman mengembalikan fokus ke `+`. Fokus yang hilang tidak ditiru |
 | Mobile crash dilipat | 15.4 / 15.4 | foto diganti inisial, barisnya ikut naik |
 | Satu daftar dilipat | 7.8 / 8.4 | sama |
 | Dialog dengan seseorang dipilih | 14.0 / 14.1 | nama dan foto diganti |
@@ -74,8 +76,8 @@ Yang di luar batas 8:
 | Menu klik kanan batang | 849,229,180,144 | 0.385 | 0.409 |
 | Dialog New Task | 496,105,448,691 | 0.194 | 0.351 |
 | Dialog dengan kalender terbuka | sama | 0.191 | 0.347 |
-| Dialog dengan daftar Depends on terbuka | sama | 0.195 | 0.351 |
-| Dialog New List / Rename List | 496,340,448,220 | 0.000 / 0.038 | 0.001 / 0.001 |
+| Dialog dengan daftar Depends on terbuka | sama | 0.206 | 0.351 |
+| Dialog New List / Rename List | 496,340,448,220 | 0.036 / 0.001 | 0.001 / 0.001 |
 | Dialog Delete Task | 560,380,334,130 | 0.001 | 0.003 |
 | Tooltip Today | 10,50,180,32 | 0.001 | 0.003 |
 | Tooltip tombol kolom | 430,90,170,36 | 0.003 | 0.025 |
@@ -85,18 +87,18 @@ Yang di luar batas 8:
 | Pesan Status / Priority updated | 542,24,356,57 | 0.005 / 0.005 | 0.002 / 0.002 |
 | Pesan Removed / Task reordered | sama | 0.005 / 0.000 | 0.001 / 0.000 |
 | Pesan List added / renamed | sama | 0.005 / 0.005 | 0.001 / 0.001 |
-| Tooltip saat ujung batang ditarik | 970,185,200,50 | 8.533 | 9.131 |
+| Tooltip saat ujung batang ditarik | 970,185,200,50 | 4.180 | 4.389 |
 
-Tooltip tarik bernilai tinggi karena hurufnya dihaluskan abu-abu di referensi dan berwarna di replika. Letak dan ukurannya sama.
+Tooltip tarik masih bernilai 4 karena hurufnya duduk sepecahan piksel lebih ke kanan daripada referensi; menggesernya satu piksel penuh ke kiri atau ke kanan memperburuk nilainya. Hurufnya dihaluskan abu-abu seperti referensi, dan letak serta ukuran kotaknya sama.
 
 | Linimasa di skala lain | Gelap | Terang |
 | --- | ---: | ---: |
 | Week | 0.087 | 0.132 |
 | Quarter | 0.017 | 0.017 |
-| Year | 0.294 | 0.411 |
+| Year | 0.196 | 0.223 |
 | Day | 1.241 | 1.257 |
 
-Kotaknya 537,65,887,804.
+Kotaknya 537,65,887,804. Posisi gulir skala Year ikut jam saat itu, di kedua halaman, seperti Today; tangkapan referensinya diambil bersamaan dengan tangkapan replika.
 
 ### Waktu transisi
 
@@ -104,7 +106,7 @@ Rekaman 60 frame per detik di tema gelap, dibaca dari piksel yang berubah antar-
 
 | Efek | Referensi | Build |
 | --- | --- | --- |
-| Tooltip mulai terlihat setelah pointer diam | 653–670 ms | 643–646 ms |
+| Tooltip mulai terlihat setelah pointer diam | 653–670 ms | 645–648 ms |
 | Tooltip meluncur sampai diam | 134 ms | 117 ms |
 | Tooltip pindah ke tombol sebelahnya | langsung, tanpa jeda | langsung, tanpa jeda |
 | Pesan masuk | 416 ms | 400 ms |
@@ -118,7 +120,7 @@ Dialog dan latar kaburnya dilukis jarang-jarang oleh peramban, 33 sampai 100 ms 
 
 ### Keyboard
 
-`Tab` ditekan 61 kali di kedua halaman. Kotak piksel yang berubah dibandingkan.
+`Tab` ditekan 76 kali di kedua halaman. Kotak piksel yang berubah dibandingkan.
 
 | Tab | Tujuan | Kotak referensi dan replika |
 | ---: | --- | --- |
@@ -127,7 +129,10 @@ Dialog dan latar kaburnya dilukis jarang-jarang oleh peramban, 33 sampai 100 ms 
 | 8 | Tombol kolom | sama |
 | 9–59 | Tiap baris: pegangan, kotak centang atau panah lipat, tombol menu | pegangan bergeser 1 piksel, yang lain sama |
 | 60 | Add task | sama |
-| 61 dan seterusnya | Referensi: garis pemisah, zoom, linimasa, batang | Replika: linimasa, batang, penanda, zoom, garis pemisah |
+| 61 | Garis pemisah | sama |
+| 62–63 | Zoom in, zoom out | sama |
+| 64 | Linimasa | Fokusnya jalur 3 piksel di tepi kiri linimasa, di bawah garis baris; tidak ada cincin di sisi lain |
+| 65–76 | Batang, dari atas ke bawah; yang di luar layar digulir masuk | sama |
 
 Enter dan Space diuji dengan karakternya di 16 urutan. Yang sama di kedua halaman: membuka menu skala dan memilih isinya, membuka menu kolom dan menu baris, masuk ke submenu dengan →, melipat daftar, mencentang baris, dan membuka dialog dari Add Task atau dari sebuah batang. Garis pemisah bergeser 16 piksel dengan ← dan →.
 
@@ -197,14 +202,14 @@ Keadaan Today bergantung pada jam saat gambar diambil. Ambil kedua halaman berde
 
 ## Keterbatasan blok ini
 
-- **Skala Day.** Referensi menghitung bagian yang selesai hanya dari potongan batang yang sedang dimuat, jadi kemajuannya tampak salah. Replika menghitungnya dari seluruh batang, jadi gambarnya sengaja berbeda.
-- **Label minggu dan bulan di kepala linimasa.** Di referensi jarak label dari garisnya berubah-ubah, 5 sampai 19 piksel. Replika meniru jaraknya pada tampilan awal. Di tampilan lain label bisa bergeser sampai belasan piksel.
-- **Penggeser tegak di 390×844** 11 piksel lebih pendek daripada referensi (578 dan 589).
+- **Skala Day.** Referensi menghitung bagian yang selesai hanya dari potongan batang yang sedang dimuat: iOS audit tampak penuh dan tugas induknya tanpa kemajuan. Replika menghitungnya dari seluruh batang, jadi gambarnya sengaja berbeda (12.1 per blok, 1.24 untuk linimasa).
+- **Label minggu di skala Month.** Di referensi jarak label dari garisnya ikut bulan yang ditampilkan: 6–7 piksel di Juli, 13 di Agustus, 18–19 di Juni. Replika selalu 6–7, jadi di bulan lain labelnya bergeser sampai 12 piksel (7.0–7.3 per blok). Di Week, Quarter, dan Year jaraknya sama, paling banyak berbeda 1 piksel.
+- **Ujung gulir tegak.** Referensi berhenti 6 piksel lebih awal, jadi baris Add task terpotong 6 piksel di ujung gulir; replika menampilkannya utuh. Penggeser referensi juga lebih panjang (589 dan 578 piksel di 390×844, 404 dan 399 di 1440×700). Lebarnya, 7 piksel, dan bilahnya (642 piksel di 390×844) sama.
+- **Fokus setelah kolom diubah.** Referensi kehilangan fokus setelah menu kolom ditutup dengan Escape, bila sebuah kolom ditambah atau dilepas. Replika mengembalikannya ke tombol `+` (23.4 per blok). Ini tidak ditiru.
 - **Filter orang** adalah menu di replika dan panel berisi tombol di referensi. Pilihan yang terfokus diberi latar, bukan cincin. ↓ juga membukanya.
-- **Urutan Tab setelah Add task** berbeda, lihat [Keyboard](#keyboard). Fokus di linimasa digambar sebagai garis di dalam tepinya.
-- **Tooltip setelah Unschedule.** Batang di bawah pointer langsung menampilkan tooltip di replika, di referensi tidak.
+- **Sorot di bawah pointer yang diam.** Setelah dialog menutup, setelah penanda diklik, atau di balik dialog Edit, referensi menyorot baris atau batang di bawah pointer yang tidak bergerak, replika tidak (8.3–11.5 per blok). Setelah Unschedule sebaliknya: replika menampilkan tooltip batang yang masuk ke bawah pointer, referensi tidak.
 - **Diganti dengan sengaja:** nama orang dan foto, menjadi nama fiktif dan inisial. Nama tugas dan daftar memakai label umum yang terlihat.
-- **Belum diukur:** layar sentuh, lebar di antara enam ukuran di atas, serta keyboard dan animasi di tema terang.
+- **Belum diukur:** layar sentuh, lebar di antara enam ukuran di atas, serta animasi dan keyboard di tema terang (di sana hanya fokus linimasa, langkah 64, yang dibandingkan: 0.192).
 
 ## Memakai ProjectTimeline sebagai komponen
 
